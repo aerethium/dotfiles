@@ -119,20 +119,6 @@ if hl.plugin.dynamic_cursors then
   hl.config { plugin = { dynamic_cursors = {
     enabled = true,
 
-    mode = "rotate",
-    threshold = 1,
-
-    rotate = {
-      length = 24,
-      offset = 0.0,
-    },
-
-    stretch = {
-      limit = 3000,
-      activation = "quadratic",
-      window = 100,
-    },
-
     shake = {
       enabled = true,
       base = 2.0,
