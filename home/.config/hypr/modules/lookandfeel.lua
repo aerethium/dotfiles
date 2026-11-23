@@ -138,3 +138,35 @@ if hl.plugin.dynamic_cursors then
   hl.plugin.dynamic_cursors.shape_rule { shape = "pointer", mode = "stretch" }
   hl.plugin.dynamic_cursors.shape_rule { shape = "grab",    mode = "stretch" }
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hl.layer_rule({
+  match = { namespace = "swaync-control-center" },
+  blur = true,
+  xray = true,
+  ignore_alpha = 0.3,
+})
+
+hl.layer_rule({
+  match = { namespace = "swaync-notification-window" },
+  blur = true,
+  xray = true,
+  ignore_alpha = 0.3,
+})
