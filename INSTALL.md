@@ -1,4 +1,3 @@
----
 - [?] whats required:
 - ==🟣a working minimal arch installation with these packages: ==
 
@@ -90,7 +89,7 @@ sudo loginctl enable-linger $USER
 - proceed the following
 # ==🟠installing additional apps and packages==
 ```
-sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam timeshift gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord 
+sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam timeshift gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio
 ```
 
 ```
@@ -132,11 +131,12 @@ flatpak install flathub -y io.github.kolunmi.Bazaar org.gnome.Maps org.vinegarhq
 
 ```
 
-# ==🟠installing hymission==
+# ==🟠installing hyprland plugins==
 ```
 hyprpm update
 ```
 
+# ==🟣hymission==
 ```
 hyprpm add https://github.com/gfhdhytghd/hymission
 ```
@@ -145,8 +145,22 @@ hyprpm add https://github.com/gfhdhytghd/hymission
 hyprpm enable hymission
 ```
 
+# ==🟣scroll overview==
 ```
-hyprpm reload
+hyprpm add https://github.com/yayuuu/hyprland-scroll-overview.git
+```
+
+```
+hyprpm enable scrolloverview
+```
+
+# ==🟣hypr dynamic cursor==
+```
+hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
+```
+
+```
+hyprpm enable dynamic-cursors
 ```
 
 # ==🟠applying dark theme and mac os tahoe dark theme==
@@ -219,6 +233,40 @@ gsettings set org.gnome.desktop.interface cursor-theme 'Twilight-cursors'
 ```
 
 `reboot`
+
+```
+mkdir -p ~/cursor-work && cd ~/cursor-work
+```
+
+```
+cp -r /usr/share/icons/Twilight-cursors .
+```
+
+```
+hyprcursor-util --extract ./Twilight-cursors
+```
+
+```
+hyprcursor-util --create ./extracted_Twilight-cursors
+```
+
+```
+mv "theme_Extracted Theme" Twilight-hypr
+```
+
+```
+cp -r Twilight-hypr ~/.local/share/icons/
+```
+
+```
+sudo nvim /etc/environment
+```
+
+- change to:
+```
+HYPRCURSOR_THEME=Twilight-hypr
+XCURSOR_SIZE=24
+```
 
 # ==🟠oh my zsh==
 ```
@@ -357,7 +405,7 @@ GRUB_SAVEDEFAULT=true
 ```
 GRUB_DEFAULT="Advanced options for Arch Linux>Arch Linux, with Linux linux-cachyos"
 ```
-
+Twilight-cursors 
 ```
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
@@ -566,5 +614,3 @@ git config --global user.name "aerethium"
 git config --global user.email "302626587+aerethium@users.noreply.github.com"
 ```
 
----
-- [l] linked to: [[hyprland dotfiles.idx]]
