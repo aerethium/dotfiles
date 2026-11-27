@@ -134,29 +134,12 @@ if hl.plugin.dynamic_cursors then
     },
   }}}
 
-  -- stretch on the hand and grab cursors, rotate everywhere else
+  -- stretch on the hand and grab cursors, rotate everywhere else (i forgot wtf is this for)
   hl.plugin.dynamic_cursors.shape_rule { shape = "pointer", mode = "stretch" }
   hl.plugin.dynamic_cursors.shape_rule { shape = "grab",    mode = "stretch" }
 end
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+-- swaync rules 
 hl.layer_rule({
   match = { namespace = "swaync-control-center" },
   blur = true,
