@@ -1,6 +1,8 @@
 local defaults = require("modules.defaults")
 local mainMod = "SUPER"
 
+-- wallpaper selected
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("skwd-wall-v2"))
 -- wlogout menue
 hl.bind("SUPER + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 6 -c 0 -r 0 -m 50 -T 480 -B 480"))
 
