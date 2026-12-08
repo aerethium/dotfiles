@@ -177,10 +177,6 @@ hl.bind(mainMod .. " + minus", function()
     apply_night(night_temp .. "K")
 end, { repeating = true })
 
--- Load plugins at startup
-hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprpm reload -n")
-end)
 
 -- hymission settings (optional, delete if you want the defaults)
 hl.config({
