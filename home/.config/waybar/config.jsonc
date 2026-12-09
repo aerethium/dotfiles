@@ -41,9 +41,9 @@
 
   "custom/arch": {
     "format": "󰣇",
-    "on-click": "vicinae toggle",
-    "on-click-right": "wlogout -b 6 -c 0 -r 0 -m 50 -T 480 -B 480",
-    "tooltip-format": "App Launcher\n\nRight click: Power Menu"
+    "on-click": "qs -c MacShell ipc call spotlight toggle",
+    "on-click-right": "qs -c MacShell ipc call spotlight actions",
+    "tooltip-format": "Spotlight\n\nRight click: Actions"
   },
 
   "custom/cava": {
