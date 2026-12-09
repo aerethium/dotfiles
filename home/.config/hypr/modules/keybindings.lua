@@ -13,7 +13,7 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(defaults.terminal))
 
 -- vicinae
-hl.bind("ALT + space", hl.dsp.exec_cmd("vicinae toggle"))
+-- hl.bind("ALT + space", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- close window
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -97,8 +97,8 @@ hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"),       { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),    { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 2%+"),                   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 2%-"),                   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("sh -c 'qs -c MacShell ipc call hardware brightnessUp >/dev/null 2>&1 || brightnessctl -e4 -n2 set 2%+'"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("sh -c 'qs -c MacShell ipc call hardware brightnessDown >/dev/null 2>&1 || brightnessctl -e4 -n2 set 2%-'"), { locked = true, repeating = true })
 
 -- Media keys (requires playerctl)
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),        { locked = true })
@@ -206,3 +206,13 @@ hl.bind("SUPER + R", hl.dsp.layout("colresize +conf"))
 hl.bind("SUPER + w", function()
     hl.plugin.scrolloverview.overview("toggle all")
 end)
+
+
+-- MacShell
+local qs = "qs -c MacShell ipc call "
+hl.bind("ALT + space",       hl.dsp.exec_cmd(qs .. "spotlight toggle"))
+hl.bind("SUPER + V",         hl.dsp.exec_cmd(qs .. "spotlight clipboard"))
+hl.bind("SUPER + period",    hl.dsp.exec_cmd(qs .. "spotlight emoji"))
+hl.bind("SUPER + comma",     hl.dsp.exec_cmd(qs .. "settings toggle"))
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("sh ~/.config/quickshell/MacLock/lock-via-ipc.sh"))
+
