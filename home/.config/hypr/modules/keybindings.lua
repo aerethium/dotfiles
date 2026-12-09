@@ -3,8 +3,6 @@ local mainMod = "SUPER"
 
 -- wallpaper selected
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("skwd-wall-v2"))
--- wlogout menue
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 6 -c 0 -r 0 -m 50 -T 480 -B 480"))
 
 -- notifications menue
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
@@ -213,3 +211,4 @@ hl.bind("SUPER + period",    hl.dsp.exec_cmd(qs .. "spotlight emoji"))
 hl.bind("SUPER + comma",     hl.dsp.exec_cmd(qs .. "settings toggle"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("sh ~/.config/quickshell/MacLock/lock-via-ipc.sh"))
 
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd(qs .. "spotlight actions"))
