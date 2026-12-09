@@ -132,41 +132,11 @@ alias tdp6="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-l
 alias tdp7="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=7000 --fast-limit=7000 --slow-limit=7000"
 alias tdp8="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=8000 --fast-limit=8000 --slow-limit=8000"
 alias tdpreset="sudo ryzenadj --stapm-limit=28000 --fast-limit=64000 --slow-limit=28000 && sudo systemctl start power-profiles-daemon"
-alias tdp1="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=1000 --fast-limit=1000 --slow-limit=1000"
-alias tdp2="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=2000 --fast-limit=2000 --slow-limit=2000"
-alias tdp3="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=3000 --fast-limit=3000 --slow-limit=3000"
-alias tdp4="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=4000 --fast-limit=4000 --slow-limit=4000"
-alias tdp5="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=5000 --fast-limit=5000 --slow-limit=5000"
-alias tdp6="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=6000 --fast-limit=6000 --slow-limit=6000"
-alias tdp7="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=7000 --fast-limit=7000 --slow-limit=7000"
-alias tdp8="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=8000 --fast-limit=8000 --slow-limit=8000"
-alias tdpreset="sudo ryzenadj --stapm-limit=28000 --fast-limit=64000 --slow-limit=28000 && sudo systemctl start power-profiles-daemon"
-alias ls="lsd"
-eval "$(zoxide init --cmd cd zsh)"
-alias tdp1="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=1000 --fast-limit=1000 --slow-limit=1000"
-alias tdp2="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=2000 --fast-limit=2000 --slow-limit=2000"
-alias tdp3="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=3000 --fast-limit=3000 --slow-limit=3000"
-alias tdp4="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=4000 --fast-limit=4000 --slow-limit=4000"
-alias tdp5="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=5000 --fast-limit=5000 --slow-limit=5000"
-alias tdp6="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=6000 --fast-limit=6000 --slow-limit=6000"
-alias tdp7="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=7000 --fast-limit=7000 --slow-limit=7000"
-alias tdp8="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=8000 --fast-limit=8000 --slow-limit=8000"
-alias tdpreset="sudo ryzenadj --stapm-limit=28000 --fast-limit=64000 --slow-limit=28000 && sudo systemctl start power-profiles-daemon"
 alias ls="lsd"
 eval "$(zoxide init --cmd cd zsh)"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# Monochrome zsh-syntax-highlighting styles
-ZSH_HIGHLIGHT_STYLES[command]='fg=255,bold'
-ZSH_HIGHLIGHT_STYLES[alias]='fg=255,bold'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=255,bold'
-ZSH_HIGHLIGHT_STYLES[function]='fg=255,bold'
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=245,underline'
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=248'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=248'
-ZSH_HIGHLIGHT_STYLES[default]='fg=255'
 
 # Force all syntax highlighting styles to monochrome (grayscale/white)
 typeset -A ZSH_HIGHLIGHT_STYLES
