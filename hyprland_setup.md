@@ -1,85 +1,99 @@
+---
+
 - [?] whats required:
 - ==🟣a working minimal arch installation with these packages: ==
 
-```
+```sh
 sudo pacman -S nvim networkmanager git base-devel rust cargo python
 ```
+
 - see the installation steps in: [[manual installation]]
+
 # ==🟠connecting to wifi==
-```
+
+```sh
 nmcli device wifi connect "wifi ssid" password "password"
 ```
+
 # ==🟠enabling multilib==
-```
+
+```sh
 sudo nvim /etc/pacman.conf
 ```
- - uncomment these two lines:
- ```
+
+- uncomment these two lines:
+
+```sh
 [multilib]
 Include = /etc/pacman.d/mirrorlist
- ```
-
 ```
-sudo pcman -Syu
+
+```sh
+sudo pacman -Syu
 ```
 
 # ==🟠compiling paru from source==
-```
+
+```sh
 git clone https://aur.archlinux.org/paru.git
 ```
 
-```
+```sh
 cd paru
 ```
 
-```
+```sh
 makepkg -si
 ```
 
 # ==🟠installing essential packages for a working hyprland==
-```
-sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse hyprland uwsm sddm hyprlock hyprsunset hyprpolkitagent qt5-wayland qt6-wayland xdg-desktop-portal-hyprland xdg-user-dirs swaync grim slurp wl-clipboard cliphist bluez bluez-utils bluetui impala brightnessctl swayosd power-profiles-daemon nautilus gvfs-mtp dolphin kitty btrfs-progs cava fuse3 noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome ttf-jetbrains-mono-nerd cava network-manager-applet tumbler playerctl python-colorthief syncthing jq hypridle hyprpm qt5ct qt6ct kvantum git-filter-repo hyprsunset 
+
+```sh
+sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse hyprland uwsm sddm hyprlock hyprsunset hyprpolkitagent qt5-wayland qt6-wayland xdg-desktop-portal-hyprland xdg-user-dirs swaync grim slurp wl-clipboard cliphist bluez bluez-utils bluetui impala brightnessctl swayosd power-profiles-daemon nautilus gvfs-mtp dolphin kitty btrfs-progs cava fuse3 noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome ttf-jetbrains-mono-nerd cava network-manager-applet tumbler playerctl python-colorthief syncthing jq hypridle hyprpm qt5ct qt6ct kvantum git-filter-repo hyprsunset skwd-wall-v2-bin skwd-lens-bin quickshell qt6-shadertools inter-font 
 ```
 
-```
+```sh
 paru -S vicinae-bin zen-browser-bin whatsapp-linux-desktop-bin waybar-cava mpvpaper wttrbar wlogout waypaper libinput-gestures obsidian-bin linux-wallpaperengine-git snappy-switcher
 ```
+
 # ==🟠starting essential services==
-```
+
+```sh
 sudo systemctl enable sddm
 ```
 
-``` 
+```sh
 sudo systemctl enable bluetooth
 ```
 
-```
+```sh
 sudo systemctl enable power-profiles-daemon
 ```
 
-```
+```sh
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 ```
 
-```
+```sh
 systemctl --user enable syncthing
 ```
 
-```
+```sh
 systemctl --user start syncthing
 ```
 
-```
+```sh
 fc-cache -fv
 ```
 
-```
+```sh
 sudo loginctl enable-linger $USER
 ```
 
 `reboot`
 
 # ==🟠setuping a working obsidian vault==
+
 - copy or clone the ==🟣hypr, kitty, nvim, waybar, wlogout== folders to the ==🟣~/.config== dir
 - `reboot`
 - type ==🟣syncthing== in the terminal
@@ -87,202 +101,220 @@ sudo loginctl enable-linger $USER
 - set up the obsidian folder syncthing settings
 - test its working in send/receive
 - proceed the following
+
 # ==🟠installing additional apps and packages==
-```
+
+```sh
 sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam timeshift gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts
 ```
 
-```
+```sh
 paru -S rclone fuse3 syncthingtray metadata-cleaner hypnotix waydroid freedownloadmanager ventoy-bin neofetch fastfetch mission-center angrysearch cpu-x kdiskmark geforcenow-electron-bin an-anime-game-launcher-bin goverlay peaclock localsend-bin lutris sklauncher-bin jdk25-openjdk xclicker pacseek-bin qdiskinfo cpio cmake meson gcc lavat-git fetch-git vencord-installer telegram-desktop-bin pipes.sh ryzenadj wine brokkr-flash-appimage stremio
 ```
 
-```
+```sh
 pipx ensurepath
 ```
 
-```
+```sh
 pipx install norminette
 ```
 
-```
+```sh
 pipx install tldr
 ```
 
-```
+```sh
 pipx ensurepath
 ```
 
-```
+```sh
 source ~/.zshrc
 ```
 
-```
+```sh
 sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
-```
+```sh
 flatpak update
 ```
 
 `reboot`
 
-```
+```sh
 flatpak install flathub -y io.github.kolunmi.Bazaar org.gnome.Maps org.vinegarhq.Sober com.usebottles.bottles com.github.tchx84.Flatseal org.gnome.Loupe com.jeffser.Alpaca com.github.tenderowl.frog de.schmidhuberj.tubefeeder com.rafaelmardojai.Blanket io.bassi.Amberol io.github.seadve.Mousai org.gnome.Music org.gnome.Showtime org.gnome.clocks org.gnome.Snapshot org.gnome.Calendar org.gnome.Calculator org.nickvision.tubeconverter app.twintaillauncher.ttl org.kde.kdenlive io.github.zarestia_dev.rclone-manager
 
 ```
 
 # ==🟠installing hyprland plugins==
-```
+
+```sh
 hyprpm update
 ```
 
 # ==🟣hymission==
-```
+
+```sh
 hyprpm add https://github.com/gfhdhytghd/hymission
 ```
 
-```
+```sh
 hyprpm enable hymission
 ```
 
 # ==🟣scroll overview==
-```
+
+```sh
 hyprpm add https://github.com/yayuuu/hyprland-scroll-overview.git
 ```
 
-```
+```sh
 hyprpm enable scrolloverview
 ```
 
 # ==🟣hypr dynamic cursor==
-```
+
+```sh
 hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
 ```
 
-```
+```sh
 hyprpm enable dynamic-cursors
 ```
 
 # ==🟠applying dark theme and mac os tahoe dark theme==
 
 - [!] run them in the right order
+
 ### ==🟣mac os tahoe dark theme and icons==
-```
+
+```sh
 git clone https://github.com/kayozxo/GNOME-macOS-Tahoe
 ```
 
-```
+```sh
 cd GNOME-macOS-Tahoe && ./install.sh -d --color orange -la && cd ..
 ```
 
-```
+```sh
 cp -a gtk/Tahoe-Dark-Orange ~/.themes/ && cd ..
 ```
 
-```
+```sh
 mkdir -p ~/.icons
 ```
 
-```
+```sh
 git clone --depth 1 https://github.com/vinceliuice/MacTahoe-icon-theme.git
 ```
 
-```
+```sh
 cd MacTahoe-icon-theme && ./install.sh -d ~/.icons && cd ..
 ```
 
-```
+```sh
 rm -rf ~/.themes/*.backup.*
 ```
+
 ### ==🟣dark theme==
-```
+
+```sh
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 ```
 
-```
+```sh
 mkdir -p ~/.config/xdg-desktop-portal
 ```
 
-```
+```sh
 nvim ~/.config/xdg-desktop-portal/hyprland-portals.conf
 ```
 
 - add these lines:
-```
+
+```sh
 [preferred]
 default=hyprland;gtk
 org.freedesktop.impl.portal.Settings=gtk
 ```
 
 # ==🟠twilight cursor==
+
 - download: `https://www.gnome-look.org/p/1607387`
 - unzip it
 - sudo cp -r ~/Downloads/Twilight-cursors /usr/share/icons/
 - hyprctl setcursor Twilight-cursors 24
-```
+
+```sh
 sudo nvim /etc/environment
 ```
+
 - add these lines:
-```
-XCURSOR_THEME=Twilight-cursors 
+
+```sh
+XCURSOR_THEME=Twilight-cursors
 XCURSOR_SIZE=24
 ```
 
-```
+```sh
 gsettings set org.gnome.desktop.interface cursor-theme 'Twilight-cursors'
 ```
 
 `reboot`
 
-```
+```sh
 mkdir -p ~/cursor-work && cd ~/cursor-work
 ```
 
-```
+```sh
 cp -r /usr/share/icons/Twilight-cursors .
 ```
 
-```
+```sh
 hyprcursor-util --extract ./Twilight-cursors
 ```
 
-```
+```sh
 hyprcursor-util --create ./extracted_Twilight-cursors
 ```
 
-```
+```sh
 mv "theme_Extracted Theme" Twilight-hypr
 ```
 
-```
+```sh
 cp -r Twilight-hypr ~/.local/share/icons/
 ```
 
-```
+```sh
 sudo nvim /etc/environment
 ```
 
 - change to:
-```
+
+```sh
 HYPRCURSOR_THEME=Twilight-hypr
 XCURSOR_SIZE=24
 ```
 
 # ==🟠oh my zsh==
-```
+
+```sh
 sudo usermod -s /usr/bin/zsh $USER
 ```
 
-```
+```sh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-```
+```sh
 nvim ~/.zshrc
 ```
 
 - paste these at the very bottom:
-```
+
+```sh
 # --- Load Arch System Plugins & Functions ---
 fpath=(/usr/share/zsh/site-functions $fpath)
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -295,161 +327,173 @@ bindkey '^[[B' history-substring-search-down
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 ```
 
-```
+```sh
 zsh
 ```
 
-```
+```sh
 source ~/.zshrc
 ```
 
 `reboot`
 
 # ==🟠powerlevel10k==
-```
+
+```sh
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 ```
 
 # ==🟠cachy os repo==
-```
+
+```sh
 /lib/ld-linux-x86-64.so.2 --help | grep supported
 ```
 
-```
+```sh
 curl https://mirror.cachyos.org/cachyos-repo.tar.xz -o cachyos-repo.tar.xz
 ```
 
-```
+```sh
 tar xvf cachyos-repo.tar.xz
 ```
 
-```
+```sh
 cd cachyos-repo
 ```
 
-```
+```sh
 sudo ./cachyos-repo.sh
 ```
 
-```
+```sh
 cd
 ```
 
-```
+```sh
 rm -rf cachyos-repo cachyos-repo.tar.xz
 ```
 
-```
+```sh
 sudo pacman -Syu
 ```
 
-```
+```sh
 grep -n "^\[" /etc/pacman.conf
 ```
 
 # ==🟠cachy os kernel and scheduler==
 
 ### ==🟣kernel==
-```
+
+```sh
 sudo pacman -S linux-cachyos linux-cachyos-headers
 ```
 
 ### ==🟣scheduler==
-```
+
+```sh
 sudo pacman -S scx-scheds scx-tools
 ```
 
-```
+```sh
 sudo mkdir -p /etc/scx_loader
 ```
 
-```
+```sh
 sudo cp /usr/share/scx_loader/config.toml /etc/scx_loader/config.toml
 ```
 
-```
+```sh
 sudo nvim /etc/scx_loader/config.toml
 ```
 
 - paste these two lines:
-```
+
+```sh
 default_sched = "scx_bpfland"
 default_mode = "Gaming"
 ```
 
-```
+```sh
 sudo systemctl enable --now scx_loader.service
 ```
 
 ### ==🟣grub default cachy os kernel==
-```
+
+```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 - locate the cachy os kernel boot menu entry first:
-```
+
+```sh
 grep menuentry /boot/grub/grub.cfg
 ```
 
-```
+```sh
 sudo nvim /etc/default/grub
 ```
 
 - delete these 2 lines if there any:
-```
+
+```sh
 GRUB_DEFAULT=saved
 GRUB_SAVEDEFAULT=true
 ```
 
 - paste the cachy os kernel boot menu entry u found:
-```
+
+```sh
 GRUB_DEFAULT="Advanced options for Arch Linux>Arch Linux, with Linux linux-cachyos"
 ```
-Twilight-cursors 
-```
+
+```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 # ==🟠hibernation==
-```
+
+```sh
 SWAP_UUID=$(lsblk -rno UUID,FSTYPE | awk '$2=="swap"{print $1}')
 ```
 
-```
+```sh
 echo "$SWAP_UUID"
 ```
 
-```
+```sh
 sudo sed -i "s|^\(GRUB_CMDLINE_LINUX_DEFAULT=\"[^\"]*\)\"|\1 resume=UUID=$SWAP_UUID\"|" /etc/default/grub
 ```
 
-```
+```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 `reboot`
 
 # ==🟠systemd==
+
 - copy ==🔴== to ==🟣vicinae-suspend@.service== to ==🟣/etc/systemd/system==
 
-```
+```sh
 sudo systemctl daemon-reload
 ```
 
-```
+```sh
 sudo systemctl enable vicinae-suspend@$USER.service
 ```
 
-```
+```sh
 systemctl --user enable --now skwd-walld.service 
 ```
 
-```
-nvim /etc/systemd/logind.conf 
+```sh
+sudo nvim /etc/systemd/logind.conf 
 ```
 
 - uncomment or add these lines:
-```
+
+```sh
 HandlePowerKey=ignore
 HandlePowerKeyLongPress=ignore
 HandleLidSwitch=ignore
@@ -458,8 +502,10 @@ HandleLidSwitch=ignore
 `reboot`
 
 # ==🟠additional configs==
+
 ### ==🔴aliases==
-```
+
+```sh
 echo 'alias tdp1="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=1000 --fast-limit=1000 --slow-limit=1000"' >> ~/.zshrc
 echo 'alias tdp2="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=2000 --fast-limit=2000 --slow-limit=2000"' >> ~/.zshrc
 echo 'alias tdp3="sudo systemctl stop power-profiles-daemon && sudo ryzenadj --stapm-limit=3000 --fast-limit=3000 --slow-limit=3000"' >> ~/.zshrc
@@ -474,147 +520,163 @@ echo 'alias ls="lsd"' >> ~/.zshrc
 echo 'eval "$(zoxide init --cmd cd zsh)"' >> ~/.zshrc
 ```
 
-```
+```sh
 source ~/.zshrc
 ```
 
 ### ==🔴libinput 4 fingers down to mute==
-```
+
+```sh
 sudo gpasswd -a $USER input
 ```
 
-```
+```sh
 nvim ~/.config/libinput-gestures.conf
 ```
 
 - paste this:
-```
+
+```sh
 gesture swipe down 4 pactl set-sink-mute @DEFAULT_SINK@ toggle
 gesture swipe left 4 swaync-client -op -sw
 gesture swipe right 4 swaync-client -cp -sw
 ```
 
-```
+```sh
 libinput-gestures-setup autostart
 ```
 
-```
+```sh
 libinput-gestures-setup start
 ```
 
 `reboot`
 
 ### ==🔴bluetooth==
-```
+
+```sh
 sudo rfkill unblock bluetooth
 ```
 
-```
+```sh
 sudo systemctl start bluetooth
 ```
 
-```
+```sh
 bluetoothctl power on
 ```
 
-```
+```sh
 sudo systemctl enable bluetooth
 ```
 
-```
+```sh
 sudo nvim /etc/bluetooth/main.conf
 ```
 
 under ==🔴[policy]== paste:
-```
+
+```sh
 AutoEnable=true
 ```
 
-```
+```sh
 sudo nvim /etc/udev/rules.d/50-bluetooth.rules
 ```
 
 paste:
-```
+
+```sh
 SUBSYSTEM=="rfkill", ATTR{type}=="bluetooth", ATTR{state}="1"
 ```
 
-
 ### ==🔴open folders in gtk==
-```
+
+```sh
 mkdir -p ~/.config/xdg-desktop-portal
 ```
 
-```
+```sh
 nvim ~/.config/xdg-desktop-portal/hyprland-portals.conf
 ```
 
 - add this line:
-```
+
+```sh
 org.freedesktop.impl.portal.FileChooser=gtk
 ```
 
-```
+```sh
 systemctl --user restart xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
 ```
 
-```
+```sh
 xdg-mime default org.gnome.Nautilus.desktop inode/directory
 ```
 
 ### ==🔴openmouse permission==
-```
+
+```sh
    echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-attackshark.rules
    sudo udevadm control --reload-rules
    sudo udevadm trigger
 ```
 
 ### ==🔴waydroid wifi==
-```
+
+```sh
 sudo systemctl start waydroid-container
 ```
 
-```
+```sh
 sudo systemctl enable iptables
 ```
 
-```
+```sh
 sudo iptables -I FORWARD -i waydroid0 -j ACCEPT
 ```
 
-```
+```sh
 sudo iptables -I FORWARD -o waydroid0 -j ACCEPT
 ```
 
-```
+```sh
 sudo iptables -t nat -I POSTROUTING -s 192.168.240.0/24 -j MASQUERADE
 ```
 
-```
+```sh
 sudo iptables-save | sudo tee /etc/iptables/iptables.rules
 ```
 
 ### ==🔴brokkr==
-```
+
+```sh
 sudo tee /etc/udev/rules.d/51-brokkr-samsung.rules <<'EOF'
 SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", MODE="0660", TAG+="uaccess"
 EOF
 ```
 
-```
+```sh
 sudo udevadm control --reload-rules
 ```
 
-```
+```sh
 sudo udevadm trigger
 ```
 
 # ==🔴git==
+```sh
+ssh-keygen -t ed25519 -C ""
 ```
+
+```sh
 git config --global user.name "aerethium"
 ```
 
-```
+```sh
 git config --global user.email "302626587+aerethium@users.noreply.github.com"
 ```
 
+---
+
+- [l] linked to: [[hyprland dotfiles.idx]]
