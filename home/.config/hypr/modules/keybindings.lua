@@ -152,11 +152,8 @@ local night_light = false
 local night_temp  = 4000
 
 local function apply_night(msg)
-    if night_light then
-        hl.exec_cmd("hyprctl hyprsunset temperature " .. night_temp)
-    else
-        hl.exec_cmd("hyprctl hyprsunset identity")
-    end
+    local arg = night_light and ("temperature " .. night_temp) or "identity"
+    hl.exec_cmd("sh -c 'hyprctl hyprsunset " .. arg .. " >/dev/null 2>&1 || { pkill -x hyprsunset; setsid -f hyprsunset; sleep 1; hyprctl hyprsunset " .. arg .. "; }'")
     hl.exec_cmd("notify-send -t 1500 'Night light' '" .. msg .. "'")
 end
 
