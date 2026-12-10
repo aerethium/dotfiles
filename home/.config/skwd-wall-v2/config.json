@@ -26,7 +26,9 @@
       ],
       "sliceParallax": true,
       "sliceWobble": true,
-      "sliceWobbleStrength": 30
+      "sliceWobbleStrength": 30,
+      "steamThumbHeight": 1200,
+      "steamThumbWidth": 1920
     }
   },
   "features": {
@@ -41,9 +43,13 @@
       "/home/aerethium/Pictures/Wallpapers"
     ]
   },
+  "paper": {
+    "wallpaperLayer": "background"
+  },
   "performance": {
     "batterySaver": false,
-    "imageTrashDays": 30
+    "imageTrashDays": 30,
+    "maxThumbJobs": 16
   },
   "pickerLayouts": {
     "outputs": {
@@ -257,6 +263,13 @@
     "fullscreen": false,
     "maximized": true
   },
+  "postProcessOnRestore": true,
+  "postProcessing": [
+    {
+      "command": "sh -c '~/.local/bin/skwd-sync-awww \"%type%\" \"%path%\" \"%thumb%\"'",
+      "type": "all"
+    }
+  ],
   "theme": {
     "engine": "skwd-iris",
     "scheme": "neutral",
