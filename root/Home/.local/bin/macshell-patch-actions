@@ -1,0 +1,6 @@
+#!/bin/sh
+f=~/.config/quickshell/MacShell/MacBar.qml
+grep -q 'function actions(): void' "$f" && { echo "already patched"; exit 0; }
+cp "$f" "$f.bak"
+sed -i '/function apps(): void { root.spotOpen("apps"); }/a\        function actions(): void { root.spotOpen("actions"); }' "$f"
+grep -n 'function actions(): void' "$f" || echo "PATCH FAILED"

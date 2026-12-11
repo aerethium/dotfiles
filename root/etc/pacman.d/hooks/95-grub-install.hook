@@ -1,0 +1,11 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = grub
+
+[Action]
+Description = Reinstalling GRUB to the ESP and regenerating grub.cfg...
+When = PostTransaction
+Depends = grub
+Exec = /usr/bin/sh -c 'mountpoint -q /efi && grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --bootloader-id=GRUB && grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --removable && grub-mkconfig -o /boot/grub/grub.cfg'

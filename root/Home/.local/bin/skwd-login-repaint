@@ -1,0 +1,34 @@
+#!/bin/sh
+# skwd-login-repaint
+# After a log out / log in, skwd-walld keeps running but its renderer died with the old
+# session and it doesn't repaint. A few seconds after login, if no skwd renderer layer
+# exists, re-apply what skwd says is current. On a reboot skwd restores by itself, so
+# this finds the layer already there and does nothing.
+log="${XDG_CACHE_HOME:-$HOME/.cache}/skwd-awww/hook.log"
+mkdir -p "$(dirname "$log")"
+say() { printf '%s login-repaint: %s\n' "$(date +%T)" "$*" >> "$log"; }
+WE_DIR="$HOME/.local/share/Steam/steamapps/workshop/content/431960"
+
+# wait for skwd's daemon
+i=0
+while [ "$i" -lt 60 ]; do
+  skwd-helm current >/dev/null 2>&1 && break
+  sleep 0.5; i=$((i + 1))
+done
+# give skwd's own startup restore (the reboot case) time to paint first
+sleep 5
+
+if hyprctl layers 2>/dev/null | grep -q 'namespace: skwd-'; then
+  say "skwd already painting, nothing to do"; exit 0
+fi
+
+skwd-helm current --json 2>/dev/null \
+  | jq -r '.outputs[] | [.name, .type, .path, .we_id] | join("|")' \
+  | while IFS='|' read -r name type path id; do
+      target="$path"
+      [ -z "$target" ] && [ -n "$id" ] && target="$WE_DIR/$id"
+      [ -n "$target" ] || { say "$name: nothing to apply"; continue; }
+      say "$name: re-applying type=$type target=$target"
+      out=$(skwd-helm apply "$target" -o "$name" 2>&1) \
+        || { say "$name: apply failed: $out"; [ -n "$id" ] && out=$(skwd-helm apply "$id" -o "$name" 2>&1) && say "$name: applied by id"; }
+    done

@@ -8,6 +8,11 @@ sudo pacman -S nvim networkmanager git base-devel rust cargo python
 ```
 
 - see the installation steps in: [[manual installation]]
+- ==🟣shall be copied in place from the dotfiles repo (with correct order):==
+
+|File/folder's path|Purpose|
+|---|---|
+|||
 
 # ==🟠connecting to wifi==
 
@@ -49,7 +54,7 @@ makepkg -si
 # ==🟠installing essential packages for a working hyprland==
 
 ```sh
-sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse hyprland uwsm sddm hyprlock hyprsunset hyprpolkitagent qt5-wayland qt6-wayland xdg-desktop-portal-hyprland xdg-user-dirs swaync grim slurp wl-clipboard cliphist bluez bluez-utils bluetui impala brightnessctl swayosd power-profiles-daemon nautilus gvfs-mtp dolphin kitty btrfs-progs cava fuse3 noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome ttf-jetbrains-mono-nerd cava network-manager-applet tumbler playerctl python-colorthief syncthing jq hypridle hyprpm qt5ct qt6ct kvantum git-filter-repo hyprsunset skwd-wall-v2-bin skwd-lens-bin quickshell qt6-shadertools inter-font 
+sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse hyprland uwsm sddm hyprlock hyprsunset hyprpolkitagent qt5-wayland qt6-wayland xdg-desktop-portal-hyprland xdg-user-dirs swaync grim slurp wl-clipboard cliphist bluez bluez-utils bluetui impala brightnessctl swayosd power-profiles-daemon nautilus gvfs-mtp dolphin kitty btrfs-progs cava fuse3 noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome ttf-jetbrains-mono-nerd cava network-manager-applet tumbler playerctl python-colorthief syncthing jq hypridle hyprpm qt5ct qt6ct kvantum git-filter-repo hyprsunset skwd-wall-v2-bin skwd-lens-bin quickshell qt6-shadertools inter-font qt6-imageformats imagemagick qt6-multimedia-ffmpeg qt6-declarative qt6-svg wf-recorder hyprpicker inotify-tools libnotify zenity rsync wtype upower papirus-icon-theme polkit keyd grub-btrfs snapper ttf-material-symbols-variable woff2-font-awesome grub efibootmgr snapper grub-btrfs inotify-tools arch-install-scripts 
 ```
 
 ```sh
@@ -105,7 +110,7 @@ sudo loginctl enable-linger $USER
 # ==🟠installing additional apps and packages==
 
 ```sh
-sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam timeshift gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts
+sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts python-gobject libadwaita python-cryptography python-evdev wl-clipboard libpulse sshfs gtk4-layer-shell scrcpy android-tools android-udev wayvnc freerdp 
 ```
 
 ```sh
@@ -143,8 +148,19 @@ flatpak update
 `reboot`
 
 ```sh
-flatpak install flathub -y io.github.kolunmi.Bazaar org.gnome.Maps org.vinegarhq.Sober com.usebottles.bottles com.github.tchx84.Flatseal org.gnome.Loupe com.jeffser.Alpaca com.github.tenderowl.frog de.schmidhuberj.tubefeeder com.rafaelmardojai.Blanket io.bassi.Amberol io.github.seadve.Mousai org.gnome.Music org.gnome.Showtime org.gnome.clocks org.gnome.Snapshot org.gnome.Calendar org.gnome.Calculator org.nickvision.tubeconverter app.twintaillauncher.ttl org.kde.kdenlive io.github.zarestia_dev.rclone-manager
+flatpak install flathub -y io.github.kolunmi.Bazaar org.gnome.Maps org.vinegarhq.Sober com.usebottles.bottles com.github.tchx84.Flatseal org.gnome.Loupe com.jeffser.Alpaca com.github.tenderowl.frog de.schmidhuberj.tubefeeder com.rafaelmardojai.Blanket io.bassi.Amberol io.github.seadve.Mousai org.gnome.Music org.gnome.Showtime org.gnome.clocks org.gnome.Snapshot org.gnome.Calendar org.gnome.Calculator org.nickvision.tubeconverter app.twintaillauncher.ttl org.kde.kdenlive io.github.zarestia_dev.rclone-manager dev.vencord.Vesktop 
 
+```
+
+# ==🟣caelestia connect
+
+```sh
+git clone https://github.com/KingSahil/caelestia-connect
+```
+
+```sh
+cd caelestia-connect
+./install.sh
 ```
 
 # ==🟠installing hyprland plugins==
@@ -189,38 +205,23 @@ hyprpm enable dynamic-cursors
 
 ### ==🟣mac os tahoe dark theme and icons==
 
-```sh
-git clone https://github.com/kayozxo/GNOME-macOS-Tahoe
-```
-
-```sh
-cd GNOME-macOS-Tahoe && ./install.sh -d --color orange -la && cd ..
-```
-
-```sh
-cp -a gtk/Tahoe-Dark-Orange ~/.themes/ && cd ..
-```
-
-```sh
-mkdir -p ~/.icons
-```
-
-```sh
-git clone --depth 1 https://github.com/vinceliuice/MacTahoe-icon-theme.git
-```
-
-```sh
-cd MacTahoe-icon-theme && ./install.sh -d ~/.icons && cd ..
-```
-
-```sh
-rm -rf ~/.themes/*.backup.*
-```
+- copy ==🟣.icons== from the repo's ==🟣root/Home/.icons== to ==🟣~/.icons==
+- copy ==🟣gtk-3.0== from the repo's ==🟣root/Home/.config/gtk-3.0== to ==🟣~/.config/gtk-3.0==
+- copy ==🟣gtk-4.0== from the repo's ==🟣root/Home/.config/gtk-4.0== to ==🟣~/.config/gtk-4.0==
+- copy ==🟣root/Home/.local/share/icons/MacOS-Like-Dark== to ==🟣~/.local/share/icons/MacOS-Like-Dark==
 
 ### ==🟣dark theme==
 
 ```sh
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+```
+
+```sh
+gsettings set org.gnome.desktop.interface gtk-theme 'Tahoe-Dark-Orange'
+```
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme 'MacOS-Like-Dark'
 ```
 
 ```sh
@@ -241,63 +242,16 @@ org.freedesktop.impl.portal.Settings=gtk
 
 # ==🟠twilight cursor==
 
-- download: `https://www.gnome-look.org/p/1607387`
-- unzip it
-- sudo cp -r ~/Downloads/Twilight-cursors /usr/share/icons/
-- hyprctl setcursor Twilight-cursors 24
-
-```sh
-sudo nvim /etc/environment
-```
-
-- add these lines:
-
-```sh
-XCURSOR_THEME=Twilight-cursors
-XCURSOR_SIZE=24
-```
+- copy ==🟣Twilight-cursors== from the repo's ==🟣root/usr/share/icons/Twilight-cursors== to ==🟣/usr/share/icons/Twilight-cursors== (needs sudo)
+- copy ==🟣Twilight-svg== from the repo's ==🟣root/Home/.local/share/icons/Twilight-svg== to ==🟣~/.local/share/icons/Twilight-svg==
+- copy ==🟣environment== from the repo's ==🟣root/etc/environment== to ==🟣/etc/environment== (needs sudo)
+- the magnify settings are already in ==🟣lookandfeel.lua==, which comes with the ==🟣hypr== folder
 
 ```sh
 gsettings set org.gnome.desktop.interface cursor-theme 'Twilight-cursors'
 ```
 
 `reboot`
-
-```sh
-mkdir -p ~/cursor-work && cd ~/cursor-work
-```
-
-```sh
-cp -r /usr/share/icons/Twilight-cursors .
-```
-
-```sh
-hyprcursor-util --extract ./Twilight-cursors
-```
-
-```sh
-hyprcursor-util --create ./extracted_Twilight-cursors
-```
-
-```sh
-mv "theme_Extracted Theme" Twilight-hypr
-```
-
-```sh
-cp -r Twilight-hypr ~/.local/share/icons/
-```
-
-```sh
-sudo nvim /etc/environment
-```
-
-- change to:
-
-```sh
-HYPRCURSOR_THEME=Twilight-hypr
-XCURSOR_SIZE=24
-```
-
 # ==🟠oh my zsh==
 
 ```sh
@@ -451,6 +405,17 @@ GRUB_DEFAULT="Advanced options for Arch Linux>Arch Linux, with Linux linux-cachy
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
+# ==🟠macshell==
+
+- copy all the macshell folders/files from your repo to their correct places
+- now make the symlinks from the files in ==🟣~/.local/share/macshell/bin/
+
+```sh
+mkdir -p ~/.local/bin
+ln -sf ~/.local/share/macshell/bin/macshell-{start,update,install,installer,greeter-sync} ~/.local/bin/
+chmod +x ~/.local/share/macshell/bin/* ~/.local/bin/*
+```
+
 # ==🟠hibernation==
 
 ```sh
@@ -462,7 +427,19 @@ echo "$SWAP_UUID"
 ```
 
 ```sh
-sudo sed -i "s|^\(GRUB_CMDLINE_LINUX_DEFAULT=\"[^\"]*\)\"|\1 resume=UUID=$SWAP_UUID\"|" /etc/default/grub
+grep -q 'resume=' /etc/default/grub || sudo sed -i "s|^\(GRUB_CMDLINE_LINUX_DEFAULT=\"[^\"]*\)\"|\1 resume=UUID=$SWAP_UUID\"|" /etc/default/grub
+```
+
+```sh
+echo 'w /sys/power/image_size - - - - 0' | sudo tee /etc/tmpfiles.d/hibernation_image_size.conf
+```
+
+```sh
+grep -qE '^HOOKS=.*(resume|systemd)' /etc/mkinitcpio.conf || sudo sed -i '/^HOOKS=/s/filesystems/& resume/' /etc/mkinitcpio.conf
+```
+
+```sh
+sudo mkinitcpio -P
 ```
 
 ```sh
@@ -470,6 +447,120 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 `reboot`
+
+# ==🟠snapshots
+
+- make sure ==🟣0-snapshot.hook== is not in ==🟣/etc/pacman.d/hooks/00-snapshot.hook== yet
+
+```sh
+sudo chmod +x /usr/local/bin/snap-take /usr/local/bin/btrfs-rollback
+```
+
+```sh
+sudo cp -a /boot /root/boot-backup &&
+sudo umount /boot &&
+sudo mkdir -p /efi /boot/grub &&
+sudo mount /dev/nvme0n1(efi/esp partition) /efi &&
+sudo cp /efi/vmlinuz-* /boot/ &&
+sudo cp -r /efi/grub/. /boot/grub/ &&
+sudo sed -i '/[[:space:]]\/boot[[:space:]]/ s|/boot|/efi|' /etc/fstab &&
+sudo systemctl daemon-reload &&
+echo "MOVE OK"
+```
+
+```sh
+sudo cp /etc/mkinitcpio.conf /etc/mkinitcpio.conf.bak
+```
+
+```sh
+sudo sed -i 's/^HOOKS=.*/HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems resume fsck grub-btrfs-overlayfs)/' /etc/mkinitcpio.conf
+```
+
+```sh
+sudo mkinitcpio -P
+```
+
+```sh
+sudo grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --bootloader-id=GRUB
+```
+
+```sh
+sudo grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --removable
+```
+
+```sh
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+```sh
+sudo grep -m2 vmlinuz /boot/grub/grub.cfg
+```
+
+`reboot`
+
+```sh
+sudo rm /efi/vmlinuz-* /efi/initramfs-* && sudo rm -r /efi/grub
+```
+
+```sh
+sudo snapper -c root create-config /
+```
+
+```sh
+sudo sed -i 's/^TIMELINE_CREATE=.*/TIMELINE_CREATE="no"/' /etc/snapper/configs/root
+```
+
+```sh
+sudo systemctl disable --now snapper-timeline.timer
+```
+
+```sh
+sudo tee -a /etc/default/grub-btrfs/config >/dev/null <<'EOF'
+GRUB_BTRFS_SUBMENUNAME="Snapshots"
+GRUB_BTRFS_LIMIT="40"
+GRUB_BTRFS_TITLE_FORMAT=("description" "snapshot")
+EOF
+```
+
+- only now, put ==🟣00-snapshot.hook== inside ==🟣/etc/pacman.d/hooks/==, then:
+
+```sh
+sudo systemctl daemon-reload
+```
+
+```sh
+sudo systemctl enable --now snap-boot.service grub-btrfsd.service
+```
+
+```sh
+sudo snap-take manual
+```
+
+```sh
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now snap-timer.timer
+systemctl list-timers snap-timer.timer
+```
+
+```sh
+sudo snapper -c root list
+```
+
+## ==🟣usage:
+
+```sh
+sudo snap-take manual          # take a snapshot
+```
+
+```sh
+sudo snapper -c root list      # list snapshots
+```
+
+- when something breaks, run ==🟣sudo btrfs-rollback N==, where ==🟣N== is the snapshot's number, then reboot. that's the only step that makes a snapshot permanent
 
 # ==🟠systemd==
 
@@ -485,6 +576,10 @@ sudo systemctl enable vicinae-suspend@$USER.service
 
 ```sh
 systemctl --user enable --now skwd-walld.service 
+```
+
+```sh
+sudo systemctl enable --now keyd
 ```
 
 ```sh
@@ -665,6 +760,7 @@ sudo udevadm trigger
 ```
 
 # ==🔴git==
+
 ```sh
 ssh-keygen -t ed25519 -C ""
 ```
@@ -676,6 +772,7 @@ git config --global user.name "aerethium"
 ```sh
 git config --global user.email "302626587+aerethium@users.noreply.github.com"
 ```
+
 
 ---
 

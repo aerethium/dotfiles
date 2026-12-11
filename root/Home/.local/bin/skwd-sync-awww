@@ -1,0 +1,107 @@
+#!/bin/sh
+# skwd-sync-awww <type> <path> <thumb>
+# Keeps awww (what MacShell's glass + lock screen read) in sync with skwd,
+# always as an image pre-cropped to the screen size (cover-fill, like skwd).
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/skwd-awww"; mkdir -p "$cache"
+log="$cache/hook.log"
+say() { printf '%s %s\n' "$(date +%T)" "$*" >> "$log"; }
+[ "$(wc -c < "$log" 2>/dev/null || echo 0)" -gt 100000 ] && : > "$log"
+
+self="$HOME/.local/bin/skwd-sync-awww"
+WE_ASSETS="$HOME/.local/share/Steam/steamapps/common/wallpaper_engine/assets"
+WE_DIR="$HOME/.local/share/Steam/steamapps/workshop/content/431960"
+
+size=$(awww query 2>/dev/null | grep -o '[0-9]\{3,\}x[0-9]\{3,\}' | head -n1)
+[ -n "$size" ] || size=1920x1200
+W=${size%x*}; H=${size#*x}
+FIT="scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}"
+
+put() {
+  awww query >/dev/null 2>&1 || { setsid awww-daemon >/dev/null 2>&1 & sleep 0.5; }
+  awww img --transition-type none "$1" && say "awww <- $1"
+}
+key() { printf '%s|%s|%s' "$1" "$size" "$(stat -c %Y "$1")" | md5sum | cut -c1-12; }
+
+# any image -> png cropped to the screen size
+shape() {
+  out="$cache/$(key "$1")-v3.png"
+  [ -s "$out" ] || magick "$1[0]" -filter Lanczos -resize "${W}x${H}^" -gravity center -extent "${W}x${H}" "$out" 2>/dev/null \
+    || ffmpeg -loglevel error -y -i "$1" -vf "$FIT" -frames:v 1 "$out" 2>/dev/null || return 1
+  printf '%s' "$out"
+}
+# video -> frame at 1s, cropped to the screen size
+frame_of() {
+  out="$cache/$(key "$1")-v3.png"
+  [ -s "$out" ] || ffmpeg -loglevel error -y -ss 1 -i "$1" -frames:v 1 -vf "$FIT" "$out" 2>/dev/null \
+    || ffmpeg -loglevel error -y -i "$1" -frames:v 1 -vf "$FIT" "$out" 2>/dev/null || return 1
+  printf '%s' "$out"
+}
+
+# ---- background mode: render a WE scene once at full screen size -------------
+if [ "$1" = "--render" ]; then
+  folder="$2"; id="$3"
+  out="$cache/scene-$id-$size.png"; tmp="$cache/scene-$id-$size.tmp.png"
+  [ -s "$out" ] && exit 0
+  lock="$cache/render-$id.lock"
+  mkdir "$lock" 2>/dev/null || exit 0
+  trap 'rmdir "$lock" 2>/dev/null' EXIT
+  rm -f "$tmp"
+  linux-wallpaperengine --silent --fps 30 --disable-mouse \
+    --assets-dir "$WE_ASSETS" --window "0x0x${W}x${H}" \
+    --screenshot "$tmp" --screenshot-delay 30 "$folder" >/dev/null 2>&1 &
+  pid=$!
+  i=0
+  while [ "$i" -lt 50 ]; do
+    [ -s "$tmp" ] && break
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 0.5; i=$((i + 1))
+  done
+  sleep 1
+  kill "$pid" 2>/dev/null; sleep 0.3; kill -9 "$pid" 2>/dev/null
+  [ -s "$tmp" ] || { say "scene render failed: $id"; rm -f "$tmp"; exit 1; }
+  mv "$tmp" "$out"; say "scene rendered: $out"
+  # only swap it in if skwd is still showing this scene
+  cur=$(skwd-helm current --json 2>/dev/null | jq -r '.outputs[0].we_id // empty')
+  [ "$cur" = "$id" ] && put "$out"
+  exit 0
+fi
+
+# ---- normal mode -------------------------------------------------------------
+type="$1"; path="$2"; thumb="$3"
+say "apply type=$type path=$path thumb=$thumb"
+
+# for WE, skwd hands over just the workshop id (not a folder): rebuild the folder
+if [ "$type" = we ] && [ ! -d "$path" ]; then
+  id="$path"
+  case "$id" in ""|*[!0-9]*) id=$(skwd-helm current --json 2>/dev/null | jq -r '.outputs[0].we_id // empty') ;; esac
+  [ -n "$id" ] && path="$WE_DIR/$id" && say "path rebuilt: $path"
+fi
+
+best=""
+if [ -d "$path" ]; then
+  # Wallpaper Engine folder: ask project.json what it really is
+  id=$(basename "$path")
+  wtype=$(jq -r '.type // empty' "$path/project.json" 2>/dev/null | tr 'A-Z' 'a-z')
+  say "we folder id=$id project-type=${wtype:-unknown}"
+  case "$wtype" in
+    video)
+      f=$(jq -r '.file // empty' "$path/project.json" 2>/dev/null)
+      [ -f "$path/$f" ] && best=$(frame_of "$path/$f") ;;
+    scene)
+      r="$cache/scene-$id-$size.png"
+      if [ -s "$r" ]; then best="$r"
+      else setsid "$self" --render "$path" "$id" >/dev/null 2>&1 & fi ;;
+  esac
+elif [ -f "$path" ]; then
+  case "$type:$path" in
+    image:*.png|image:*.PNG|image:*.jpg|image:*.JPG|image:*.jpeg|image:*.JPEG) best="$path" ;;
+    video:*) best=$(frame_of "$path") ;;
+    *) best=$(shape "$path") ;;
+  esac
+fi
+
+# nothing better yet (e.g. scene still rendering): the thumb, cropped, as a placeholder
+[ -n "$best" ] || { [ -f "$thumb" ] && best=$(shape "$thumb"); }
+
+if [ -n "$best" ] && [ -f "$best" ]; then put "$best"
+else say "NOTHING to apply (type=$type path=$path thumb=$thumb)"; exit 1; fi

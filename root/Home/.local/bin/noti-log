@@ -1,0 +1,20 @@
+#!/bin/sh
+# logs every notification to ~/Notifications/YYYY/MM/YYYY-MM-DD.md as a markdown table
+
+set -- $(date '+%Y %m %F %T')        # one timestamp, so midnight can't split it
+year=$1; month=$2; day=$3; time=$4
+
+dir="$HOME/Notifications/$year/$month"
+file="$dir/$day.md"
+mkdir -p "$dir"
+
+if [ ! -f "$file" ]; then
+    printf '# Notifications — %s\n\n| Time | App | Title | Body |\n|------|-----|-------|------|\n' \
+        "$(date -d "$day" '+%A, %d %B %Y')" > "$file"
+fi
+
+# one line per row, and | would break the table
+esc() { printf '%s' "$1" | tr '\n' ' ' | sed 's/|/\\|/g'; }
+
+printf '| %s | %s | %s | %s |\n' "$time" \
+    "$(esc "$SWAYNC_APP_NAME")" "$(esc "$SWAYNC_SUMMARY")" "$(esc "$SWAYNC_BODY")" >> "$file"

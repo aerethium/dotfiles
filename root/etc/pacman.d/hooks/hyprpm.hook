@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = hyprland
+Target = hyprland-git
+
+[Action]
+Description = Rebuilding Hyprland plugins (hyprpm update)...
+When = PostTransaction
+Exec = /usr/local/bin/hyprpm-after-update

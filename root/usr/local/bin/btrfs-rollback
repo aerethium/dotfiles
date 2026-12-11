@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ "$EUID" -eq 0 ] || exec sudo "$0" "$@"
+N=${1:?usage: btrfs-rollback <snapshot number>}
+DEV=$(findfs "$(grep -o 'root=[^ ]*' /proc/cmdline | cut -d= -f2-)")
+ESP=$(findmnt -no SOURCE /efi)
+TOP=$(mktemp -d); NEW=$(mktemp -d)
+mount -o subvolid=5 "$DEV" "$TOP"
+trap 'umount -R "$NEW" 2>/dev/null || true; umount "$TOP" || true; rmdir "$TOP" "$NEW" || true' EXIT
+SNAP="$TOP/@/.snapshots/$N/snapshot"
+[ -d "$SNAP" ] || { echo "snapshot $N not found"; exit 1; }
+snapper -c root list | awk -v n="$N" '$1==n' || true
+read -rp "Make snapshot $N your system? [y/N] " a
+[ "$a" = y ] || exit 0
+OLD="@.before-rollback-$(date +%Y%m%d-%H%M%S)"
+btrfs subvolume snapshot "$SNAP" "$TOP/@new"
+rm -f "$TOP/@new/var/lib/pacman/db.lck"
+sed -i -E '/btrfs/ { /subvol=/ { s/subvolid=[0-9]+,//; s/,subvolid=[0-9]+// } }' "$TOP/@new/etc/fstab"
+rmdir "$TOP/@new/.snapshots"
+mv "$TOP/@" "$TOP/$OLD"
+mv "$TOP/$OLD/.snapshots" "$TOP/@new/.snapshots"
+mv "$TOP/@new" "$TOP/@"
+mount -o subvol=@ "$DEV" "$NEW"
+mount "$ESP" "$NEW/efi"
+arch-chroot "$NEW" sh -c 'grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --bootloader-id=GRUB && grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/boot --removable && grub-mkconfig -o /boot/grub/grub.cfg' ||
+  { echo "WARNING: GRUB reinstall failed. Do NOT reboot; paste this output."; exit 1; }
+echo "Done. Old system kept as $OLD. Reboot now."

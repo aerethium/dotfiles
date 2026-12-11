@@ -1,0 +1,5 @@
+#!/bin/sh
+# macshell-installer: opens the MacShell graphical installer (it runs /home/aerethium/.local/share/macshell/bin/macshell-install)
+export MACSHELL_INSTALL_SH="/home/aerethium/.local/share/macshell/bin/macshell-install"
+export MACSHELL_FROM_DIR="/home/aerethium/macshell-test/MacShell"
+exec qs -p "/home/aerethium/.local/share/macshell/MacInstaller" "$@"

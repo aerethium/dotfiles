@@ -1,0 +1,29 @@
+#!/bin/sh
+# runs hyprpm update as the user running Hyprland, after a Hyprland upgrade
+
+user=$(ps -C Hyprland -o user= | head -n1)
+[ -n "$user" ] || user=$SUDO_USER
+if [ -z "$user" ] || [ "$user" = root ]; then
+    echo "hyprpm hook: couldn't find your user, run 'hyprpm update' yourself"
+    exit 0
+fi
+
+uid=$(id -u "$user")
+home=$(getent passwd "$user" | cut -d: -f6)
+
+runuser -u "$user" -- env HOME="$home" \
+    XDG_RUNTIME_DIR="/run/user/$uid" \
+    DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+    sh -c '
+log="$XDG_RUNTIME_DIR/hyprpm-hook.log"
+hyprpm update 2>&1 | tee "$log"
+# the reload into the running Hyprland always fails from here (and should),
+# so judge by whether the update itself finished
+if grep -q "Done!" "$log" && ! grep -qi "failed to build" "$log"; then
+    notify-send -a "hyprpm" -i emblem-ok-symbolic \
+        "Plugins rebuilt, aerethium" "Hyprland was updated. Log out and back in to load them."
+else
+    notify-send -a "hyprpm" -u critical -i dialog-warning \
+        "hyprpm update failed, aerethium" "Check $log to see why."
+fi'
+exit 0

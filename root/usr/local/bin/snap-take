@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ "$(findmnt -no FSTYPE /)" = btrfs ] || { echo "snap-take: / is not btrfs (snapshot boot?), skipping"; exit 0; }
+cat=${1:-manual}
+snapper --no-dbus -c root create -d "$cat $(date '+%F %H:%M')"
+mapfile -t old < <(snapper --no-dbus --csvout -c root list --columns number,description |
+  awk -F, -v c="$cat" '{gsub(/"/,""); split($2,a," "); if (a[1]==c) print $1}' |
+  sort -n | head -n -10)
+if ((${#old[@]})); then snapper --no-dbus -c root delete "${old[@]}"; fi

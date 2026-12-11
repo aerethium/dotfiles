@@ -1,0 +1,9 @@
+[Unit]
+Description=Boot snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/snap-take boot
+
+[Install]
+WantedBy=multi-user.target

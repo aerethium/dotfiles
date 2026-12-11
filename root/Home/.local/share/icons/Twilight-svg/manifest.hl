@@ -1,0 +1,4 @@
+name = Twilight-svg
+description = SVG hyprcursor build of Twilight-Cursors
+version = 0.1
+cursors_directory = hyprcursors

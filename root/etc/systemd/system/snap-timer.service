@@ -1,0 +1,6 @@
+[Unit]
+Description=Timed snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/snap-take timer

@@ -1,0 +1,28 @@
+{
+  "tempUnit": "C",
+  "locMode": "city",
+  "cityName": "mdiq",
+  "widgetScale": 1,
+  "widgets": [
+    {
+      "id": "wmxgvfc0v1ca",
+      "type": "weather",
+      "style": "liquid",
+      "size": "large",
+      "mode": "auto",
+      "src": "",
+      "x": 42,
+      "y": 662
+    },
+    {
+      "id": "wmxgvl3ua303",
+      "type": "player",
+      "style": "liquid",
+      "size": "medium",
+      "mode": "auto",
+      "src": "",
+      "x": 42,
+      "y": 258
+    }
+  ]
+}

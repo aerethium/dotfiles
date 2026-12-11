@@ -1,0 +1,8 @@
+#
+# This file is parsed by pam_env module
+#
+# Syntax: simple "KEY=VAL" pairs on separate lines
+#
+HYPRCURSOR_THEME=Twilight-svg
+XCURSOR_SIZE=24
+HYPRCURSOR_SIZE=40
