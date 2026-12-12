@@ -564,14 +564,14 @@ sudo snapper -c root list      # list snapshots
 
 # ==🟠systemd==
 
-- copy ==🔴== to ==🟣vicinae-suspend@.service== to ==🟣/etc/systemd/system==
+- copy ==🟣bluetooth-unblock.service== from the repo's ==🟣root/etc/systemd/system/== to ==🟣/etc/systemd/system==
 
 ```sh
 sudo systemctl daemon-reload
 ```
 
 ```sh
-sudo systemctl enable vicinae-suspend@$USER.service
+sudo systemctl enable bluetooth-unblock.service
 ```
 
 ```sh
@@ -646,44 +646,6 @@ libinput-gestures-setup start
 ```
 
 `reboot`
-
-### ==🔴bluetooth==
-
-```sh
-sudo rfkill unblock bluetooth
-```
-
-```sh
-sudo systemctl start bluetooth
-```
-
-```sh
-bluetoothctl power on
-```
-
-```sh
-sudo systemctl enable bluetooth
-```
-
-```sh
-sudo nvim /etc/bluetooth/main.conf
-```
-
-under ==🔴[policy]== paste:
-
-```sh
-AutoEnable=true
-```
-
-```sh
-sudo nvim /etc/udev/rules.d/50-bluetooth.rules
-```
-
-paste:
-
-```sh
-SUBSYSTEM=="rfkill", ATTR{type}=="bluetooth", ATTR{state}="1"
-```
 
 ### ==🔴open folders in gtk==
 
