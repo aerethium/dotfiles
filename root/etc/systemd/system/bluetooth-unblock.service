@@ -1,0 +1,12 @@
+[Unit]
+Description=Unblock Bluetooth rfkill and power the adapter on
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rfkill unblock bluetooth
+ExecStart=-/usr/bin/bluetoothctl power on
+
+[Install]
+WantedBy=multi-user.target
