@@ -153,7 +153,8 @@ hl.bind(mainMod .. " + B", function()
         hl.exec_cmd("notify-send -t 1500 'Transparency + blur' 'ON'")
     end
 end)
-
+-- reloading-forked-top-bar
+hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd([[sh -c 'pkill -f "ryoku-shell daemon"; sleep 0.7; RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH setsid -f $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon']]))
 -- Snappy Switcher: ALT + TAB / ALT + SHIFT + TAB (MRU window switcher)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("snappy-switcher prev --mod alt"))
