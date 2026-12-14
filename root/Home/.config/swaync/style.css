@@ -140,3 +140,31 @@ scale slider { background: @fg; border-radius: 100%; min-width: 14px; min-height
 }
 .control-center .notification-action { padding: 3px; margin: 4px; font-size: 12px; }
 .control-center .close-button { min-width: 20px; min-height: 20px; }
+.floating-notifications { margin-top: 12px; }
+.floating-notifications { margin-top: 12px; }
+
+/* stage: opaque + compact popups */
+.notification-row .notification-background .notification,
+.floating-notifications .notification-background .notification {
+  background: rgba(10, 10, 10, 0.96);
+  padding: 2px;
+}
+.notification-content { padding: 6px 8px; }
+.notification-content .summary { font-size: 12px; }
+.notification-content .body { font-size: 11px; }
+.control-center, .control-center .widget-title, .control-center .notification-row .notification-background {
+  background: rgba(10, 10, 10, 0.96);
+}
+
+/* stage: opaque + compact popups */
+.notification-row .notification-background .notification,
+.floating-notifications .notification-background .notification {
+  background: rgba(10, 10, 10, 0.96);
+  padding: 2px;
+}
+.notification-content { padding: 6px 8px; }
+.notification-content .summary { font-size: 12px; }
+.notification-content .body { font-size: 11px; }
+.control-center, .control-center .widget-title, .control-center .notification-row .notification-background {
+  background: rgba(10, 10, 10, 0.96);
+}
