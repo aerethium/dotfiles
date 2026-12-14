@@ -41,11 +41,11 @@ hl.window_rule({
 })
 
 -- tauon in z, vesktop in x, whatsapp in c, without leaving the current workspace
-for app, ws in pairs({ tauon = "z", vesktop = "x", whatsapp = "c" }) do
+for app, ws in pairs({ tauon = "97", vesktop = "98", whatsapp = "99" }) do
     hl.window_rule({
         name  = "send-" .. app,
         match = { class = "(?i).*" .. app .. ".*" },
-        workspace = "name:" .. ws .. " silent",
+        workspace = ws .. " silent",
         suppress_event = "activate activatefocus",
     })
 end

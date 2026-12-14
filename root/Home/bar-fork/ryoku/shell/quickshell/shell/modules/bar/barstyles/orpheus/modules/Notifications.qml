@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import shell.services
 import "../kit" as K
 
@@ -10,10 +11,38 @@ Item {
     required property string lane
     property bool present: true
 
-    readonly property int count: (Notifs.tracked || []).length
+    // state comes from swaync itself (swaync-client -swb streams JSON)
+    property string alt: "none"
+    property int count: 0
+    readonly property bool dnd: alt.indexOf("dnd") === 0
+    readonly property bool pending: alt.endsWith("notification")
     readonly property string hintText: {
         const amount = count + (count === 1 ? " notification" : " notifications");
-        return Notifs.dnd ? "Do not disturb, " + amount : amount;
+        return dnd ? "Do not disturb, " + amount : amount;
+    }
+
+    Process {
+        id: watcher
+        running: true
+        command: ["swaync-client", "-swb"]
+        stdout: SplitParser {
+            onRead: line => {
+                try {
+                    const data = JSON.parse(line);
+                    root.alt = String(data.alt || "none");
+                    const parsed = parseInt(data.text);
+                    root.count = isNaN(parsed) ? (root.pending ? 1 : 0) : parsed;
+                } catch (error) {}
+            }
+        }
+    }
+
+    // swaync restarted or started late: reconnect
+    Timer {
+        interval: 3000
+        repeat: true
+        running: !watcher.running
+        onTriggered: watcher.running = true
     }
 
     implicitWidth: body.implicitWidth + 2 * K.Style.hitPad
@@ -34,10 +63,10 @@ Item {
             id: bell
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            name: Notifs.dnd ? "notifications_off" : "notifications"
+            name: root.dnd ? "notifications_paused" : "notifications"
             size: K.Style.barIcon
-            tone: Notifs.dnd ? "faint" : "dim"
-            filled: root.count > 0 && !Notifs.dnd
+            tone: "dim"
+            filled: root.dnd || root.pending
         }
 
         K.Badge {
@@ -45,7 +74,7 @@ Item {
             anchors.left: bell.right
             anchors.leftMargin: -K.Style.s1
             anchors.verticalCenter: parent.verticalCenter
-            count: root.count
+            count: 0
         }
     }
 

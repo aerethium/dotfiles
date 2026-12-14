@@ -158,6 +158,7 @@ Item {
                 cornerRadius: 15
                 fontPixelSize: 13
                 baseColor: Py.ThemeBackend.surface1
+                accentColor: PowerProfiles.profile === "performance" ? "#FF453A" : PowerProfiles.profile === "power-saver" ? "#30D158" : Py.ThemeBackend.blue
                 options: (PowerProfiles.profiles || []).map(p => modes.names[p] || p)
                 onValueChanged: index => PowerProfiles.setProfile(PowerProfiles.profiles[index])
 

@@ -61,24 +61,23 @@ local function slide(style)
 end
 local function go(ws)
     local cur = hl.get_active_workspace()
-    local named = cur and (cur.name == "z" or cur.name == "x" or cur.name == "c")
+    local named = cur and (tonumber(cur.name) or 0) >= 97
     if named then slide("slidevert top") end
     hl.dispatch(hl.dsp.focus({ workspace = ws }))
     if named then slide("slide") end
 end
 
-local ws_keys = { ["1"] = 1, ["2"] = 2, ["3"] = 3, A = 4, S = 5, D = 6, ["7"] = 7, ["8"] = 8, ["9"] = 9 }
+local ws_keys = { ["1"] = 1, ["2"] = 2, ["3"] = 3, A = 94, S = 95, D = 96, ["7"] = 7, ["8"] = 8, ["9"] = 9 }
 for key, ws in pairs(ws_keys) do
     hl.bind(mainMod .. " + " .. key, function() go(ws) end)
     if key ~= "S" then hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws })) end
 end
 
 -- Named workspaces z / x / c (slide bottom to top)
-for _, name in ipairs({ "z", "x", "c" }) do
-    local key = name:upper()
-    hl.workspace_rule({ workspace = "name:" .. name, animation = "slidevert bottom" })
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = "name:" .. name }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = "name:" .. name }))
+for key, ws in pairs({ Z = 97, X = 98, C = 99 }) do
+    hl.workspace_rule({ workspace = tostring(ws), animation = "slidevert bottom" })
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = ws }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
 end
 
 -- SUPER + 0: open a new workspace right after the highest one that exists
@@ -86,7 +85,7 @@ hl.bind(mainMod .. " + 0", function()
     local ok = pcall(function()
         local max = 0
         for _, w in ipairs(hl.get_workspaces()) do
-            if w.id and w.id > max then max = w.id end
+            if w.id and w.id < 94 and w.id > max then max = w.id end
         end
         hl.dispatch(hl.dsp.focus({ workspace = max + 1 }))
     end)
@@ -154,7 +153,7 @@ hl.bind(mainMod .. " + B", function()
     end
 end)
 -- reloading-forked-top-bar
-hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd([[sh -c 'pkill -x ryoku-shell; pkill -f "[q]s -c shell"; sleep 0.7; RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH setsid -f $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon']]))
+hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd([[sh -c 'pkill -x ryoku-shell; pkill -f "[q]s -c shell"; sleep 0.7; XDG_SESSION_ID=none RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH setsid -f $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon']]))
 -- Snappy Switcher: ALT + TAB / ALT + SHIFT + TAB (MRU window switcher)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("snappy-switcher prev --mod alt"))

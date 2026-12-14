@@ -32,7 +32,7 @@
     }
   },
   "features": {
-    "matugen": true
+    "matugen": false
   },
   "general": {
     "notifyOnWallpaperChange": false,
@@ -271,6 +271,7 @@
     }
   ],
   "theme": {
+    "authority": "skwd",
     "engine": "skwd-iris",
     "policy": "wallpaper",
     "scheme": "neutral",

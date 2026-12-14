@@ -168,3 +168,5 @@ scale slider { background: @fg; border-radius: 100%; min-width: 14px; min-height
 .control-center, .control-center .widget-title, .control-center .notification-row .notification-background {
   background: rgba(10, 10, 10, 0.96);
 }
+
+.control-center-list-placeholder image { -gtk-icon-source: url("file:///home/aerethium/.config/swaync/trophy.svg"); }

@@ -18,5 +18,6 @@ hl.on("hyprland.start", function()
     -- MacShell: Spotlight, OSD, widgets, settings (restarts itself if it crashes)
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
     hl.exec_cmd("sh ~/.local/bin/skwd-login-repaint")
-	hl.exec_cmd("env RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon")
+	hl.exec_cmd("env XDG_SESSION_ID=none RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon")
+
 end)

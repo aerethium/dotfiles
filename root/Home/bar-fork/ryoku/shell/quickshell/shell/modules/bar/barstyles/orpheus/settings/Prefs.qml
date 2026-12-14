@@ -131,8 +131,8 @@ Singleton {
             mirror: true,
             feel: "fluid",
             workspaceStyle: "dots",
-            workspaceShowEmpty: true,
-            workspaceSpare: true,
+            workspaceShowEmpty: false,
+            workspaceSpare: false,
             showDate: true,
             seconds: false,
             voiceWeather: true,
@@ -185,8 +185,8 @@ Singleton {
         case "feel": return choice(value, ["fluid", "tight"], "fluid");
         case "workspaceStyle": return choice(value,
             ["dots", "numbers", "kanji", "greek", "dashes", "icons"], "dots");
-        case "workspaceShowEmpty": return flag(value, true);
-        case "workspaceSpare": return flag(value, true);
+        case "workspaceShowEmpty": return flag(value, false);
+        case "workspaceSpare": return flag(value, false);
         case "showDate": return flag(value, true);
         case "seconds": return flag(value, false);
         case "voiceWeather": return flag(value, true);

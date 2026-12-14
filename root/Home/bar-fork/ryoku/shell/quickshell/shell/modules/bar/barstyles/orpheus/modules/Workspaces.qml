@@ -130,17 +130,38 @@ Item {
                 number: Number.isFinite(rank) && rank > 0 ? rank : index + 1,
                 active: workspace.active === true,
                 occupied: occupied,
-                urgent: workspace.urgent === true,
+                urgent: false,
                 apps: apps,
                 windowCount: count
             });
         }
+        // always visible: 1 2 3 and a s d (94-96)
+        const always = ["1", "2", "3", "94", "95", "96"];
+        for (let i = 0; i < always.length; ++i) {
+            const name = always[i];
+            if (shown.some(row => String(row.label) === name))
+                continue;
+            shown.push({ key: Number(name), label: name, number: Number(name), active: false,
+                occupied: false, urgent: false, apps: [], windowCount: 0 });
+        }
+
+        // order: 1 2 3, a s d, other numbers, then z x c (97-99)
+        const groupOf = label => {
+            if (!/^\d+$/.test(label)) return 4;
+            const n = Number(label);
+            if (n <= 3) return 0;
+            if (n >= 94 && n <= 96) return 1;
+            if (n >= 97 && n <= 99) return 3;
+            return 2;
+        };
         shown.sort((left, right) => {
-            const leftIndex = Number(left.number);
-            const rightIndex = Number(right.number);
-            if (!Number.isFinite(leftIndex) || !Number.isFinite(rightIndex))
-                return 0;
-            return leftIndex - rightIndex;
+            const a = String(left.label);
+            const b = String(right.label);
+            const ga = groupOf(a);
+            const gb = groupOf(b);
+            if (ga !== gb) return ga - gb;
+            if (ga === 4) return a.localeCompare(b);
+            return Number(a) - Number(b);
         });
         return S.Prefs.workspaceShowEmpty && Wm.workspaceModel === "fixed"
             ? root.padded(shown) : shown;

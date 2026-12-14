@@ -30,7 +30,7 @@
   "transition-time": 200,
   "hide-on-clear": false,
   "hide-on-action": true,
-  "text-empty": "No Notifications",
+  "text-empty": "You're all caught up",
   "script-fail-notify": true,
   "scripts": {
     "example-script": {

@@ -72,7 +72,7 @@ open whatsapp gtk-launch "$(basename "$wa")"
 
 # --- workspace apps, one after the other ---
 open_on 1 zen      zen-browser
-open_on 4 obsidian obsidian
+open_on 94 obsidian obsidian
 
 # --- check everything ---
 missing=""

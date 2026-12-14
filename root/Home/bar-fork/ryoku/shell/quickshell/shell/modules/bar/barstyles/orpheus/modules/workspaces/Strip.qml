@@ -24,14 +24,14 @@ Item {
 
     readonly property real previewScale: unit / Math.max(1, K.Style.barH)
     readonly property real u: K.Style.scale * previewScale
-    readonly property real pitch: 26 * u
+    readonly property real pitch: 17 * u
     readonly property real smoothing: square ? 3 : 8
 
     // Square marks keep a small corner; liquid marks are full pills.
     function cornerFor(height) {
         return square ? Math.min(3 * u, height / 2) : height / 2;
     }
-    readonly property color occupiedColor: Theme.blend(K.Style.tint16, K.Style.base)
+    readonly property color occupiedColor: Qt.rgba(0.11, 0.11, 0.12, 0.8)
     readonly property string requestedMode: ["dots", "numbers", "kanji", "greek", "dashes", "icons"].indexOf(style) >= 0
         ? style : "dots"
     readonly property string mode: requestedMode === "kanji" && !UiPreferences.showJapaneseGloss ? "numbers" : requestedMode
@@ -177,7 +177,7 @@ Item {
             group: occupiedGroup
             x: index * root.pitch + (root.pitch - implicitWidth) / 2
             y: (root.height - implicitHeight) / 2
-            implicitWidth: occupied && root.mode !== "dashes" ? 16 * root.u : 0
+            implicitWidth: occupied && root.mode !== "dashes" && root.mode !== "dots" ? 16 * root.u : 0
             implicitHeight: 16 * root.u
             opacity: implicitWidth > 0 ? 1 : 0
             topLeftRadius: root.cornerFor(implicitHeight)
@@ -249,7 +249,7 @@ Item {
     BlobRect {
         id: activeDrop
         z: 1
-        visible: root.activeIndex >= 0
+        visible: root.activeIndex >= 0 && root.mode !== "dots"
         group: activeGroup
         x: root.shownActiveX
         y: (root.height - implicitHeight) / 2
@@ -261,6 +261,33 @@ Item {
         bottomLeftRadius: root.cornerFor(implicitHeight)
         bottomRightRadius: root.cornerFor(implicitHeight)
         deformScale: 0
+    }
+
+    Item {
+        id: indicator
+        z: 3
+        visible: root.mode === "dots" && root.activeIndex >= 0
+        readonly property real lean: 0.445
+        readonly property real barHeight: 16 * root.u
+        readonly property real thick: 4.4 * root.u
+        readonly property real span: Math.abs(root.rightEdge - root.leftEdge) * root.pitch
+        x: Math.min(root.leftEdge, root.rightEdge) * root.pitch
+            + (root.pitch - (thick + lean * barHeight)) / 2
+        y: (root.height - barHeight) / 2
+        width: thick + span
+        height: barHeight
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 1.4 * root.u
+            color: K.Style.ink
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(1, -indicator.lean, 0, indicator.lean * indicator.barHeight,
+                                     0, 1, 0, 0,
+                                     0, 0, 1, 0,
+                                     0, 0, 0, 1)
+            }
+        }
     }
 
     Row {
@@ -288,11 +315,12 @@ Item {
 
                 Rectangle {
                     anchors.centerIn: parent
-                    visible: root.mode === "dots" && !slot.occupied && !slot.active
-                    width: 5 * root.u
-                    height: width
-                    radius: width / 2
-                    color: K.Style.inkFaint
+                    visible: root.mode === "dots"
+                    width: 2.8 * root.u
+                    height: 16 * root.u
+                    radius: 1.4 * root.u
+                    rotation: 24
+                    color: slot.occupied ? "#e6e6e6" : "#2a2a2a"
                 }
 
                 Rectangle {

@@ -32,6 +32,10 @@ Item {
             return "partly_cloudy_day";
         if (value === 3)
             return "cloud";
+        if (value === 45 || value === 48)
+            return "foggy";
+        if (value >= 51 && value <= 57)
+            return "rainy_light";
         if (value >= 51 && value <= 67)
             return "rainy";
         if (value >= 71 && value <= 77)
@@ -41,6 +45,22 @@ Item {
         if (value >= 95)
             return "thunderstorm";
         return "cloud";
+    }
+
+    function weatherColor(code, isDay) {
+        const value = Number(code);
+        if (value === 0) return isDay ? "#FFD60A" : "#AEB9E8";
+        if (value === 1 || value === 2) return "#F2C94C";
+        if (value === 3) return "#9AA0A6";
+        if (value === 45 || value === 48) return "#A7B1BC";
+        if (value >= 51 && value <= 57) return "#7FC8F8";
+        if (value >= 61 && value <= 65) return "#3B9CFF";
+        if (value === 66 || value === 67) return "#64D2FF";
+        if (value >= 71 && value <= 77) return "#E8F4FF";
+        if (value >= 80 && value <= 82) return "#0A84FF";
+        if (value === 85 || value === 86) return "#DCEBFF";
+        if (value >= 95) return "#FFB020";
+        return "#9AA0A6";
     }
 
     Row {
@@ -83,6 +103,8 @@ Item {
                     root.currentWeather ? root.currentWeather.isDay === true : true)
                 size: K.Style.barIcon
                 tone: "dim"
+                color: root.weatherColor(root.currentWeather ? root.currentWeather.code : -1,
+                    root.currentWeather ? root.currentWeather.isDay === true : true)
             }
 
             K.Label {

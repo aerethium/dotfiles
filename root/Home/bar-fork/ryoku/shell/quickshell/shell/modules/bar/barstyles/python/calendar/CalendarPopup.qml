@@ -796,7 +796,7 @@ Item {
                                         Layout.alignment: Qt.AlignHCenter
                                         text: modelData ? (modelData.icon || (window.weatherData && window.weatherData.forecast[window.weatherView] ? window.weatherData.forecast[window.weatherView].icon : "")) : ""
                                         font.family: ThemeBackend.fontFamily
-                                        font.pixelSize: window.s(16.5)
+                                        font.pixelSize: window.s(24)
                                         color: (isHighlighted && !hourGlass.active) ? window.base : (modelData ? (modelData.hex || window.text) : window.text)
                                     }
 
