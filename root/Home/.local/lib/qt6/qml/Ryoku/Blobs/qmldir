@@ -1,0 +1,8 @@
+module Ryoku.Blobs
+linktarget ryoku-blobsplugin
+optional plugin ryoku-blobsplugin
+classname Ryoku_BlobsPlugin
+typeinfo ryoku-blobs.qmltypes
+prefer :/qt/qml/Ryoku/Blobs/
+depends QtQuick
+

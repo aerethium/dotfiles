@@ -1,0 +1,9 @@
+module Ryoku.Spatial3D
+linktarget ryoku-spatial3dplugin
+optional plugin ryoku-spatial3dplugin
+classname Ryoku_Spatial3DPlugin
+typeinfo ryoku-spatial3d.qmltypes
+depends QtQuick3D
+prefer :/qt/qml/Ryoku/Spatial3D/
+depends QtQuick
+
