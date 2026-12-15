@@ -219,6 +219,20 @@ get_data() {
         return
     fi
 
+    # temperatures from Meteo-France (closest to local readings); icons, rain and wind stay from the default model
+    mf_url="https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=${tz}&models=meteofrance_seamless&current=temperature_2m&hourly=temperature_2m,apparent_temperature${OM_TEMP_UNIT}"
+    mf_api=$(curl -sf --max-time 15 "$mf_url")
+    if [ -n "$mf_api" ]; then
+        merged=$(jq -n --argjson a "$raw_api" --argjson b "$mf_api" '
+            $a
+            | .current.temperature_2m = ($b.current.temperature_2m // $a.current.temperature_2m)
+            | ($a.hourly.time | length) as $n
+            | .hourly.temperature_2m = [range(0; $n) as $i | ($b.hourly.temperature_2m[$i] // $a.hourly.temperature_2m[$i])]
+            | .hourly.apparent_temperature = [range(0; $n) as $i | ($b.hourly.apparent_temperature[$i] // $a.hourly.apparent_temperature[$i])]
+        ' 2>/dev/null)
+        [ -n "$merged" ] && raw_api="$merged"
+    fi
+
     log_debug "Building layout date objects dynamically for jq injection..."
     dates_json="["
     for i in {0..4}; do
@@ -282,7 +296,7 @@ get_data() {
           ([$day_hours[].temp] | max) as $max_t |
           ([$day_hours[].temp] | min) as $min_t |
           ([$day_hours[].feels_like] | max) as $feels_t |
-          ([$day_hours[].pop] | max) as $pop_max |
+          (([$day_hours[].pop | select(. != null)] | max) // 0) as $pop_max |
           ([$day_hours[].wind] | max | round) as $wind_max |
           (([$day_hours[].humidity] | add / length) | round) as $humidity_avg |
           

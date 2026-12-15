@@ -169,4 +169,11 @@ scale slider { background: @fg; border-radius: 100%; min-width: 14px; min-height
   background: rgba(10, 10, 10, 0.96);
 }
 
-.control-center-list-placeholder image { -gtk-icon-source: url("file:///home/aerethium/.config/swaync/trophy.svg"); }
+
+.control-center-list-placeholder image { opacity: 0; }
+.control-center-list-placeholder {
+  background-image: url("file:///home/aerethium/.config/swaync/trophy.svg");
+  background-repeat: no-repeat;
+  background-position: center 36%;
+  background-size: 110px;
+}

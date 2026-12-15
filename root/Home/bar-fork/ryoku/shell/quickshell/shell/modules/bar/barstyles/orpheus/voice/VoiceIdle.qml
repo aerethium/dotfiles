@@ -6,6 +6,7 @@ import shell.services
 import Ryoku.Ui.Singletons
 import "../kit" as K
 import "../settings" as S
+import "../../python" as Py
 
 Item {
     id: root
@@ -97,7 +98,18 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: K.Style.s1
 
+            // same icon and color as the weather panel
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: Py.Weather.currentIcon !== ""
+                text: Py.Weather.currentIcon
+                font.family: Py.ThemeBackend.fontFamily
+                font.pixelSize: K.Style.barIcon
+                color: Py.Weather.currentHex
+            }
+
             K.Glyph {
+                visible: Py.Weather.currentIcon === ""
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.weatherGlyph(root.currentWeather ? root.currentWeather.code : -1,
                     root.currentWeather ? root.currentWeather.isDay === true : true)
@@ -109,7 +121,7 @@ Item {
 
             K.Label {
                 anchors.verticalCenter: parent.verticalCenter
-                text: Weather.temp
+                text: Py.Weather.currentTemp !== "" ? (Math.round(Number(Py.Weather.currentTemp)) + Py.Weather.unitSym) : Weather.temp
                 role: "bar"
                 numeric: true
             }

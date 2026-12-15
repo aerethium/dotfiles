@@ -2263,13 +2263,13 @@
         "fileUploadApiEndpoint": "https://0x0.st",
         "fileUploadApiFallback": "https://litterbox.catbox.moe/resources/internals/api.php",
         "fileUploadApiFallback2": "https://catbox.moe/user/api.php",
-        "imageSearchEngineBaseUrl": "https://yandex.com/images/search?rpt=imageview\u0026url=",
+        "imageSearchEngineBaseUrl": "https://yandex.com/images/search?rpt=imageview&url=",
         "useCircleSelection": false
       },
       "nonAppResultDelay": 30,
       "prefix": {
         "action": "/",
-        "app": "\u003e",
+        "app": ">",
         "clipboard": ";",
         "emojis": ":",
         "math": "=",
@@ -2921,19 +2921,21 @@
     "general": {
       "language": "en",
       "location": {
-        "city": "Unknown",
-        "country_name": "Unknown",
-        "latitude": 0,
-        "longitude": 0,
-        "region": "Unknown",
-        "timezone": "UTC",
-        "updated_at": 0
+        "latitude": 35.685,
+        "longitude": -5.32,
+        "city": "M'diq",
+        "region": "Tanger-Tetouan-Al Hoceima",
+        "country_name": "Morocco",
+        "country_code": "MA",
+        "timezone": "Africa/Casablanca",
+        "source": "manual",
+        "updated_at": 1797321646
       },
       "muteSfx": false,
       "quickactions": true,
       "screenshotCaptureOnRelease": false,
       "sfxVolume": 100,
-      "weatherInterval": 15,
+      "weatherInterval": 60,
       "weatherUnit": "metric"
     },
     "launcher": {
