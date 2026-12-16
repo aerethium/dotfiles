@@ -4085,7 +4085,7 @@ Scope {
     property var glassProxy: ({})              // video path → small copy, ready
     property var glassProxyFailed: ({})        // video path → true when no copy could be made
     property string glassProxyFor: ""          // the video the build process is working on right now
-    readonly property int glassProxyWidth: 720
+    readonly property int glassProxyWidth: 1080
     readonly property int glassProxyFps: 30
     readonly property string glassVideo: {
         if (!liveWallGlass || wallpaperVideo === "") return "";
