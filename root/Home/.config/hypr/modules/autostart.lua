@@ -21,3 +21,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("env XDG_SESSION_ID=none RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon")
 
 end)
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("$HOME/bar-fork/ryoku/shell/scripts/ryoshot-warm daemon")
+end)

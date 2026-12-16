@@ -15,6 +15,7 @@ Item {
     property var globalSel: null
     property bool capturing: false
     property bool ready: false
+    property bool armed: true
     property bool resizable: false
     property bool eyedropArmed: false
     // The region-selector front draws its crosshair and reads the pointer here;
@@ -99,7 +100,7 @@ Item {
             Loader {
                 id: shotLoader
                 anchors.fill: parent
-                active: !overlay.forceFallback
+                active: !overlay.forceFallback && overlay.armed
                 sourceComponent: Component {
                     ScreencopyView {
                         anchors.fill: parent
@@ -173,9 +174,9 @@ Item {
 
     Timer {
         id: capTimer
-        interval: 50
+        interval: 10
         repeat: true
-        running: !overlay.forceFallback
+        running: !overlay.forceFallback && overlay.armed
         property int tries: 0
         onTriggered: {
             tries += 1;
@@ -184,7 +185,7 @@ Item {
                 running = false;
                 overlay.ready = true;
                 overlay.frozen();
-            } else if (!shot || tries > 60) {
+            } else if (!shot || tries > 300) {
                 running = false;
                 overlay.startFallback();
             } else {
@@ -193,7 +194,8 @@ Item {
         }
     }
 
-    Component.onCompleted: if (overlay.forceFallback) overlay.startFallback()
+    Component.onCompleted: if (overlay.forceFallback && overlay.armed) overlay.startFallback()
+    onArmedChanged: if (armed && forceFallback) startFallback()
 
     Rectangle {
         anchors.fill: parent

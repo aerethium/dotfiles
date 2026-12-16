@@ -153,3 +153,4 @@ if hl.plugin.dynamic_cursors then
     },
   }}}
 end
+hl.layer_rule({ match = { namespace = "^ryoshot$" }, no_anim = true })

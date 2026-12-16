@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+sh=$HOME/bar-fork/ryoku/shell
+export PATH=$sh/ipc:$sh/scripts:$PATH QML2_IMPORT_PATH=$HOME/.local/lib/qt6/qml
+ready=${XDG_RUNTIME_DIR:-/tmp}/ryoku/ryoshot-warm-captured
+
+if [[ ${1:-} == daemon ]]; then
+  exec 9>/tmp/ryoshot-warm.lock
+  flock -n 9 || exit 0
+  mkdir -p "${ready%/*}"
+  while :; do
+    rm -f "$ready"
+    RYOSHOT_WAIT=1 RYOSHOT_ACTION=shot RYOSHOT_CAPTURE_READY_FILE=$ready qs -c ryoshot 9>&- || sleep 3
+  done
+fi
+
+exec 8>/tmp/ryoshot-show.lock
+flock -n 8 || exit 0
+[[ -e $ready ]] && exit 0   # already open
+prev=$(ryoku wm act cursor.visibility hidden 2>/dev/null)
+restore() { [[ $prev == hidden || $prev == visible ]] && ryoku wm act cursor.visibility "$prev" >/dev/null 2>&1; }
+sleep 0.03
+if qs -c ryoshot ipc call ryoshot unhide >/dev/null 2>&1; then
+  for ((i = 0; i < 100; i++)); do [[ -e $ready ]] && break; sleep 0.02; done
+  restore
+else
+  restore
+  RYOSHOT_ACTION=shot exec ryoku-cmd-ryoshot 8>&-
+fi

@@ -2,6 +2,7 @@
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import Ryoku.Ui.Singletons
@@ -82,6 +83,16 @@ ShellRoot {
         return rects;
     }
     property bool dialogMode: false
+    property bool armed: Quickshell.env("RYOSHOT_WAIT") !== "1" || !!Quickshell.env("RYOSHOT_OPEN")
+    onArmedChanged: if (armed) { keypressStateProc.running = true; webcamStateProc.running = true; }
+    LazyLoader {
+        active: Quickshell.env("RYOSHOT_WAIT") === "1" && !Quickshell.env("RYOSHOT_OPEN")
+        GlobalShortcut { appid: "ryoshot"; name: "show"; onPressed: root.armed = true }
+    }
+    IpcHandler {
+        target: "ryoshot"
+        function unhide(): void { root.armed = true; }
+    }
     // Manual toolbar offset. The bar parks itself under the region and flips
     // above when there is no room; dragging it covers the case where it still
     // sits over something the user wants to annotate.
@@ -846,7 +857,7 @@ ShellRoot {
 
     Timer {
         interval: 15000
-        running: true
+        running: root.armed
         onTriggered: {
             if (root.framePainted) return;
             console.error("ryoshot: no frame rendered 15s after launch, giving up");
@@ -1651,7 +1662,7 @@ ShellRoot {
             id: win
             required property var modelData
             screen: modelData
-            visible: !root.dialogMode && !root.overlaysHidden
+            visible: !root.dialogMode && !root.overlaysHidden && root.armed
 
             anchors { top: true; left: true; right: true; bottom: true }
             color: "transparent"
@@ -1688,6 +1699,7 @@ ShellRoot {
                     id: ov
                     anchors.fill: parent
                     screenData: win.modelData
+                    armed: root.armed
                     globalSel: root.globalSel
                     capturing: root.capturing
                     model: root.model
