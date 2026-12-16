@@ -823,9 +823,9 @@ Item {
                 visible: window.viewMode !== "weather"
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: window.s(40)
-                width: window.s(310)
-                height: window.s(350)
+                anchors.leftMargin: window.s(window.viewMode === "calendar" ? 14 : 40)
+                width: window.viewMode === "calendar" ? parent.width - window.s(28) : window.s(310)
+                height: window.viewMode === "calendar" ? parent.height - window.s(28) : window.s(350)
                 color: calendarGlass.active ? "transparent" : Qt.alpha(window.surface0, 0.2)
                 radius: ThemeBackend.borderRadius
                 z: 10
@@ -948,7 +948,7 @@ Item {
                                 Layout.fillHeight: true
                                 enabled: false
                                 buttonText: dayNum
-                                textFontSize: window.s(11.5)
+                                textFontSize: window.s(window.viewMode === "calendar" ? 15 : 11.5)
                                 cornerRadius: window.s(5)
                                 horizontalPadding: 0
                                 accentColor: isToday ? window.textAccent : ((ThemeBackend.liquidGlass && !isCurrentMonth) ? window.surface0 : "transparent")

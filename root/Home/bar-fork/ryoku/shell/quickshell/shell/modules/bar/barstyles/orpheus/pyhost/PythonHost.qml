@@ -14,8 +14,8 @@ PanelWindow {
     readonly property var layouts: ({
         "network": { file: "../../python/network/NetworkPopup.qml", w: 720, h: 600, side: "right" },
         "volume": { file: "../../python/volume/VolumePopup.qml", w: 410, h: 580, side: "right" },
-        "calendar": { file: "../../python/calendar/CalendarPopup.qml", w: 390, h: 510, side: "center" },
-        "weather": { file: "../../python/calendar/CalendarPopup.qml", w: 1010, h: 510, side: "center" },
+        "calendar": { file: "../../python/calendar/CalendarPopup.qml", w: 429, h: 561, side: "center" },
+        "weather": { file: "../../python/calendar/CalendarPopup.qml", w: 1111, h: 561, side: "center" },
         "music": { file: "../../python/media/MusicPopup.qml", w: 625, h: 260, side: "center" }
     })
     readonly property var layout: current !== "" ? layouts[current] : null
