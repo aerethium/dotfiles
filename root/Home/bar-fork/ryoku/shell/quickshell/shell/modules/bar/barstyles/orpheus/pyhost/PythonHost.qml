@@ -16,7 +16,7 @@ PanelWindow {
         "volume": { file: "../../python/volume/VolumePopup.qml", w: 410, h: 580, side: "right" },
         "calendar": { file: "../../python/calendar/CalendarPopup.qml", w: 390, h: 510, side: "center" },
         "weather": { file: "../../python/calendar/CalendarPopup.qml", w: 1010, h: 510, side: "center" },
-        "music": { file: "../../python/media/MusicPopup.qml", w: 625, h: 565, side: "center" }
+        "music": { file: "../../python/media/MusicPopup.qml", w: 625, h: 260, side: "center" }
     })
     readonly property var layout: current !== "" ? layouts[current] : null
 

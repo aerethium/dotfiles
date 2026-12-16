@@ -440,7 +440,7 @@ MusicEqualizerState {
                     }
                 }
 
-                Rectangle {
+                Rectangle { visible: false;
                     Layout.fillWidth: true
                     Layout.preferredHeight: popupRoot.s(2)
                     Layout.topMargin: popupRoot.s(16)
@@ -452,7 +452,7 @@ MusicEqualizerState {
                     transform: Translate { y: popupRoot.s(12) * (1 - popupRoot.introSeparator) }
                 }
 
-                ColumnLayout {
+                ColumnLayout { visible: false;
                     Layout.fillWidth: true
                     spacing: popupRoot.s(12)
 
