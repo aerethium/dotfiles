@@ -14,7 +14,7 @@ Item {
     focus: true
 
     function s(val) {
-        return Scaler.s(val);
+        return Scaler.s(val * 1.1);
     }
 
     property real targetMasterHeight: window.s(510)
@@ -732,6 +732,8 @@ Item {
                             property int mCount: hourRepeater.count
                             property bool isToday: !!window && window.weatherView === 0
                             property bool isHighlighted: isToday && !!window && index === window.activeHourIndex
+                            property color nowHex: (window && window.weatherData && window.weatherData.current_hex) || "#AFC3E0"
+                            property color nowBg: Qt.darker(nowHex, 2.6)
 
                             property real rx: window.s(268) * orbitCanvas.scale
                             property real ry: window.s(124) * orbitCanvas.scale
@@ -762,14 +764,14 @@ Item {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Math.min(window.s(26), ThemeBackend.borderRadius * 1.75)
-                                color: hourGlass.active ? "transparent" : (isHighlighted ? window.textAccent : Qt.alpha(hrMa.containsMouse ? Qt.lighter(window.surface0, 1.12) : window.surface0, 1.0))
+                                color: hourGlass.active ? "transparent" : (isHighlighted ? nowBg : Qt.alpha(hrMa.containsMouse ? Qt.lighter(window.surface0, 1.12) : window.surface0, 1.0))
 
                                 GlassFill {
                                     id: hourGlass
                                     anchors.fill: parent
                                     radius: parent.radius
                                     forceClear: true
-                                    tintColor: window ? (isHighlighted ? window.textAccent : window.surface0) : ThemeBackend.surface0
+                                    tintColor: window ? (isHighlighted ? nowBg : window.surface0) : ThemeBackend.surface0
                                     tintAmount: isHighlighted ? 0.4 : 0.2
                                     tintStrength: 1.0
                                     press: hrMa.pressed ? 0.8 : (hrMa.containsMouse ? 0.25 : 0)
@@ -788,7 +790,7 @@ Item {
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Bold
                                         font.pixelSize: window.s(11.5)
-                                        color: (isHighlighted && !hourGlass.active) ? window.base : (hrMa.containsMouse || isHighlighted ? window.text : window.overlay1)
+                                        color: (isHighlighted && !hourGlass.active) ? "#FFFFFF" : (hrMa.containsMouse || isHighlighted ? window.text : window.overlay1)
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
 
@@ -796,8 +798,8 @@ Item {
                                         Layout.alignment: Qt.AlignHCenter
                                         text: (isHighlighted && Weather.currentIcon !== "") ? Weather.currentIcon : modelData ? (modelData.icon || (window.weatherData && window.weatherData.forecast[window.weatherView] ? window.weatherData.forecast[window.weatherView].icon : "")) : ""
                                         font.family: ThemeBackend.fontFamily
-                                        font.pixelSize: window.s(24)
-                                        color: (isHighlighted && !hourGlass.active) ? window.base : (modelData ? (modelData.hex || window.text) : window.text)
+                                        font.pixelSize: window.s(32)
+                                        color: isHighlighted ? nowHex : (modelData ? (modelData.hex || window.text) : window.text)
                                     }
 
                                     Text {
@@ -806,7 +808,7 @@ Item {
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Black
                                         font.pixelSize: window.s(12.5)
-                                        color: (isHighlighted && !hourGlass.active) ? window.base : window.text
+                                        color: (isHighlighted && !hourGlass.active) ? "#FFFFFF" : window.text
                                     }
                                 }
                             }

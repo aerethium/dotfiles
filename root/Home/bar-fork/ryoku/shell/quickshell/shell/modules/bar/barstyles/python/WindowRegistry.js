@@ -72,7 +72,7 @@ function getLayout(name, mx, my, mw, mh, userScale, barPosition) {
 
     let base = {
         "network": {
-            w: 720, h: 600, comp: "network/NetworkPopup.qml",
+            w: 792, h: 660, comp: "network/NetworkPopup.qml",
             pos: {
                 "top": { anchor: "top-right", mt: 52, mr: 4 },
                 "bottom": { anchor: "bottom-right", mb: 52, mr: 4 },
@@ -81,7 +81,7 @@ function getLayout(name, mx, my, mw, mh, userScale, barPosition) {
             }
         },
         "volume": {
-            w: 410, h: 580, comp: "volume/VolumePopup.qml",
+            w: 451, h: 638, comp: "volume/VolumePopup.qml",
             pos: {
                 "top": { anchor: "top-right", mt: 52, mr: 5 },
                 "bottom": { anchor: "bottom-right", mb: 52, mr: 5 },
@@ -99,7 +99,7 @@ function getLayout(name, mx, my, mw, mh, userScale, barPosition) {
             }
         },
         "calendar": {
-            w: 1360, h: 510, comp: "calendar/CalendarPopup.qml",
+            w: 1496, h: 561, comp: "calendar/CalendarPopup.qml",
             pos: {
                 "top": { anchor: "top-center", mt: 52 },
                 "bottom": { anchor: "bottom-center", mb: 52 },

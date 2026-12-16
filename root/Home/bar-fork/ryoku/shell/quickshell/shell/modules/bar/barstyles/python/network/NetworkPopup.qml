@@ -521,7 +521,7 @@ Item {
         }
     }
 
-    function s(val) { return Scaler.s(val); }
+    function s(val) { return Scaler.s(val * 1.1); }
 
     function deepEqual(a, b) {
         if (a === b) return true;
