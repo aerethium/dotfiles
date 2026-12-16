@@ -261,7 +261,7 @@ get_data() {
           if is_day == 1 then {icon: "", hex: "#FFB814", desc: $i18n.sunny} else {icon: "", hex: "#FFD76E", desc: $i18n.clear} end
         elif code == 1 or code == 2 then if is_day == 1 then {icon: "", hex: "#FFC233", desc: $i18n.cloudy} else {icon: "", hex: "#B9B4F0", desc: $i18n.cloudy} end
         elif code == 3 then if is_day == 1 then {icon: "", hex: "#AFC3E0", desc: $i18n.cloudy} else {icon: "", hex: "#96A2C2", desc: $i18n.cloudy} end
-        elif code == 45 or code == 48 then if is_day == 1 then {icon: "", hex: "#A9BCCF", desc: $i18n.mist} else {icon: "", hex: "#8C9DB5", desc: $i18n.mist} end
+        elif code == 45 or code == 48 then if is_day == 1 then {icon: "", hex: "#74c7ec", desc: $i18n.mist} else {icon: "", hex: "#74c7ec", desc: $i18n.mist} end
         elif code >= 51 and code <= 57 then if is_day == 1 then {icon: "", hex: "#6EC6FF", desc: $i18n.rainy} else {icon: "", hex: "#7FA8F5", desc: $i18n.rainy} end
         elif (code >= 61 and code <= 67) or (code >= 80 and code <= 82) then if is_day == 1 then {icon: "", hex: "#2E8BFF", desc: $i18n.rainy} else {icon: "", hex: "#5C86F0", desc: $i18n.rainy} end
         elif (code >= 71 and code <= 77) or code == 85 or code == 86 then if is_day == 1 then {icon: "", hex: "#BFE6FF", desc: $i18n.snow} else {icon: "", hex: "#C9D6FF", desc: $i18n.snow} end
@@ -305,8 +305,13 @@ get_data() {
           wmo_map($d_code; 1) as $d_map |
           
           [
-            range(0; $day_hours | length) | select(. % 3 == 0) as $h_idx |
-            $day_hours[$h_idx] |
+            (if $day_idx == 0 then
+              ([$root.hourly.time[] | .[0:13]] | index($root.current.time[0:13])) as $start |
+              range(0; 8) as $k | ($start + 3 * $k) as $i |
+              { time_raw: $root.hourly.time[$i], temp: $root.hourly.temperature_2m[$i], code: $root.hourly.weather_code[$i] }
+            else
+              range(0; $day_hours | length) | select(. % 3 == 0) | $day_hours[.]
+            end) |
             (.time_raw | split("T")[1]) as $t_str |
             ($t_str | split(":")[0] | tonumber) as $hour_num |
             (if $hour_num >= 6 and $hour_num <= 18 then 1 else 0 end) as $slot_day |

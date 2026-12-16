@@ -359,6 +359,7 @@ Item {
 
         let ch = window.currentTime.getHours();
         let hrArr = window.weatherData.forecast[0].hourly.slice(0, 8);
+        return 0;
         let bestIdx = -1;
         let minDiff = 999;
 
@@ -667,7 +668,7 @@ Item {
                     opacity: 0.35
 
                     property vector2d itemSize: Qt.vector2d(width, height)
-                    property vector2d radii: Qt.vector2d(window.s(268), window.s(124))
+                    property vector2d radii: Qt.vector2d(window.s(window.viewMode === "weather" ? 290 : 268), window.s(window.viewMode === "weather" ? 180 : 124))
                     property vector2d dash: Qt.vector2d(window.s(4), window.s(12))
                     property real lineWidth: Math.max(1, window.s(2))
                     property color color: Qt.alpha(window.textAccent, 0.45)
@@ -735,11 +736,11 @@ Item {
                             property color nowHex: (window && window.weatherData && window.weatherData.current_hex) || "#AFC3E0"
                             property color nowBg: Qt.darker(nowHex, 2.6)
 
-                            property real rx: window.s(268) * orbitCanvas.scale
-                            property real ry: window.s(124) * orbitCanvas.scale
+                            property real rx: window.s(window.viewMode === "weather" ? 290 : 268) * orbitCanvas.scale
+                            property real ry: window.s(window.viewMode === "weather" ? 180 : 124) * orbitCanvas.scale
 
                             property int relIdx: isToday ? (index - window.activeHourIndex) : index
-                            property real targetAngleDeg: isToday ? (65 + (relIdx * 30)) : (index * (360 / Math.max(1, mCount)))
+                            property real targetAngleDeg: isToday ? (90 - (relIdx * 30)) : (index * (360 / Math.max(1, mCount)))
                             property real orbitOffset: isToday ? 0 : window.globalOrbitOffset
                             property real osc: isToday ? (Math.sin(window.globalOscPhase + index) * 2.5) : 0
                             property real rad: (targetAngleDeg + orbitOffset + osc + window.transitionSpin) * (Math.PI / 180)
@@ -965,9 +966,9 @@ Item {
                 visible: window.viewMode !== "calendar"
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: window.s(40)
+                anchors.rightMargin: window.s(window.viewMode === "weather" ? 14 : 40)
                 width: window.s(320)
-                height: window.s(430)
+                height: window.viewMode === "weather" ? parent.height - window.s(28) : window.s(430)
                 z: 10
 
                 opacity: introWeather
@@ -1082,8 +1083,8 @@ Item {
                             model: 4
 
                             ClickButton {
-                                Layout.preferredWidth: window.s(118)
-                                Layout.preferredHeight: window.s(42)
+                                Layout.preferredWidth: window.s(150)
+                                Layout.preferredHeight: window.s(60)
                                 cornerRadius: window.s(9)
                                 horizontalPadding: window.s(8)
 
@@ -1098,8 +1099,8 @@ Item {
                                 ) : ""
                                 subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
 
-                                iconFontSize: window.s(14)
-                                textFontSize: window.s(11.5)
+                                iconFontSize: window.s(20)
+                                textFontSize: window.s(17)
 
                                 accentColor: window.surface0
                                 textColor: isHoveredOrHighlighted ? window.textAccent : window.overlay0
