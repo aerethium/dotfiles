@@ -2263,13 +2263,13 @@
         "fileUploadApiEndpoint": "https://0x0.st",
         "fileUploadApiFallback": "https://litterbox.catbox.moe/resources/internals/api.php",
         "fileUploadApiFallback2": "https://catbox.moe/user/api.php",
-        "imageSearchEngineBaseUrl": "https://yandex.com/images/search?rpt=imageview&url=",
+        "imageSearchEngineBaseUrl": "https://yandex.com/images/search?rpt=imageview\u0026url=",
         "useCircleSelection": false
       },
       "nonAppResultDelay": 30,
       "prefix": {
         "action": "/",
-        "app": ">",
+        "app": "\u003e",
         "clipboard": ";",
         "emojis": ":",
         "math": "=",
@@ -2825,7 +2825,7 @@
       ]
     },
     "opacity": 0.75,
-    "rim": true,
+    "rim": false,
     "scale": 1,
     "seconds": false,
     "span": "islands",
@@ -2921,14 +2921,14 @@
     "general": {
       "language": "en",
       "location": {
+        "city": "M'diq",
+        "country_code": "MA",
+        "country_name": "Morocco",
         "latitude": 35.685,
         "longitude": -5.32,
-        "city": "M'diq",
         "region": "Tanger-Tetouan-Al Hoceima",
-        "country_name": "Morocco",
-        "country_code": "MA",
-        "timezone": "Africa/Casablanca",
         "source": "manual",
+        "timezone": "Africa/Casablanca",
         "updated_at": 1797321646
       },
       "muteSfx": false,
