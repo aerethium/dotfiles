@@ -683,7 +683,7 @@ ShellRoot {
             case "ocr":    runOcrRegion(); break;
             case "search": doSearchRegion(); break;
             case "record": doRecordRegion(); break;
-            default:       phase = "editing";
+            default:       phase = "editing"; Qt.callLater(root.doCopyAndSave);
         }
     }
 
@@ -830,16 +830,10 @@ ShellRoot {
     Timer { id: quitTimer; interval: 250; onTriggered: Qt.quit() }
     function quitSoon() { quitTimer.restart(); }
 
-    function notifySend(title, body) {
-        Quickshell.execDetached(body && body.length > 0
-            ? ["notify-send", "-a", "ryoku", title, body]
-            : ["notify-send", "-a", "ryoku", title]);
-    }
+    function notifySend(title, body) { }
 
     /** A saved shot carries its own thumbnail, so the toast shows the result. */
-    function notifyShot(title, path) {
-        Quickshell.execDetached(["notify-send", "-a", "ryoku", "-i", path, title, path]);
-    }
+    function notifyShot(title, path) { }
 
     /**
      * Startup watchdog. When the compositor or driver refuses a graphics context
