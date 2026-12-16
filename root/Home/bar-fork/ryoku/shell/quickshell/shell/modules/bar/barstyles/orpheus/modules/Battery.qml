@@ -7,6 +7,10 @@ Item {
 
     required property var scene
     required property string lane
+    readonly property string badge: Battery.charging ? "bolt"
+        : PowerProfiles.profile === "power-saver" ? "leaf" : ""
+    Component.onCompleted: PowerProfiles.setActive(root, true)
+    Component.onDestruction: PowerProfiles.setActive(root, false)
     property bool present: Battery.present
 
     readonly property real bodyWidth: 22 * K.Style.scale
@@ -75,6 +79,38 @@ Item {
                 height: root.terminalHeight
                 radius: width / 2
                 color: K.Style.inkDim
+            }
+            Canvas {
+                id: badgeIcon
+                property string kind: root.badge
+                anchors.centerIn: batteryBody
+                width: 11 * K.Style.scale
+                height: width
+                visible: kind !== ""
+                onKindChanged: requestPaint()
+                onWidthChanged: requestPaint()
+                onPaint: {
+                    const c = getContext("2d");
+                    c.reset();
+                    c.scale(width / 10, height / 10);
+                    c.beginPath();
+                    if (kind === "bolt") {
+                        c.moveTo(6, 0.3); c.lineTo(2, 5.6); c.lineTo(4.6, 5.6);
+                        c.lineTo(4, 9.7); c.lineTo(8, 4.4); c.lineTo(5.4, 4.4);
+                    } else {
+                        c.moveTo(2.2, 7.8);
+                        c.bezierCurveTo(1.3, 3.2, 4.2, 1.2, 8.8, 1.2);
+                        c.bezierCurveTo(8.8, 5.8, 6.4, 8.8, 2.2, 7.8);
+                        c.lineTo(1.2, 9.2);
+                    }
+                    c.closePath();
+                    c.lineJoin = "round";
+                    c.lineWidth = 1.4;
+                    c.strokeStyle = "rgba(0,0,0,0.6)";
+                    c.stroke();
+                    c.fillStyle = "#ffffff";
+                    c.fill();
+                }
             }
         }
 

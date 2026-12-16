@@ -149,8 +149,8 @@ Item {
             PyUi.Switch {
                 id: modes
 
-                readonly property var names: ({ "power-saver": "\udb80\udf2a  Saver",
-                    "balanced": "\udb81\uddd1  Balanced", "performance": "\udb81\udcc5  Performance" })
+                readonly property var names: ({ "power-saver": "\udb80\udf2a Saver",
+                    "balanced": "\udb81\uddd1 Balanced", "performance": "\udb81\udcc5 Performance" })
 
                 visible: PowerProfiles.available
                 width: parent.width
