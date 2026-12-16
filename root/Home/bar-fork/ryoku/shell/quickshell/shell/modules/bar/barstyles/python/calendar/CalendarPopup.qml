@@ -477,7 +477,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
-            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            color: Qt.alpha(ThemeBackend.base, 0.85)
             clip: true
 
             WallpaperBlur {

@@ -62,8 +62,8 @@ Item {
     // The body fades to the chosen opacity at rest and firms up while a page is
     // open, so a page is always read on solid paper. Shapes overlap where they
     // blend, so translucency is applied to the composed body, not per shape.
-    opacity: prefs.opacity + (1 - prefs.opacity) * cardProgress
-    layer.enabled: prefs.opacity < 0.999
+    opacity: prefs.opacity + (0.85 - prefs.opacity) * cardProgress
+    layer.enabled: prefs.opacity < 0.999 || cardProgress > 0.001
 
     function shown(drop) {
         return drop && Number(drop.w) > 0.001;
