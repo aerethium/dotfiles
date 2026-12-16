@@ -6,6 +6,6 @@
   "saveDir": "",
   "delaySeconds": 0,
   "recordMic": false,
-  "lastAction": "search",
+  "lastAction": "ocr",
   "toolStyle": {}
 }
