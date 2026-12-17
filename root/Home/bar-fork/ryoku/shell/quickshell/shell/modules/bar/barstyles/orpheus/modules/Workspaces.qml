@@ -119,7 +119,7 @@ Item {
             }
 
             const occupied = workspace.occupied === true || count > 0;
-            if (!S.Prefs.workspaceShowEmpty && !occupied && workspace.active !== true)
+            if (!occupied && workspace.active !== true)
                 continue;
 
             const rank = workspace.index !== undefined ? Number(workspace.index)
@@ -135,16 +135,6 @@ Item {
                 windowCount: count
             });
         }
-        // always visible: 1 2 3 and a s d (94-96)
-        const always = ["1", "2", "3", "94", "95", "96"];
-        for (let i = 0; i < always.length; ++i) {
-            const name = always[i];
-            if (shown.some(row => String(row.label) === name))
-                continue;
-            shown.push({ key: Number(name), label: name, number: Number(name), active: false,
-                occupied: false, urgent: false, apps: [], windowCount: 0 });
-        }
-
         // order: 1 2 3, a s d, other numbers, then z x c (97-99)
         const groupOf = label => {
             if (!/^\d+$/.test(label)) return 4;
@@ -163,8 +153,7 @@ Item {
             if (ga === 4) return a.localeCompare(b);
             return Number(a) - Number(b);
         });
-        return S.Prefs.workspaceShowEmpty && Wm.workspaceModel === "fixed"
-            ? root.padded(shown) : shown;
+        return shown;
     }
 
 
