@@ -43,9 +43,9 @@ Item {
 
     function wxStops(hex) {
         switch (String(hex).toUpperCase()) {
-        case "#E9B44C": return ["#FFE3A3", "#F7C96B", "#EDB04A", "#D9922F"];
+        case "#E9B44C": return ["#FFD98A", "#FFB547", "#FF9A2E", "#F2741F"];
         case "#A9B4E8": return ["#F1F3FA", "#D3D8EA", "#B4BCD8", "#939CC0"];
-        case "#D9B77A": return ["#F2C464", "#EDC77C", "#E3E9F1", "#AEBDD0"];
+        case "#D9B77A": return ["#FFB547", "#FF9A2E", "#E3E9F1", "#AEBDD0"];
         case "#9AA0D0": return ["#E6DDB8", "#C9CBE0", "#B7C0D8", "#8792B4"];
         case "#7B85A8": return ["#D5DAE6", "#B3BBCD", "#929BB2", "#737D97"];
         case "#93A9B5": return ["#E3E9EC", "#C3CED4", "#A2B1BA", "#81929D"];

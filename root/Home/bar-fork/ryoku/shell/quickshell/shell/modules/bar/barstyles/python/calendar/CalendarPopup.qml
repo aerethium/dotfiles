@@ -260,9 +260,9 @@ Item {
     property int weatherView: 0
     function wxStops(hex) {
         switch (String(hex).toUpperCase()) {
-        case "#E9B44C": return ["#FFE3A3", "#F7C96B", "#EDB04A", "#D9922F"];
+        case "#E9B44C": return ["#FFD98A", "#FFB547", "#FF9A2E", "#F2741F"];
         case "#A9B4E8": return ["#F1F3FA", "#D3D8EA", "#B4BCD8", "#939CC0"];
-        case "#D9B77A": return ["#F2C464", "#EDC77C", "#E3E9F1", "#AEBDD0"];
+        case "#D9B77A": return ["#FFB547", "#FF9A2E", "#E3E9F1", "#AEBDD0"];
         case "#9AA0D0": return ["#E6DDB8", "#C9CBE0", "#B7C0D8", "#8792B4"];
         case "#7B85A8": return ["#D5DAE6", "#B3BBCD", "#929BB2", "#737D97"];
         case "#93A9B5": return ["#E3E9EC", "#C3CED4", "#A2B1BA", "#81929D"];
@@ -803,10 +803,10 @@ Item {
                                     radius: parent.radius
                                     visible: isHighlighted
                                     border.width: 1
-                                    border.color: Qt.alpha(Qt.lighter(nowHex, 1.3), 0.45)
+                                    border.color: Qt.alpha(Qt.lighter(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 1.3), 0.45)
                                     gradient: Gradient {
-                                        GradientStop { position: 0.0; color: Qt.darker(nowHex, 1.5) }
-                                        GradientStop { position: 1.0; color: Qt.darker(nowHex, 3.4) }
+                                        GradientStop { position: 0.0; color: Qt.darker(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 1.5) }
+                                        GradientStop { position: 1.0; color: Qt.darker(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 3.4) }
                                     }
                                 }
 
