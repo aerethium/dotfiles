@@ -3,6 +3,7 @@ import Qt5Compat.GraphicalEffects
 import shell.services
 import shell.barkit as Pill
 import "../kit" as K
+import "../../python" as Py
 
 Item {
     id: root
@@ -42,18 +43,18 @@ Item {
 
     function wxStops(hex) {
         switch (String(hex).toUpperCase()) {
-        case "#E9B44C": return ["#FFE259", "#FFC21A", "#FF9F0A", "#FF6B00"];
-        case "#A9B4E8": return ["#FFF6C2", "#E6D7FF", "#A99BFF", "#6C5CE7"];
-        case "#D9B77A": return ["#FFB300", "#FFD54A", "#E8F4FF", "#6FA8FF"];
-        case "#9AA0D0": return ["#FFF0B3", "#C9BFFF", "#DDE6FF", "#6D7FE0"];
-        case "#7B85A8": return ["#E8E6FF", "#B9B6F2", "#8A86D6", "#52509E"];
-        case "#93A9B5": return ["#F0FAFF", "#BFE3EA", "#86BCCB", "#4F8296"];
+        case "#E9B44C": return ["#FFE3A3", "#F7C96B", "#EDB04A", "#D9922F"];
+        case "#A9B4E8": return ["#F1F3FA", "#D3D8EA", "#B4BCD8", "#939CC0"];
+        case "#D9B77A": return ["#F2C464", "#EDC77C", "#E3E9F1", "#AEBDD0"];
+        case "#9AA0D0": return ["#E6DDB8", "#C9CBE0", "#B7C0D8", "#8792B4"];
+        case "#7B85A8": return ["#D5DAE6", "#B3BBCD", "#929BB2", "#737D97"];
+        case "#93A9B5": return ["#E3E9EC", "#C3CED4", "#A2B1BA", "#81929D"];
         case "#7FA7CC": case "#6F8BC0": case "#5B8FC9": case "#5170B8":
-            return ["#FFFFFF", "#C5DCFF", "#3EA6FF", "#0057E7"];
-        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#F0FAFF", "#A8E0FF", "#5BB8F5"];
-        case "#8D7CC9": case "#7763B3": return ["#D9CCFF", "#9B7BFF", "#FFD60A", "#FF9500"];
+            return ["#EDF2F8", "#C3D2E4", "#6E9FD4", "#3F74B5"];
+        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#EAF1F8", "#C8DAEA", "#A2BDD6"];
+        case "#8D7CC9": case "#7763B3": return ["#C7CCE0", "#949CC0", "#E2C260", "#C99A35"];
         }
-        return ["#FFFFFF", "#DCEBFF", "#9CC0F5", "#5C86D6"];
+        return ["#F4F7FA", "#D6DEE8", "#B4C0CF", "#93A2B5"];
     }
 
     function weatherColor() {
@@ -76,7 +77,30 @@ Item {
         spacing: K.Style.s1
         scale: press.pressScale
 
+        Text {
+            visible: Py.Weather.currentIcon !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            text: Py.Weather.currentIcon
+            font.family: Py.ThemeBackend.fontFamily
+            font.pixelSize: K.Style.barIcon
+            color: "white"
+            layer.enabled: true
+            layer.effect: LinearGradient {
+                id: nowFill
+                readonly property var stops: root.wxStops((Py.Weather.data && Py.Weather.data.current_hex) || "")
+                start: Qt.point(width * 0.2, 0)
+                end: Qt.point(width * 0.8, height)
+                gradient: Gradient {
+                    GradientStop { position: 0.15; color: nowFill.stops[0] }
+                    GradientStop { position: 0.42; color: nowFill.stops[1] }
+                    GradientStop { position: 0.62; color: nowFill.stops[2] }
+                    GradientStop { position: 0.88; color: nowFill.stops[3] }
+                }
+            }
+        }
+
         Pill.SymbolIcon {
+            visible: Py.Weather.currentIcon === ""
             anchors.verticalCenter: parent.verticalCenter
             width: K.Style.barIcon
             height: K.Style.barIcon

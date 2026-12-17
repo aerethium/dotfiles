@@ -260,18 +260,18 @@ Item {
     property int weatherView: 0
     function wxStops(hex) {
         switch (String(hex).toUpperCase()) {
-        case "#E9B44C": return ["#FFE259", "#FFC21A", "#FF9F0A", "#FF6B00"];
-        case "#A9B4E8": return ["#FFF6C2", "#E6D7FF", "#A99BFF", "#6C5CE7"];
-        case "#D9B77A": return ["#FFB300", "#FFD54A", "#E8F4FF", "#6FA8FF"];
-        case "#9AA0D0": return ["#FFF0B3", "#C9BFFF", "#DDE6FF", "#6D7FE0"];
-        case "#7B85A8": return ["#E8E6FF", "#B9B6F2", "#8A86D6", "#52509E"];
-        case "#93A9B5": return ["#F0FAFF", "#BFE3EA", "#86BCCB", "#4F8296"];
+        case "#E9B44C": return ["#FFE3A3", "#F7C96B", "#EDB04A", "#D9922F"];
+        case "#A9B4E8": return ["#F1F3FA", "#D3D8EA", "#B4BCD8", "#939CC0"];
+        case "#D9B77A": return ["#F2C464", "#EDC77C", "#E3E9F1", "#AEBDD0"];
+        case "#9AA0D0": return ["#E6DDB8", "#C9CBE0", "#B7C0D8", "#8792B4"];
+        case "#7B85A8": return ["#D5DAE6", "#B3BBCD", "#929BB2", "#737D97"];
+        case "#93A9B5": return ["#E3E9EC", "#C3CED4", "#A2B1BA", "#81929D"];
         case "#7FA7CC": case "#6F8BC0": case "#5B8FC9": case "#5170B8":
-            return ["#FFFFFF", "#C5DCFF", "#3EA6FF", "#0057E7"];
-        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#F0FAFF", "#A8E0FF", "#5BB8F5"];
-        case "#8D7CC9": case "#7763B3": return ["#D9CCFF", "#9B7BFF", "#FFD60A", "#FF9500"];
+            return ["#EDF2F8", "#C3D2E4", "#6E9FD4", "#3F74B5"];
+        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#EAF1F8", "#C8DAEA", "#A2BDD6"];
+        case "#8D7CC9": case "#7763B3": return ["#C7CCE0", "#949CC0", "#E2C260", "#C99A35"];
         }
-        return ["#FFFFFF", "#DCEBFF", "#9CC0F5", "#5C86D6"];
+        return ["#F4F7FA", "#D6DEE8", "#B4C0CF", "#93A2B5"];
     }
 
     property color activeWeatherHex: {
@@ -1141,7 +1141,7 @@ Item {
                                 subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
 
                                 iconFontSize: window.s(20)
-                                iconTint: [["#C8FFF4", "#9AF5E4", "#2DD4BF", "#00897B"], ["#B8ECFF", "#6FD3FF", "#1E90FF", "#0052CC"], ["#DCE3FF", "#A9B8FF", "#6C78F0", "#3D3FB5"], ["#FFE08A", "#FFC24A", "#FF7A2F", "#E5243B"]][index]
+                                iconTint: [["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][index]
                                 textFontSize: window.s(17)
 
                                 accentColor: window.surface0
