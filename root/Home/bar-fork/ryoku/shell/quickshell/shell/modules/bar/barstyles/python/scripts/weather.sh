@@ -324,6 +324,20 @@ get_data() {
             }
           ] as $hourly_slots |
 
+          ([$root.hourly.time[] | .[0:13]] | index($root.current.time[0:13])) as $now_i |
+          [
+            (if $day_idx == 0 then
+              range(0; ([$now_i + 25, ($root.hourly.time | length)] | min)) as $i |
+              { time_raw: $root.hourly.time[$i], temp: $root.hourly.temperature_2m[$i], code: $root.hourly.weather_code[$i], now: ($i == $now_i) }
+            else
+              $day_hours[]
+            end) |
+            (.time_raw | split("T")[1]) as $t_str |
+            ($t_str | split(":")[0] | tonumber) as $h |
+            wmo_map(.code; (if $h >= 6 and $h <= 18 then 1 else 0 end)) as $m |
+            { time: $t_str, temp: fmt_t(.temp), hex: $m.hex, now: (.now // false) }
+          ] as $timeline |
+
           {
             id: ($day_idx | tostring),
             day: $dates[$day_idx].day,
@@ -338,7 +352,8 @@ get_data() {
             icon: $d_map.icon,
             hex: $d_map.hex,
             desc: $d_map.desc,
-            hourly: $hourly_slots
+            hourly: $hourly_slots,
+            timeline: $timeline
           }
         ]
       ) as $forecast |

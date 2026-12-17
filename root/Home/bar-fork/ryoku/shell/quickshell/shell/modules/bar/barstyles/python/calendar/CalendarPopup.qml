@@ -375,12 +375,35 @@ Item {
         return h + (m[2] === "00" ? "" : ":" + m[2]) + " " + ap;
     }
 
+    property real hourDrag: 0
+    property real ringLast: 0
+    property int hourHome: window.weatherView === 0 ? Math.max(0, window.activeHourIndex) : Math.min(12, Math.max(0, window.hourSlots(window.weatherView).length - 1))
+    function hourSlots(v) {
+        const d = window.weatherData && window.weatherData.forecast ? window.weatherData.forecast[v] : null;
+        return d ? (d.timeline || d.hourly || []) : [];
+    }
+    function ringAngle(p) {
+        return Math.atan2(p.y / window.s(window.viewMode === "weather" ? 180 : 124), p.x / window.s(window.viewMode === "weather" ? 290 : 268)) * 180 / Math.PI;
+    }
+    function ringPress(p) { hourSpring.stop(); window.ringLast = window.ringAngle(p); }
+    function ringMove(p) {
+        const a = window.ringAngle(p);
+        let d = a - window.ringLast;
+        if (d > 180) d -= 360;
+        if (d < -180) d += 360;
+        window.ringLast = a;
+        const max = window.hourSlots(window.weatherView).length - 1 - window.hourHome;
+        window.hourDrag = Math.max(-window.hourHome, Math.min(max, window.hourDrag + d / 30));
+    }
+    function ringRelease() { hourSpring.restart(); }
+    NumberAnimation { id: hourSpring; target: window; property: "hourDrag"; to: 0; duration: 550; easing.type: Easing.OutCubic }
+
     property int activeHourIndex: {
         if (window.weatherView !== 0 || !window.weatherData || !window.weatherData.forecast || !window.weatherData.forecast[0] || !window.weatherData.forecast[0].hourly) return -1;
 
         let ch = window.currentTime.getHours();
-        let hrArr = window.weatherData.forecast[0].hourly.slice(0, 8);
-        return 0;
+        return Math.max(0, window.hourSlots(0).findIndex(t => t.now));
+        let hrArr = [];
         let bestIdx = -1;
         let minDiff = 999;
 
@@ -764,14 +787,27 @@ Item {
                 }
 
                 Item {
+                    id: hourRing
                     anchors.fill: parent
                     opacity: window.weatherContentOpacity
                     scale: window.transitionScale
                     transform: Translate { x: window.weatherContentOffset * 1.5 }
 
+                    MouseArea {
+                        z: -1000
+                        width: window.s(700); height: window.s(480)
+                        x: -width / 2; y: -height / 2
+                        preventStealing: true
+                        onPressed: m => window.ringPress(mapToItem(hourRing, m.x, m.y))
+                        onPositionChanged: m => window.ringMove(mapToItem(hourRing, m.x, m.y))
+                        onReleased: window.ringRelease()
+                        onCanceled: window.ringRelease()
+                    }
+
                     Repeater {
                         id: hourRepeater
-                        model: window && window.weatherData && window.weatherData.forecast[window.weatherView] && window.weatherData.forecast[window.weatherView].hourly ? window.weatherData.forecast[window.weatherView].hourly.slice(0, 8) : []
+                        model: window.hourSlots(window.weatherView)
+                        onModelChanged: { hourSpring.stop(); window.hourDrag = 0; }
 
                         delegate: Item {
                             property int mCount: hourRepeater.count
@@ -783,9 +819,9 @@ Item {
                             property real rx: window.s(window.viewMode === "weather" ? 290 : 268) * orbitCanvas.scale
                             property real ry: window.s(window.viewMode === "weather" ? 180 : 124) * orbitCanvas.scale
 
-                            property int relIdx: isToday ? (index - window.activeHourIndex) : index
-                            property real targetAngleDeg: isToday ? (90 - (relIdx * 30)) : (index * (360 / Math.max(1, mCount)))
-                            property real orbitOffset: isToday ? 0 : window.globalOrbitOffset
+                            property real relIdx: index - window.hourHome - window.hourDrag
+                            property real targetAngleDeg: 120 - relIdx * 30
+                            property real orbitOffset: 0
                             property real osc: isToday ? (Math.sin(window.globalOscPhase + index) * 2.5) : 0
                             property real rad: (targetAngleDeg + orbitOffset + osc + window.transitionSpin) * (Math.PI / 180)
 
@@ -801,7 +837,7 @@ Item {
 
                             scale: baseScale * hoverScale
 
-                            opacity: isHighlighted ? (0.75 + 0.25 * depthFactor) : (0.55 + 0.45 * depthFactor)
+                            opacity: (isHighlighted ? (0.75 + 0.25 * depthFactor) : (0.55 + 0.45 * depthFactor)) * Math.max(0, Math.min(1, 6 - Math.abs(relIdx)))
 
                             width: window.s(52)
                             height: window.s(86)
@@ -847,7 +883,9 @@ Item {
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Bold
                                         font.pixelSize: window.s(11.5)
-                                        color: (isHighlighted && !hourGlass.active) ? "#FFFFFF" : (hrMa.containsMouse || isHighlighted ? window.text : window.overlay1)
+                                        color: "#FFFFFF"
+                                        style: Text.Outline
+                                        styleColor: Qt.rgba(0, 0, 0, 0.55)
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
 
@@ -887,11 +925,23 @@ Item {
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Black
                                         font.pixelSize: window.s(12.5)
-                                        color: (isHighlighted && !hourGlass.active) ? "#FFFFFF" : window.text
+                                        color: "#FFFFFF"
+                                        style: Text.Outline
+                                        styleColor: Qt.rgba(0, 0, 0, 0.55)
                                     }
                                 }
                             }
-                            MouseArea { id: hrMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor }
+                            MouseArea {
+                                id: hrMa
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                preventStealing: true
+                                cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                onPressed: m => window.ringPress(mapToItem(hourRing, m.x, m.y))
+                                onPositionChanged: m => { if (pressed) window.ringMove(mapToItem(hourRing, m.x, m.y)); }
+                                onReleased: window.ringRelease()
+                                onCanceled: window.ringRelease()
+                            }
                         }
                     }
                 }
@@ -1162,13 +1212,14 @@ Item {
 
                             ClickButton {
                                 Layout.preferredWidth: window.s(150)
-                                Layout.preferredHeight: window.s(60)
+                                Layout.preferredHeight: window.s(74)
                                 cornerRadius: window.s(9)
-                                horizontalPadding: window.s(8)
+                                horizontalPadding: window.s(16)
+                                contentAlignment: Qt.AlignLeft
 
                                 property var forecast: window.weatherData && window.weatherData.forecast[window.targetWeatherView] ? window.weatherData.forecast[window.targetWeatherView] : null
 
-                                buttonIcon: index === 0 ? "" : index === 1 ? "" : index === 2 ? "" : ""
+                                iconSource: Qt.resolvedUrl("../assets/weather/tile-" + ["wind", "humid", "rain", "feels"][index] + ".svg")
                                 buttonText: window.weatherData && window.weatherData.offline ? "--" : forecast ? (
                                     index === 0 ? forecast.wind + (Weather.unit === "imperial" ? "mph" : "m/s") :
                                     index === 1 ? forecast.humidity + "%" :
@@ -1177,9 +1228,9 @@ Item {
                                 ) : ""
                                 subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
 
-                                iconFontSize: window.s(20)
+                                iconFontSize: window.s(32)
                                 iconTint: [["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][index]
-                                textFontSize: window.s(17)
+                                textFontSize: window.s(22)
 
                                 accentColor: Qt.rgba(1, 1, 1, 0.16)
                                 textColor: isHoveredOrHighlighted ? "#FFFFFF" : Qt.rgba(1, 1, 1, 0.85)

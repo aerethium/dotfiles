@@ -14,6 +14,7 @@ Item {
     property string buttonText: ""
     property string subText: ""
     property string buttonIcon: ""
+    property string iconSource: ""
     property string iconFont: ThemeBackend.iconFont
     property int iconFontSize: 15
     property var iconTint: []
@@ -34,7 +35,7 @@ Item {
     implicitWidth: root.maxWidth > 0 ? Math.min(desiredWidth, root.maxWidth) : desiredWidth
     implicitHeight: 30
 
-    property real availableTextWidth: Math.max(0, root.width - (root.horizontalPadding * 2) - (iconLabel.visible ? (iconLabel.implicitWidth + mainRow.spacing) : 0))
+    property real availableTextWidth: Math.max(0, root.width - (root.horizontalPadding * 2) - (iconLabel.visible ? (iconLabel.implicitWidth + mainRow.spacing) : 0) - (iconImage.visible ? (root.iconFontSize + mainRow.spacing) : 0))
 
     property color accentColor: ThemeBackend.surface0
     property color textColor: ThemeBackend.text
@@ -133,6 +134,17 @@ Item {
                 }
             }
 
+            Image {
+                id: iconImage
+                visible: root.iconSource !== ""
+                source: root.iconSource
+                sourceSize: Qt.size(root.iconFontSize * 2, root.iconFontSize * 2)
+                fillMode: Image.PreserveAspectFit
+                Layout.preferredWidth: root.iconFontSize
+                Layout.preferredHeight: root.iconFontSize
+                Layout.alignment: Qt.AlignVCenter
+            }
+
             ColumnLayout {
                 id: textCol
                 visible: root.buttonText !== "" || root.subText !== ""
@@ -147,6 +159,8 @@ Item {
                     font.weight: Font.Bold
                     font.pixelSize: root.textFontSize
                     color: root.displayTextColor
+                    style: Text.Outline
+                    styleColor: Qt.rgba(0, 0, 0, 0.55)
                     horizontalAlignment: root.contentAlignment === Qt.AlignHCenter ? Text.AlignHCenter : I18n.textAlignment
                     elide: Text.ElideRight
                     Layout.maximumWidth: Math.ceil(root.maxTextWidth > 0 ? Math.min(root.maxTextWidth, root.availableTextWidth) : root.availableTextWidth) + 2
@@ -159,6 +173,8 @@ Item {
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: Math.max(10, root.textFontSize - 6)
                     color: root.displayTextColor
+                    style: Text.Outline
+                    styleColor: Qt.rgba(0, 0, 0, 0.55)
                     horizontalAlignment: root.contentAlignment === Qt.AlignHCenter ? Text.AlignHCenter : I18n.textAlignment
                     opacity: 0.75
                     elide: Text.ElideRight
