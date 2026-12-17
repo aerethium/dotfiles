@@ -398,7 +398,7 @@ if [[ "$ACTION" == "--getdata" ]]; then
     get_data
 
 elif [[ "$ACTION" == "--json" ]]; then
-    CACHE_LIMIT=900
+    CACHE_LIMIT=840
     PENDING_RETRY_LIMIT=3600
 
     loc_json=$(get_location)

@@ -544,8 +544,8 @@ Item {
                 return m[h] || ["#4270B8", "#6791BB"];
             }
             gradient: Gradient {
-                GradientStop { position: 0.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[0], 0.92) }
-                GradientStop { position: 1.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[1], 0.92) }
+                GradientStop { position: 0.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[0], 1.0) }
+                GradientStop { position: 1.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[1], 1.0) }
             }
 
             WallpaperBlur {
