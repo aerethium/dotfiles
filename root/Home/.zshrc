@@ -190,3 +190,7 @@ export LS_COLORS="rs=0:di=01;37:ln=01;248:mh=00:pi=40;240:so=01;240:do=01;240:bd
 # Created by `pipx` on 2026-11-14 12:27:58
 export PATH="$PATH:/home/aerethium/.local/bin"
 
+export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
