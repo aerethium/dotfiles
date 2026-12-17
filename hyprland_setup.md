@@ -61,6 +61,12 @@ sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber p
 paru -S vicinae-bin zen-browser-bin whatsapp-linux-desktop-bin waybar-cava mpvpaper wttrbar wlogout waypaper libinput-gestures obsidian-bin linux-wallpaperengine-git snappy-switcher qt6-base qt6-declarative qt6-shadertools qt6-multimedia qt6-multimedia-ffmpeg qt6-quick3d qt6-5compat qt6-svg qt6-imageformats jq upower power-profiles-daemon brightnessctl ddcutil wtype wl-clipboard inotify-tools libnotify curl matugen inter-font ttf-material-symbols-variable ttf-jetbrains-mono-nerd otf-space-grotesk tesseract tesseract-data-eng gpu-screen-recorder ffmpeg socat qrencode iw iwd zbar python
 ```
 
+# ==🟠installing mac San Francisco Pro font==
+
+```sh
+(set -e; sudo pacman -S --needed 7zip libarchive curl; cd "$(mktemp -d)"; curl -fLO https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg; 7z x -y SF-Pro.dmg >/dev/null; 7z x -y "$(find . -name '*.pkg' | head -1)" -opkg >/dev/null; bsdtar -xf "$(find pkg -name 'Payload*' | head -1)"; mkdir -p ~/.local/share/fonts; find . -name '*.?tf' -exec cp {} ~/.local/share/fonts/ \; ; fc-cache -f; fc-list : family | grep 'SF Pro' | sort -u)
+```
+
 # ==🟠starting essential services==
 
 ```sh
