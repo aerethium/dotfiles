@@ -427,7 +427,7 @@ Item {
         if (hovered) {
             hoverCloseTimer.stop();
             if (scene.cardKey !== "") {
-                if (scene.prefs.hoverSwitch && scene.cardKey !== value)
+                if (false && scene.cardKey !== value)
                     scene.openFromHover(value, anchorItem);
             } else if (scene.prefs.hoverOpen && scene.isVoiceAnchor(anchorItem)) {
                 scene.hoverCandidate = value;
