@@ -764,7 +764,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: DateTime.time
+                        text: String(DateTime.time).replace(/(\d+:\d\d):\d\d/, "$1")
                         font.family: ThemeBackend.fontFamily
                         font.weight: Font.Black
                         font.pixelSize: {
@@ -1246,7 +1246,7 @@ Item {
 
                                 iconFontSize: window.s(32)
                                 iconTint: ([["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][k] || [])
-                                textFontSize: window.s(22)
+                                textFontSize: k < 0 ? window.s(18) : window.s(22)
 
                                 accentColor: Qt.rgba(1, 1, 1, 0.16)
                                 textColor: isHoveredOrHighlighted ? "#FFFFFF" : Qt.rgba(1, 1, 1, 0.85)
