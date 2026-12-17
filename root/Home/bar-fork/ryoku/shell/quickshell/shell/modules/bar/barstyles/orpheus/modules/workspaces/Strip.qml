@@ -269,7 +269,7 @@ Item {
         visible: root.mode === "dots" && root.activeIndex >= 0
         readonly property real lean: 0.445
         readonly property real barHeight: 16 * root.u
-        readonly property real thick: 4.4 * root.u
+        readonly property real thick: 7 * root.u
         readonly property real span: Math.abs(root.rightEdge - root.leftEdge) * root.pitch
         x: Math.min(root.leftEdge, root.rightEdge) * root.pitch
             + (root.pitch - (thick + lean * barHeight)) / 2
