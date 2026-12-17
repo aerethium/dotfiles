@@ -192,7 +192,7 @@ get_data() {
             ;;
     esac
 
-    forecast_url="https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=${tz}&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,relative_humidity_2m,wind_speed_10m${OM_TEMP_UNIT}${OM_WIND_UNIT}"
+    forecast_url="https://api.open-meteo.com/v1/forecast?past_days=1&latitude=${lat}&longitude=${lon}&timezone=${tz}&daily=sunrise,sunset&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,relative_humidity_2m,wind_speed_10m${OM_TEMP_UNIT}${OM_WIND_UNIT}"
     log_debug "Constructed Open-Meteo Target URL: $forecast_url"
 
     if [[ "$VERBOSE" == "true" ]]; then
@@ -220,7 +220,7 @@ get_data() {
     fi
 
     # temperatures from Meteo-France (closest to local readings); icons, rain and wind stay from the default model
-    mf_url="https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=${tz}&models=meteofrance_seamless&current=temperature_2m&hourly=temperature_2m,apparent_temperature${OM_TEMP_UNIT}"
+    mf_url="https://api.open-meteo.com/v1/forecast?past_days=1&latitude=${lat}&longitude=${lon}&timezone=${tz}&models=meteofrance_seamless&current=temperature_2m&hourly=temperature_2m,apparent_temperature${OM_TEMP_UNIT}"
     mf_api=$(curl -sf --max-time 15 "$mf_url")
     if [ -n "$mf_api" ]; then
         merged=$(jq -n --argjson a "$raw_api" --argjson b "$mf_api" '
@@ -235,8 +235,8 @@ get_data() {
 
     log_debug "Building layout date objects dynamically for jq injection..."
     dates_json="["
-    for i in {0..4}; do
-        future_date=$(date -d "+$i days" +%Y-%m-%d)
+    for i in {-1..4}; do
+        future_date=$(date -d "$i days" +%Y-%m-%d)
         f_day_raw=$(date -d "$future_date" "+%a")
         f_full_day_raw=$(date -d "$future_date" "+%A")
         f_m_raw=$(date -d "$future_date" "+%b")
@@ -290,7 +290,7 @@ get_data() {
             wind: $root.hourly.wind_speed_10m[$idx],
             code: $root.hourly.weather_code[$idx]
           }
-        ] | group_by(.time_raw | split("T")[0]) | .[0:5] | 
+        ] | group_by(.time_raw | split("T")[0]) | .[0:6] | 
         [
           range(0; length) as $day_idx | .[$day_idx] as $day_hours |
           
@@ -305,7 +305,7 @@ get_data() {
           wmo_map($d_code; 1) as $d_map |
           
           [
-            (if $day_idx == 0 then
+            (if $day_idx == 1 then
               ([$root.hourly.time[] | .[0:13]] | index($root.current.time[0:13])) as $start |
               range(0; 8) as $k | ($start + 3 * $k) as $i |
               { time_raw: $root.hourly.time[$i], temp: $root.hourly.temperature_2m[$i], code: $root.hourly.weather_code[$i] }
@@ -326,8 +326,8 @@ get_data() {
 
           ([$root.hourly.time[] | .[0:13]] | index($root.current.time[0:13])) as $now_i |
           [
-            (if $day_idx == 0 then
-              range(0; ([$now_i + 25, ($root.hourly.time | length)] | min)) as $i |
+            (if $day_idx == 1 then
+              range(([$root.hourly.time[] | .[0:10]] | index($root.current.time[0:10])); ([$now_i + 25, ($root.hourly.time | length)] | min)) as $i |
               { time_raw: $root.hourly.time[$i], temp: $root.hourly.temperature_2m[$i], code: $root.hourly.weather_code[$i], now: ($i == $now_i) }
             else
               $day_hours[]
@@ -353,7 +353,9 @@ get_data() {
             hex: $d_map.hex,
             desc: $d_map.desc,
             hourly: $hourly_slots,
-            timeline: $timeline
+            timeline: $timeline,
+            sunrise: $root.daily.sunrise[$day_idx][11:16],
+            sunset: $root.daily.sunset[$day_idx][11:16]
           }
         ]
       ) as $forecast |
@@ -369,7 +371,8 @@ get_data() {
         current_temp_formatted: (fmt_t($root.current.temperature_2m) + $unit_sym),
         current_icon: $c_map.icon,
         current_hex: $c_map.hex,
-        forecast: $forecast
+        yesterday: $forecast[0],
+        forecast: $forecast[1:]
       }
     '
 
@@ -398,7 +401,7 @@ if [[ "$ACTION" == "--getdata" ]]; then
     get_data
 
 elif [[ "$ACTION" == "--json" ]]; then
-    CACHE_LIMIT=840
+    CACHE_LIMIT=780
     PENDING_RETRY_LIMIT=3600
 
     loc_json=$(get_location)

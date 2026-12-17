@@ -14,7 +14,7 @@ Item {
     required property var scene
 
     function wxIcon(hex) {
-        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#A9B4E8":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"rain","#6F8BC0":"rain","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#A9B4E8":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"drizzle","#6F8BC0":"drizzle","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
         return Qt.resolvedUrl("../../python/assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
     }
 

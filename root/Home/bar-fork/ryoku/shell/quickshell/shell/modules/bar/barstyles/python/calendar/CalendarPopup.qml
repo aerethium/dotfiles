@@ -256,10 +256,14 @@ Item {
         }
     }
 
-    property var weatherData: Weather.data
-    property int weatherView: 0
+    property var weatherData: {
+        const d = Weather.data;
+        if (!d || !d.forecast || !d.forecast.length) return d;
+        return Object.assign({}, d, { forecast: [d.yesterday || d.forecast[1]].concat(d.forecast) });
+    }
+    property int weatherView: 1
     function wxIcon(hex) {
-        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"rain","#6F8BC0":"rain","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"drizzle","#6F8BC0":"drizzle","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
         return Qt.resolvedUrl("../assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
     }
     function wxStops(hex) {
@@ -280,12 +284,12 @@ Item {
 
     property color activeWeatherHex: {
         if (!window.weatherData) return window.mauve;
-        if (window.weatherView === 0 && window.weatherData.current_hex) return window.weatherData.current_hex;
+        if (window.weatherView === 1 && window.weatherData.current_hex) return window.weatherData.current_hex;
         if (window.weatherData.forecast && window.weatherData.forecast[window.weatherView]) return window.weatherData.forecast[window.weatherView].hex;
         return window.mauve;
     }
 
-    property int targetWeatherView: 0
+    property int targetWeatherView: 1
     property real weatherContentOpacity: 1.0
     property real weatherContentOffset: 0.0
     property int weatherAnimDirection: 1
@@ -295,7 +299,7 @@ Item {
 
     property real targetTemp: {
         if (!window.weatherData || window.weatherData.offline) return 0;
-        if (window.targetWeatherView === 0 && window.weatherData.current_temp !== undefined) {
+        if (window.targetWeatherView === 1 && window.weatherData.current_temp !== undefined) {
             return Number(window.weatherData.current_temp);
         }
         if (window.weatherData.forecast && window.weatherData.forecast[window.targetWeatherView]) {
@@ -346,7 +350,7 @@ Item {
     }
 
     function setWeatherView(idx) {
-        if (idx < 0 || idx > 4 || !window.weatherData) return;
+        if (idx < 0 || idx > 5 || !window.weatherData) return;
         if (idx === window.targetWeatherView) return;
 
         if (weatherTransitionAnim.running) {
@@ -377,7 +381,7 @@ Item {
 
     property real hourDrag: 0
     property real ringLast: 0
-    property int hourHome: window.weatherView === 0 ? Math.max(0, window.activeHourIndex) : Math.min(12, Math.max(0, window.hourSlots(window.weatherView).length - 1))
+    property int hourHome: window.weatherView === 1 ? Math.max(0, window.activeHourIndex) : Math.min(12, Math.max(0, window.hourSlots(window.weatherView).length - 1))
     function hourSlots(v) {
         const d = window.weatherData && window.weatherData.forecast ? window.weatherData.forecast[v] : null;
         return d ? (d.timeline || d.hourly || []) : [];
@@ -399,10 +403,10 @@ Item {
     NumberAnimation { id: hourSpring; target: window; property: "hourDrag"; to: 0; duration: 550; easing.type: Easing.OutCubic }
 
     property int activeHourIndex: {
-        if (window.weatherView !== 0 || !window.weatherData || !window.weatherData.forecast || !window.weatherData.forecast[0] || !window.weatherData.forecast[0].hourly) return -1;
+        if (window.weatherView !== 1 || !window.weatherData || !window.weatherData.forecast || !window.weatherData.forecast[1] || !window.weatherData.forecast[1].hourly) return -1;
 
         let ch = window.currentTime.getHours();
-        return Math.max(0, window.hourSlots(0).findIndex(t => t.now));
+        return Math.max(0, window.hourSlots(1).findIndex(t => t.now));
         let hrArr = [];
         let bestIdx = -1;
         let minDiff = 999;
@@ -645,7 +649,7 @@ Item {
                     anchors.centerIn: parent
                     text: {
                         if (!window.weatherData) return "";
-                        if (window.weatherView === 0 && window.weatherData.current_icon) return window.weatherData.current_icon;
+                        if (window.weatherView === 1 && window.weatherData.current_icon) return window.weatherData.current_icon;
                         if (window.weatherData.forecast && window.weatherData.forecast[window.weatherView]) return window.weatherData.forecast[window.weatherView].icon;
                         return "";
                     }
@@ -811,7 +815,7 @@ Item {
 
                         delegate: Item {
                             property int mCount: hourRepeater.count
-                            property bool isToday: !!window && window.weatherView === 0
+                            property bool isToday: !!window && window.weatherView === 1
                             property bool isHighlighted: isToday && !!window && index === window.activeHourIndex
                             property color nowHex: (window && window.weatherData && window.weatherData.current_hex) || "#AFC3E0"
                             property color nowBg: Qt.darker(nowHex, 2.6)
@@ -839,8 +843,8 @@ Item {
 
                             opacity: (isHighlighted ? (0.75 + 0.25 * depthFactor) : (0.55 + 0.45 * depthFactor)) * Math.max(0, Math.min(1, 6 - Math.abs(relIdx)))
 
-                            width: window.s(52)
-                            height: window.s(86)
+                            width: window.s(60)
+                            height: window.s(98)
 
                             Rectangle {
                                 anchors.fill: parent
@@ -882,7 +886,7 @@ Item {
                                         text: modelData ? (isHighlighted ? "Now" : window.to12h(modelData.time)) : ""
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Bold
-                                        font.pixelSize: window.s(11.5)
+                                        font.pixelSize: window.s(13)
                                         color: "#FFFFFF"
                                         style: Text.Outline
                                         styleColor: Qt.rgba(0, 0, 0, 0.55)
@@ -891,8 +895,8 @@ Item {
 
                                     Image {
                                         Layout.alignment: Qt.AlignHCenter
-                                        Layout.preferredWidth: window.s(32)
-                                        Layout.preferredHeight: window.s(32)
+                                        Layout.preferredWidth: window.s(38)
+                                        Layout.preferredHeight: window.s(38)
                                         sourceSize: Qt.size(128, 128)
                                         fillMode: Image.PreserveAspectFit
                                         source: window.wxIcon(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))
@@ -924,7 +928,7 @@ Item {
                                         text: (isHighlighted && Weather.currentTemp !== "") ? (Weather.currentTemp + "°") : modelData ? (modelData.temp + "°") : ""
                                         font.family: ThemeBackend.fontFamily
                                         font.weight: Font.Black
-                                        font.pixelSize: window.s(12.5)
+                                        font.pixelSize: window.s(14.5)
                                         color: "#FFFFFF"
                                         style: Text.Outline
                                         styleColor: Qt.rgba(0, 0, 0, 0.55)
@@ -1167,7 +1171,16 @@ Item {
                             Behavior on styleColor { ColorAnimation { duration: 250 } }
                         }
 
-                        Text {
+                        RowLayout {
+    Layout.alignment: Qt.AlignRight
+    spacing: window.s(4)
+    Image {
+        Layout.preferredWidth: window.s(15)
+        Layout.preferredHeight: window.s(15)
+        sourceSize: Qt.size(window.s(30), window.s(30))
+        source: Qt.resolvedUrl("../assets/weather/pin.svg")
+    }
+    Text {
                             Layout.alignment: Qt.AlignRight
                             Layout.maximumWidth: window.s(320)
                             horizontalAlignment: Text.AlignRight
@@ -1179,6 +1192,7 @@ Item {
                             elide: Text.ElideRight
                             visible: text !== ""
                         }
+}
 
                         Text {
                             Layout.alignment: Qt.AlignRight
@@ -1208,28 +1222,30 @@ Item {
                         layoutDirection: I18n.layoutDirection
 
                         Repeater {
-                            model: 4
+                            model: 6
 
                             ClickButton {
                                 Layout.preferredWidth: window.s(150)
-                                Layout.preferredHeight: window.s(74)
+                                Layout.preferredHeight: window.s(66)
                                 cornerRadius: window.s(9)
                                 horizontalPadding: window.s(16)
                                 contentAlignment: Qt.AlignLeft
+                                readonly property int k: index - 2
 
                                 property var forecast: window.weatherData && window.weatherData.forecast[window.targetWeatherView] ? window.weatherData.forecast[window.targetWeatherView] : null
 
-                                iconSource: Qt.resolvedUrl("../assets/weather/tile-" + ["wind", "humid", "rain", "feels"][index] + ".svg")
+                                iconSource: Qt.resolvedUrl("../assets/weather/" + ["sunrise", "sunset", "tile-wind", "tile-humid", "tile-rain", "tile-feels"][index] + ".svg")
                                 buttonText: window.weatherData && window.weatherData.offline ? "--" : forecast ? (
-                                    index === 0 ? forecast.wind + (Weather.unit === "imperial" ? "mph" : "m/s") :
-                                    index === 1 ? forecast.humidity + "%" :
-                                    index === 2 ? forecast.pop + "%" :
+                                    k < 0 ? window.to12h(k === -2 ? forecast.sunrise : forecast.sunset) :
+                                    k === 0 ? forecast.wind + (Weather.unit === "imperial" ? "mph" : "m/s") :
+                                    k === 1 ? forecast.humidity + "%" :
+                                    k === 2 ? forecast.pop + "%" :
                                     forecast.feels_like + "°"
                                 ) : ""
-                                subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
+                                subText: k === -2 ? "Sunrise" : k === -1 ? "Sunset" : k === 0 ? I18n.t("calendar.weather.wind") : k === 1 ? I18n.t("calendar.weather.humid") : k === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
 
                                 iconFontSize: window.s(32)
-                                iconTint: [["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][index]
+                                iconTint: ([["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][k] || [])
                                 textFontSize: window.s(22)
 
                                 accentColor: Qt.rgba(1, 1, 1, 0.16)
