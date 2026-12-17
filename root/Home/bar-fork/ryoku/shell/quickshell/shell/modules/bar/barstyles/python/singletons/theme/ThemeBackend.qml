@@ -12,7 +12,7 @@ Item {
     // ryoku-desktop ships on every edition, rather than drawing other fonts' private-use glyphs.
     readonly property string shippedNerdFont: "JetBrainsMono Nerd Font"
     readonly property string globalFont: Config.globalFontFamily || ""
-    property string fontFamily: /Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont
+    property string fontFamily: "SF Pro Text"
     readonly property string iconFont: "JetBrainsMono Nerd Font Mono"
     readonly property bool iconFontReady: true
 

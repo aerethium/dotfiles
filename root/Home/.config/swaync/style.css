@@ -8,7 +8,7 @@
 @define-color ink      #0c0c0c;
 
 * {
-  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-family: "SF Pro Text", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 14px;
   color: @fg;
 }
