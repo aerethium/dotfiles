@@ -263,7 +263,7 @@ Item {
     }
     property int weatherView: 1
     function wxIcon(hex) {
-        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"drizzle","#6F8BC0":"drizzle","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"drizzle","#6F8BC0":"drizzle","#5B8FC9":"drizzle","#5170B8":"drizzle","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
         return Qt.resolvedUrl("../assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
     }
     function wxStops(hex) {
@@ -552,6 +552,8 @@ Item {
                 GradientStop { position: 1.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[1], 1.0) }
             }
 
+            Loader { anchors.fill: parent; source: Qt.resolvedUrl("WeatherFx.qml"); onLoaded: { item.hex = Qt.binding(() => window.activeWeatherHex); item.opacity = Qt.binding(() => window.introAmbient); item.running = Qt.binding(() => window.visible) } }
+
             WallpaperBlur {
                 z: -1
                 anchors.fill: parent
@@ -565,8 +567,8 @@ Item {
                 width: parent.width * 0.5; height: width; radius: width / 2
                 x: parent.width * 0.75 - width / 2
                 y: parent.height * 0.3 - height / 2
-                opacity: 0.012 * window.introAmbient
-                color: window.activeWeatherHex
+                opacity: 0 * window.introAmbient
+                color: "#ffffff"
                 Behavior on color { ColorAnimation { duration: 1000 } }
 
                 transform: Translate {
@@ -590,8 +592,8 @@ Item {
                 width: parent.width * 0.6; height: width; radius: width / 2
                 x: parent.width * 0.25 - width / 2
                 y: parent.height * 0.7 - height / 2
-                opacity: 0.01 * window.introAmbient
-                color: window.timeColor
+                opacity: 0 * window.introAmbient
+                color: "#ffffff"
                 Behavior on color { ColorAnimation { duration: 1000 } }
 
                 transform: Translate {
@@ -615,8 +617,8 @@ Item {
                 width: parent.width * 0.45; height: width; radius: width / 2
                 x: parent.width * 0.5 - width / 2
                 y: parent.height * 0.5 - height / 2
-                opacity: 0.007 * window.introAmbient
-                color: window.timeAccent
+                opacity: 0 * window.introAmbient
+                color: "#ffffff"
                 Behavior on color { ColorAnimation { duration: 1000 } }
 
                 transform: Translate {
@@ -951,6 +953,7 @@ Item {
                 }
             }
 
+                Rectangle { anchors.fill: parent; radius: ThemeBackend.borderRadius; color: "#000000"; visible: window.viewMode === "calendar"; z: 9 }
             Rectangle {
                 id: calendarRect
                 visible: window.viewMode !== "weather"
@@ -959,17 +962,10 @@ Item {
                 anchors.leftMargin: window.s(window.viewMode === "calendar" ? 14 : 40)
                 width: window.viewMode === "calendar" ? parent.width - window.s(28) : window.s(310)
                 height: window.viewMode === "calendar" ? parent.height - window.s(28) : window.s(350)
-                color: calendarGlass.active ? "transparent" : Qt.alpha(window.surface0, 0.2)
+                color: "#000000"
                 radius: ThemeBackend.borderRadius
                 z: 10
 
-                GlassFill {
-                    id: calendarGlass
-                    anchors.fill: parent
-                    radius: parent.radius
-                    tintColor: window.surface0
-                    tintAmount: 0.25
-                }
 
                 opacity: introCalendar
                 transform: Translate { x: -window.s(40) * (1.0 - introCalendar) }

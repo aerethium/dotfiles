@@ -5,18 +5,18 @@
   "widgetScale": 1,
   "widgets": [
     {
-      "id": "wmxgvfc0v1ca",
-      "type": "weather",
+      "id": "wmxgvl3ua303",
+      "type": "player",
       "style": "liquid",
-      "size": "large",
+      "size": "medium",
       "mode": "auto",
       "src": "",
       "x": 42,
-      "y": 662
+      "y": 56
     },
     {
-      "id": "wmxgvl3ua303",
-      "type": "player",
+      "id": "wmxrf6dqj1vi",
+      "type": "calendar",
       "style": "liquid",
       "size": "medium",
       "mode": "auto",
