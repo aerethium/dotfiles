@@ -57,6 +57,11 @@ Item {
         return ["#F4F7FA", "#D6DEE8", "#B4C0CF", "#93A2B5"];
     }
 
+    function wxIcon(hex) {
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#A9B4E8":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"rain","#6F8BC0":"rain","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        return Qt.resolvedUrl("../../python/assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
+    }
+
     function weatherColor() {
         const code = Number(current ? current.code : -1);
         const day = current ? current.isDay === true : true;
@@ -77,8 +82,17 @@ Item {
         spacing: K.Style.s1
         scale: press.pressScale
 
+        Image {
+            anchors.verticalCenter: parent.verticalCenter
+            width: K.Style.barIcon
+            height: K.Style.barIcon
+            sourceSize: Qt.size(64, 64)
+            fillMode: Image.PreserveAspectFit
+            source: root.wxIcon((Py.Weather.data && Py.Weather.data.current_hex) || root.weatherColor())
+        }
+
         Text {
-            visible: Py.Weather.currentIcon !== ""
+            visible: false
             anchors.verticalCenter: parent.verticalCenter
             text: Py.Weather.currentIcon
             font.family: Py.ThemeBackend.fontFamily
@@ -100,7 +114,7 @@ Item {
         }
 
         Pill.SymbolIcon {
-            visible: Py.Weather.currentIcon === ""
+            visible: false
             anchors.verticalCenter: parent.verticalCenter
             width: K.Style.barIcon
             height: K.Style.barIcon

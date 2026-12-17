@@ -13,6 +13,11 @@ Item {
 
     required property var scene
 
+    function wxIcon(hex) {
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#A9B4E8":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"rain","#6F8BC0":"rain","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        return Qt.resolvedUrl("../../python/assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
+    }
+
     readonly property date now: clock.date
     readonly property bool showClock: !S.Prefs.hasModule("clock")
     readonly property bool showWeather: S.Prefs.voiceWeather && Weather.available
@@ -99,9 +104,18 @@ Item {
             spacing: K.Style.s1
 
             // same icon and color as the weather panel
+            Image {
+                anchors.verticalCenter: parent.verticalCenter
+                width: K.Style.barIcon
+                height: K.Style.barIcon
+                sourceSize: Qt.size(64, 64)
+                fillMode: Image.PreserveAspectFit
+                source: root.wxIcon(Py.Weather.currentHex)
+            }
+
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: Py.Weather.currentIcon !== ""
+                visible: false
                 text: Py.Weather.currentIcon
                 font.family: Py.ThemeBackend.fontFamily
                 font.pixelSize: K.Style.barIcon
@@ -109,7 +123,7 @@ Item {
             }
 
             K.Glyph {
-                visible: Py.Weather.currentIcon === ""
+                visible: false
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.weatherGlyph(root.currentWeather ? root.currentWeather.code : -1,
                     root.currentWeather ? root.currentWeather.isDay === true : true)

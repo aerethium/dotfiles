@@ -258,6 +258,10 @@ Item {
 
     property var weatherData: Weather.data
     property int weatherView: 0
+    function wxIcon(hex) {
+        const m = {"#FFB814":"sun","#E9B44C":"sun","#FFD76E":"moon","#D9B77A":"pcday","#9AA0D0":"pcnight","#8FA3BF":"cloud","#7B85A8":"cloud","#93A9B5":"fog","#7FA7CC":"rain","#6F8BC0":"rain","#5B8FC9":"rain","#5170B8":"rain","#B7D3E8":"snow","#AEB9E6":"snow","#8D7CC9":"storm","#7763B3":"storm"};
+        return Qt.resolvedUrl("../assets/weather/" + (m[String(hex).toUpperCase()] || "cloud") + ".svg");
+    }
     function wxStops(hex) {
         switch (String(hex).toUpperCase()) {
         case "#E9B44C": return ["#FFD98A", "#FFB547", "#FF9A2E", "#F2741F"];
@@ -495,8 +499,31 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
-            color: Qt.alpha(ThemeBackend.base, 0.85)
+            id: skyBg
+            color: "transparent"
             clip: true
+
+            function sky(hex) {
+                const h = String(hex).toUpperCase();
+                const m = {
+                    "#FFB814": ["#416CB8", "#6692BC"], "#E9B44C": ["#416CB8", "#6692BC"],
+                    "#FFD76E": ["#1B2760", "#2B4170"], "#A9B4E8": ["#1F3A8F", "#0E1A4A"],
+                    "#D9B77A": ["#4270B8", "#6791BB"],
+                    "#9AA0D0": ["#3A4F8C", "#162450"],
+                    "#8FA3BF": ["#6A6FB0", "#9A8FC0"],
+                    "#7B85A8": ["#2B3158", "#4A5282"],
+                    "#93A9B5": ["#5F7480", "#93A5AE"],
+                    "#7FA7CC": ["#52807C", "#5A9BA5"], "#5B8FC9": ["#34495C", "#5A7080"],
+                    "#6F8BC0": ["#8A6FB0", "#4F7F86"], "#5170B8": ["#303560", "#50588A"],
+                    "#B7D3E8": ["#6F93B8", "#B5CDE0"], "#AEB9E6": ["#3A4672", "#6E7DAA"],
+                    "#8D7CC9": ["#2E2A4F", "#5A5088"], "#7763B3": ["#2E2A4F", "#5A5088"]
+                };
+                return m[h] || ["#4270B8", "#6791BB"];
+            }
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[0], 0.92) }
+                GradientStop { position: 1.0; color: Qt.alpha(skyBg.sky(window.activeWeatherHex)[1], 0.92) }
+            }
 
             WallpaperBlur {
                 z: -1
@@ -782,7 +809,7 @@ Item {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Math.min(window.s(26), ThemeBackend.borderRadius * 1.75)
-                                color: hourGlass.active ? "transparent" : (isHighlighted ? nowBg : Qt.alpha(hrMa.containsMouse ? Qt.lighter(window.surface0, 1.12) : window.surface0, 1.0))
+                                color: hourGlass.active ? "transparent" : (isHighlighted ? nowBg : Qt.rgba(1, 1, 1, hrMa.containsMouse ? 0.22 : 0.14))
 
                                 GlassFill {
                                     id: hourGlass
@@ -805,8 +832,8 @@ Item {
                                     border.width: 1
                                     border.color: Qt.alpha(Qt.lighter(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 1.3), 0.45)
                                     gradient: Gradient {
-                                        GradientStop { position: 0.0; color: Qt.darker(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 1.5) }
-                                        GradientStop { position: 1.0; color: Qt.darker(String(nowHex).toUpperCase() === "#E9B44C" || String(nowHex).toUpperCase() === "#D9B77A" ? "#6FA8E8" : nowHex, 3.4) }
+                                        GradientStop { position: 0.0; color: skyBg.sky(nowHex)[0] }
+                                        GradientStop { position: 1.0; color: skyBg.sky(nowHex)[1] }
                                     }
                                 }
 
@@ -824,7 +851,17 @@ Item {
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
 
+                                    Image {
+                                        Layout.alignment: Qt.AlignHCenter
+                                        Layout.preferredWidth: window.s(32)
+                                        Layout.preferredHeight: window.s(32)
+                                        sourceSize: Qt.size(128, 128)
+                                        fillMode: Image.PreserveAspectFit
+                                        source: window.wxIcon(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))
+                                    }
+
                                     Text {
+                                        visible: false
                                         Layout.alignment: Qt.AlignHCenter
                                         text: (isHighlighted && Weather.currentIcon !== "") ? Weather.currentIcon : modelData ? (modelData.icon || (window.weatherData && window.weatherData.forecast[window.weatherView] ? window.weatherData.forecast[window.weatherView].icon : "")) : ""
                                         font.family: ThemeBackend.fontFamily
@@ -1144,8 +1181,8 @@ Item {
                                 iconTint: [["#D2E6E3", "#B4D3CF", "#8FBAB5", "#6F9E99"], ["#CFE2F7", "#A6C6EC", "#75A3D9", "#4A7FBF"], ["#D8DEF2", "#B7C0E4", "#919ED0", "#6D7BB8"], ["#F3D9A4", "#EBBE78", "#DA9858", "#C4703F"]][index]
                                 textFontSize: window.s(17)
 
-                                accentColor: window.surface0
-                                textColor: isHoveredOrHighlighted ? window.textAccent : window.overlay0
+                                accentColor: Qt.rgba(1, 1, 1, 0.16)
+                                textColor: isHoveredOrHighlighted ? "#FFFFFF" : Qt.rgba(1, 1, 1, 0.85)
                             }
                         }
                     }
