@@ -1,4 +1,5 @@
 import QtQuick
+import Qt5Compat.GraphicalEffects
 import shell.services
 import shell.barkit as Pill
 import "../kit" as K
@@ -39,6 +40,36 @@ Item {
             current ? current.isDay === true : true);
     }
 
+    function wxStops(hex) {
+        switch (String(hex).toUpperCase()) {
+        case "#E9B44C": return ["#FFE259", "#FFC21A", "#FF9F0A", "#FF6B00"];
+        case "#A9B4E8": return ["#FFF6C2", "#E6D7FF", "#A99BFF", "#6C5CE7"];
+        case "#D9B77A": return ["#FFB300", "#FFD54A", "#E8F4FF", "#6FA8FF"];
+        case "#9AA0D0": return ["#FFF0B3", "#C9BFFF", "#DDE6FF", "#6D7FE0"];
+        case "#7B85A8": return ["#E8E6FF", "#B9B6F2", "#8A86D6", "#52509E"];
+        case "#93A9B5": return ["#F0FAFF", "#BFE3EA", "#86BCCB", "#4F8296"];
+        case "#7FA7CC": case "#6F8BC0": case "#5B8FC9": case "#5170B8":
+            return ["#FFFFFF", "#C5DCFF", "#3EA6FF", "#0057E7"];
+        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#F0FAFF", "#A8E0FF", "#5BB8F5"];
+        case "#8D7CC9": case "#7763B3": return ["#D9CCFF", "#9B7BFF", "#FFD60A", "#FF9500"];
+        }
+        return ["#FFFFFF", "#DCEBFF", "#9CC0F5", "#5C86D6"];
+    }
+
+    function weatherColor() {
+        const code = Number(current ? current.code : -1);
+        const day = current ? current.isDay === true : true;
+        const pick = (d, n) => day ? d : n;
+        if (code === 0) return pick("#E9B44C", "#A9B4E8");
+        if (code === 1 || code === 2) return pick("#D9B77A", "#9AA0D0");
+        if (code === 45 || code === 48) return "#93A9B5";
+        if (code >= 51 && code <= 57) return pick("#7FA7CC", "#6F8BC0");
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return pick("#B7D3E8", "#AEB9E6");
+        if (code >= 95) return pick("#8D7CC9", "#7763B3");
+        if (code >= 61) return pick("#5B8FC9", "#5170B8");
+        return pick("#8FA3BF", "#7B85A8");
+    }
+
     Row {
         id: content
         anchors.centerIn: parent
@@ -51,7 +82,18 @@ Item {
             height: K.Style.barIcon
             name: root.symbolName()
             size: K.Style.barIcon
-            color: K.Style.inkDim
+            color: root.weatherColor()
+            layer.enabled: true
+            layer.effect: LinearGradient {
+                start: Qt.point(width * 0.2, 0)
+                end: Qt.point(width * 0.8, height)
+                gradient: Gradient {
+                    GradientStop { position: 0.15; color: root.wxStops(root.weatherColor())[0] }
+                    GradientStop { position: 0.42; color: root.wxStops(root.weatherColor())[1] }
+                    GradientStop { position: 0.62; color: root.wxStops(root.weatherColor())[2] }
+                    GradientStop { position: 0.88; color: root.wxStops(root.weatherColor())[3] }
+                }
+            }
         }
 
         K.Label {

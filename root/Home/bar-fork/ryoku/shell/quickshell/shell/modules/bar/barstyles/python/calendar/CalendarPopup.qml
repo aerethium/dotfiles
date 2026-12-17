@@ -1,4 +1,5 @@
 import QtQuick
+import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtCore
@@ -257,6 +258,22 @@ Item {
 
     property var weatherData: Weather.data
     property int weatherView: 0
+    function wxStops(hex) {
+        switch (String(hex).toUpperCase()) {
+        case "#E9B44C": return ["#FFE259", "#FFC21A", "#FF9F0A", "#FF6B00"];
+        case "#A9B4E8": return ["#FFF6C2", "#E6D7FF", "#A99BFF", "#6C5CE7"];
+        case "#D9B77A": return ["#FFB300", "#FFD54A", "#E8F4FF", "#6FA8FF"];
+        case "#9AA0D0": return ["#FFF0B3", "#C9BFFF", "#DDE6FF", "#6D7FE0"];
+        case "#7B85A8": return ["#E8E6FF", "#B9B6F2", "#8A86D6", "#52509E"];
+        case "#93A9B5": return ["#F0FAFF", "#BFE3EA", "#86BCCB", "#4F8296"];
+        case "#7FA7CC": case "#6F8BC0": case "#5B8FC9": case "#5170B8":
+            return ["#FFFFFF", "#C5DCFF", "#3EA6FF", "#0057E7"];
+        case "#B7D3E8": case "#AEB9E6": return ["#FFFFFF", "#F0FAFF", "#A8E0FF", "#5BB8F5"];
+        case "#8D7CC9": case "#7763B3": return ["#D9CCFF", "#9B7BFF", "#FFD60A", "#FF9500"];
+        }
+        return ["#FFFFFF", "#DCEBFF", "#9CC0F5", "#5C86D6"];
+    }
+
     property color activeWeatherHex: {
         if (!window.weatherData) return window.mauve;
         if (window.weatherView === 0 && window.weatherData.current_hex) return window.weatherData.current_hex;
@@ -781,6 +798,18 @@ Item {
 
                                 Behavior on color { ColorAnimation { duration: 150 } }
 
+                                Rectangle {
+                                    anchors.fill: parent
+                                    radius: parent.radius
+                                    visible: isHighlighted
+                                    border.width: 1
+                                    border.color: Qt.alpha(Qt.lighter(nowHex, 1.3), 0.45)
+                                    gradient: Gradient {
+                                        GradientStop { position: 0.0; color: Qt.darker(nowHex, 1.5) }
+                                        GradientStop { position: 1.0; color: Qt.darker(nowHex, 3.4) }
+                                    }
+                                }
+
                                 ColumnLayout {
                                     anchors.centerIn: parent
                                     spacing: window.s(3)
@@ -800,7 +829,19 @@ Item {
                                         text: (isHighlighted && Weather.currentIcon !== "") ? Weather.currentIcon : modelData ? (modelData.icon || (window.weatherData && window.weatherData.forecast[window.weatherView] ? window.weatherData.forecast[window.weatherView].icon : "")) : ""
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: window.s(32)
-                                        color: isHighlighted ? nowHex : (modelData ? (modelData.hex || window.text) : window.text)
+                                        id: hourIcon
+                                        color: isHighlighted ? Qt.lighter(nowHex, 1.35) : (modelData ? (modelData.hex || window.text) : window.text)
+                                        layer.enabled: true
+                                        layer.effect: LinearGradient {
+                                            start: Qt.point(width * 0.2, 0)
+                                            end: Qt.point(width * 0.8, height)
+                                            gradient: Gradient {
+                                                GradientStop { position: 0.15; color: window.wxStops(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))[0] }
+                                                GradientStop { position: 0.42; color: window.wxStops(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))[1] }
+                                                GradientStop { position: 0.62; color: window.wxStops(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))[2] }
+                                                GradientStop { position: 0.88; color: window.wxStops(isHighlighted ? nowHex : (modelData ? modelData.hex : ""))[3] }
+                                            }
+                                        }
                                     }
 
                                     Text {
@@ -1100,6 +1141,7 @@ Item {
                                 subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calendar.weather.feels")
 
                                 iconFontSize: window.s(20)
+                                iconTint: [["#C8FFF4", "#9AF5E4", "#2DD4BF", "#00897B"], ["#B8ECFF", "#6FD3FF", "#1E90FF", "#0052CC"], ["#DCE3FF", "#A9B8FF", "#6C78F0", "#3D3FB5"], ["#FFE08A", "#FFC24A", "#FF7A2F", "#E5243B"]][index]
                                 textFontSize: window.s(17)
 
                                 accentColor: window.surface0

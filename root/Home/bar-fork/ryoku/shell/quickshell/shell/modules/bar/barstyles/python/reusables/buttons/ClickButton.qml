@@ -1,4 +1,5 @@
 import QtQuick
+import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -15,6 +16,7 @@ Item {
     property string buttonIcon: ""
     property string iconFont: ThemeBackend.iconFont
     property int iconFontSize: 15
+    property var iconTint: []
     property int textFontSize: 12
     
     property int maxTextWidth: 0
@@ -118,6 +120,17 @@ Item {
                 font.pixelSize: root.iconFontSize
                 color: root.displayTextColor
                 Layout.alignment: Qt.AlignVCenter
+                layer.enabled: root.iconTint.length > 0
+                layer.effect: LinearGradient {
+                    start: Qt.point(width * 0.2, 0)
+                    end: Qt.point(width * 0.8, height)
+                    gradient: Gradient {
+                        GradientStop { position: 0.15; color: root.iconTint[0] }
+                        GradientStop { position: 0.42; color: root.iconTint[1] }
+                        GradientStop { position: 0.62; color: root.iconTint[2] }
+                        GradientStop { position: 0.88; color: root.iconTint[3] }
+                    }
+                }
             }
 
             ColumnLayout {

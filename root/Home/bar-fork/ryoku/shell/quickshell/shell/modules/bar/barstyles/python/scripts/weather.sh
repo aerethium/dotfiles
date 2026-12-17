@@ -259,13 +259,13 @@ get_data() {
       def wmo_map(code; is_day):
         if code == 0 then
           if is_day == 1 then {icon: "", hex: "#FFB814", desc: $i18n.sunny} else {icon: "", hex: "#FFD76E", desc: $i18n.clear} end
-        elif code == 1 or code == 2 then if is_day == 1 then {icon: "", hex: "#FFC233", desc: $i18n.cloudy} else {icon: "", hex: "#B9B4F0", desc: $i18n.cloudy} end
-        elif code == 3 then if is_day == 1 then {icon: "", hex: "#AFC3E0", desc: $i18n.cloudy} else {icon: "", hex: "#96A2C2", desc: $i18n.cloudy} end
-        elif code == 45 or code == 48 then if is_day == 1 then {icon: "", hex: "#74c7ec", desc: $i18n.mist} else {icon: "", hex: "#74c7ec", desc: $i18n.mist} end
-        elif code >= 51 and code <= 57 then if is_day == 1 then {icon: "", hex: "#6EC6FF", desc: $i18n.rainy} else {icon: "", hex: "#7FA8F5", desc: $i18n.rainy} end
-        elif (code >= 61 and code <= 67) or (code >= 80 and code <= 82) then if is_day == 1 then {icon: "", hex: "#2E8BFF", desc: $i18n.rainy} else {icon: "", hex: "#5C86F0", desc: $i18n.rainy} end
-        elif (code >= 71 and code <= 77) or code == 85 or code == 86 then if is_day == 1 then {icon: "", hex: "#BFE6FF", desc: $i18n.snow} else {icon: "", hex: "#C9D6FF", desc: $i18n.snow} end
-        elif code == 95 or code == 96 or code == 99 then if is_day == 1 then {icon: "", hex: "#A18BFF", desc: $i18n.storm} else {icon: "", hex: "#8E6CF0", desc: $i18n.storm} end
+        elif code == 1 or code == 2 then if is_day == 1 then {icon: "", hex: "#D9B77A", desc: $i18n.cloudy} else {icon: "", hex: "#9AA0D0", desc: $i18n.cloudy} end
+        elif code == 3 then if is_day == 1 then {icon: "", hex: "#8FA3BF", desc: $i18n.cloudy} else {icon: "", hex: "#7B85A8", desc: $i18n.cloudy} end
+        elif code == 45 or code == 48 then if is_day == 1 then {icon: "", hex: "#93A9B5", desc: $i18n.mist} else {icon: "", hex: "#93A9B5", desc: $i18n.mist} end
+        elif code >= 51 and code <= 57 then if is_day == 1 then {icon: "", hex: "#7FA7CC", desc: $i18n.rainy} else {icon: "", hex: "#6F8BC0", desc: $i18n.rainy} end
+        elif (code >= 61 and code <= 67) or (code >= 80 and code <= 82) then if is_day == 1 then {icon: "", hex: "#5B8FC9", desc: $i18n.rainy} else {icon: "", hex: "#5170B8", desc: $i18n.rainy} end
+        elif (code >= 71 and code <= 77) or code == 85 or code == 86 then if is_day == 1 then {icon: "", hex: "#B7D3E8", desc: $i18n.snow} else {icon: "", hex: "#AEB9E6", desc: $i18n.snow} end
+        elif code == 95 or code == 96 or code == 99 then if is_day == 1 then {icon: "", hex: "#8D7CC9", desc: $i18n.storm} else {icon: "", hex: "#7763B3", desc: $i18n.storm} end
         else {icon: "󰖐", hex: "#AFC3E0", desc: $i18n.unknown} end;
 
       def fmt_t(t):
