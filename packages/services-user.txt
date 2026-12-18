@@ -1,0 +1,9 @@
+caelestia-connectd.service
+pipewire-pulse.service
+pipewire.service
+skwd-walld.service
+syncthing.service
+wireplumber.service
+gnome-keyring-daemon.socket
+pipewire-pulse.socket
+pipewire.socket

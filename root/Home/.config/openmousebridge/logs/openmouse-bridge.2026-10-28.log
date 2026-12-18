@@ -1,0 +1,4 @@
+[2m2026-10-28T00:35:00.806120Z[0m [32m INFO[0m [2mopenmouse_bridge[0m[2m:[0m Bridge file logging initialized [3mversion[0m[2m=[0m"1.0.0-beta.20" [3mlog_directory[0m[2m=[0m/home/aerethium/.config/openmousebridge/logs
+[2m2026-10-28T00:35:01.112948Z[0m [32m INFO[0m [2mopenmouse_bridge::config[0m[2m:[0m game catalog loaded [3murl[0m[2m=[0mhttps://cdn.jsdelivr.net/gh/OpenMouse-Project/Desktop@main/public/games.json [3mgames[0m[2m=[0m15 [3mchanged[0m[2m=[0mfalse
+[2m2026-10-28T00:35:01.113085Z[0m [32m INFO[0m [2mopenmouse_bridge::desktop[0m[2m:[0m OpenMouse Bridge is ready [3maddress[0m[2m=[0m127.0.0.1:17846 [3mconfig[0m[2m=[0m/home/aerethium/.config/openmousebridge/config.json
+[2m2026-10-28T00:35:10.148974Z[0m [33m WARN[0m [2mopenmouse_bridge::service[0m[2m:[0m Native automation worker failed without publishing a stale completion [3merror[0m[2m=[0mtask 35 was cancelled
