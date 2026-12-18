@@ -356,6 +356,20 @@ Scope {
     Timer { id: saveTimer; interval: 400; onTriggered: root.saveSettings() }
 
     // ───────────── music player (MPRIS) ─────────────
+    // some players report length 0: read it from the file instead
+    property real fileLength: 0
+    readonly property real trackLength: player && player.lengthSupported && player.length > 0 ? player.length : fileLength
+    readonly property string trackUrl: player && player.metadata["xesam:url"] ? String(player.metadata["xesam:url"]) : ""
+    onTrackUrlChanged: {
+        fileLength = 0;
+        if (trackUrl.indexOf("file://") !== 0) return;
+        lenProc.command = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", decodeURIComponent(trackUrl.slice(7))];
+        lenProc.running = true;
+    }
+    Process {
+        id: lenProc
+        stdout: StdioCollector { onStreamFinished: root.fileLength = parseFloat(text) || 0 }
+    }
     // the player that is playing, otherwise the first one (same rule as the Menu Bar's media widget)
     readonly property var player: {
         var ps = Mpris.players.values, best = null;

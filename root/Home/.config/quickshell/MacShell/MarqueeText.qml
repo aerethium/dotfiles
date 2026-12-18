@@ -13,7 +13,7 @@ Item {
     property int weight: Font.Medium
     property real fade: 18            // px of fade at each end while scrolling
     property real startPad: 0         // where the text starts when it fits (the region itself may begin further left)
-    property real speed: 34           // px / s
+    property real speed: 60           // px / s
     property bool animate: true
 
     height: Math.ceil(pixelSize * 1.3)
@@ -33,7 +33,7 @@ Item {
     Item {
         id: strip
         anchors.fill: parent
-        visible: false
+        visible: true
         clip: true
         Row {
             x: m.startPad + m.scrollX
@@ -76,6 +76,7 @@ Item {
     MultiEffect {
         anchors.fill: parent
         source: strip
+        visible: false
         maskEnabled: m.overflow
         maskSource: edgeMask
     }
