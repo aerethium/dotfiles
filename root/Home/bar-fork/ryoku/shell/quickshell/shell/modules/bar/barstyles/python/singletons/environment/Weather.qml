@@ -227,7 +227,25 @@ Singleton {
         running: true
         repeat: true
         triggeredOnStart: false
-        onTriggered: root.refresh(false)
+        onTriggered: root.refreshFresh()
+    }
+
+    // always fetch fresh data (the plain refresh only shows the cache and fetches in the background, which the bar can miss)
+    function refreshFresh() {
+        if (!Caching.payloadDir) return;
+        root._forceFetchMode = true;
+        fetchProcess.running = false;
+        fetchProcess.running = true;
+    }
+    function msToNextHour() {
+        const n = new Date();
+        return ((60 - n.getMinutes()) * 60 - n.getSeconds()) * 1000 - n.getMilliseconds() + 20000;
+    }
+    Timer {
+        id: hourTick
+        running: true
+        interval: root.msToNextHour()
+        onTriggered: { root.refreshFresh(); interval = root.msToNextHour(); restart(); }
     }
 
     Component.onCompleted: {
