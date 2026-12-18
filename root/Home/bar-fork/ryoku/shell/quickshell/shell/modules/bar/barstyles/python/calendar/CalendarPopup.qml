@@ -139,7 +139,7 @@ Item {
             focusTimer.restart();
             window.gridDay = DateTime.now.getDate();
             updateCalendarGrid();
-            Weather.refresh(false);
+            Weather.refreshIfOld(120000);
             resetAndPlayIntro();
         } else {
             introAnim.stop();
@@ -406,7 +406,11 @@ Item {
         if (window.weatherView !== 1 || !window.weatherData || !window.weatherData.forecast || !window.weatherData.forecast[1] || !window.weatherData.forecast[1].hourly) return -1;
 
         let ch = window.currentTime.getHours();
-        return Math.max(0, window.hourSlots(1).findIndex(t => t.now));
+        const ct = window.currentTime;
+        const pad = n => (n < 10 ? "0" : "") + n;
+        const key = ct.getFullYear() + "-" + pad(ct.getMonth() + 1) + "-" + pad(ct.getDate()) + "T" + pad(ct.getHours());
+        const ci = window.hourSlots(1).findIndex(t => String(t.time_raw || "").slice(0, 13) === key);
+        return Math.max(0, ci >= 0 ? ci : window.hourSlots(1).findIndex(t => t.now));
         let hrArr = [];
         let bestIdx = -1;
         let minDiff = 999;
@@ -513,7 +517,7 @@ Item {
         if (visible) {
             forceActiveFocus();
             focusTimer.restart();
-            Weather.refresh(false);
+            Weather.refreshIfOld(120000);
             resetAndPlayIntro();
         }
     }

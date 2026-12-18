@@ -230,22 +230,28 @@ Singleton {
         onTriggered: root.refreshFresh()
     }
 
-    // always fetch fresh data (the plain refresh only shows the cache and fetches in the background, which the bar can miss)
+    property double _lastFresh: 0
+    property int _lastFreshHour: -1
+    // always fetch fresh data (a plain refresh shows the cache first and fetches in the background)
     function refreshFresh() {
         if (!Caching.payloadDir) return;
+        root._lastFresh = Date.now();
+        root._lastFreshHour = new Date().getHours();
         root._forceFetchMode = true;
         fetchProcess.running = false;
         fetchProcess.running = true;
     }
-    function msToNextHour() {
-        const n = new Date();
-        return ((60 - n.getMinutes()) * 60 - n.getSeconds()) * 1000 - n.getMilliseconds() + 20000;
+    function refreshIfOld(ms) {
+        if (Date.now() - root._lastFresh > ms) root.refreshFresh();
     }
+    // wall-clock check every 30 s: new hour, data older than 10 min, or offline (retry). Also catches up after suspend.
     Timer {
-        id: hourTick
-        running: true
-        interval: root.msToNextHour()
-        onTriggered: { root.refreshFresh(); interval = root.msToNextHour(); restart(); }
+        interval: 30000; running: true; repeat: true
+        onTriggered: {
+            const stale = Date.now() - root._lastFresh;
+            if (stale > 600000 || new Date().getHours() !== root._lastFreshHour
+                || (root.data && root.data.offline === true && stale > 25000)) root.refreshFresh();
+        }
     }
 
     Component.onCompleted: {
