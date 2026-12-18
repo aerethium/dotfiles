@@ -148,7 +148,7 @@ hl.bind(mainMod .. " + B", function()
     end
 end)
 -- reloading-forked-top-bar
-hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd([[sh -c 'pkill -x ryoku-shell; pkill -f "[q]s -c shell"; sleep 0.7; XDG_SESSION_ID=none RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH setsid -f $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon']]))
+hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd([[sh -c 'pkill -f "^sh /.*macshell-start"; pkill -f "^qs -c MacShell"; pkill -x ryoku-shell; pkill -f "[q]s -c shell"; sleep 0.7; XDG_SESSION_ID=none RYOKU_SHELL_DIR=$HOME/bar-fork/ryoku/shell PATH=$HOME/bar-fork/ryoku/shell/scripts:$PATH setsid -f $HOME/bar-fork/ryoku/shell/ipc/ryoku-shell daemon; setsid -f sh $HOME/.local/bin/macshell-start']]))
 -- Snappy Switcher: ALT + TAB / ALT + SHIFT + TAB (MRU window switcher)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("snappy-switcher prev --mod alt"))
