@@ -16,8 +16,7 @@ the git history of this repo.
 | plymouth-ds3 boot splash | `root/usr/share/plymouth/themes/ds3` | [PedroMMarinho/plymouth-ds3](https://github.com/PedroMMarinho/plymouth-ds3) (license checked 2026-12-21) | MIT | Dark Souls III artwork and text belong to FromSoftware / Bandai Namco. The theme uses the FOT-Matisse Pro font (Fontworks Japan, proprietary), kept in `root/usr/share/fonts/OTF/` for my personal setup; it is not covered by the MIT. |
 | skwd-wall settings | `root/Home/.config/skwd-wall-v2` | [liixini/skwd-wall](https://github.com/liixini/skwd-wall) | MIT | Only my own settings and templates. |
 | caelestia-connect wrappers | `root/Home/.local/bin/caelestia-connect*` | [KingSahil/caelestia-connect](https://github.com/KingSahil/caelestia-connect) | GPL-3.0 | Small wrapper scripts only; the project itself is cloned at install time. |
-| cava shaders | `root/Home/.config/cava/shaders` | various | MIT (SPDX headers kept in the files that have them) | Some shaders have no header; source to be confirmed. |
-| Twilight cursors / icons | `root/usr/share/icons/Twilight-cursors`, `root/Home/.local/share/icons/Twilight-svg` | TODO | TODO | Source and license to be confirmed. |
+| Twilight cursors | `root/usr/share/icons/Twilight-cursors`, `root/Home/.local/share/icons/Twilight-svg` | [yeyushengfan258/Twilight-Cursors](https://github.com/yeyushengfan258/Twilight-Cursors) (found via [gnome-look](https://www.gnome-look.org/p/1607387)) | GPL-3.0 | Xcursor and hyprcursor builds of this theme; license kept in each folder. |
 | SF Pro font | not included | Apple | Proprietary | Downloaded from Apple during setup (see `hyprland_setup.md`). |
 
 Apple, macOS, Tahoe and the Apple logo are trademarks of Apple Inc. This repo is
