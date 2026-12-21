@@ -6,7 +6,7 @@
   "dirs": {
     "~": {
       ".": [".gtkrc-2.0", ".p10k.zsh", ".zshrc"],
-      ".config": ["libinput-gestures.conf", "mimeapps.list", "user-dirs.dirs"],
+      ".config": ["libinput-gestures.conf", "user-dirs.dirs"],
       ".config/Kvantum": ["**"],
       ".config/autostart": ["**"],
       ".config/btop": ["**"],
