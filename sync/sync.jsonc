@@ -2,7 +2,7 @@
   // top folder -> path -> files. "*" = files in that folder, "**" = everything below it
   // ~/.themes and ~/.local/share/icons are left out, add them under "~" to sync them
   "dest": "root",
-  "exclude": ["*.log", "*/logs/*", "*/__pycache__/*", "*.pyc", "*.bak", "*/.git/*"],
+  "exclude": ["*/preview.gif", "*LICENSE*", "*NOTICE*", "*/OFL-*", "*.bak*", "*.pre[0-9]*", "*.orig", "*.backup.*", "*.lock", "*.cache", "*-cache.json", "*.log", "*/logs/*", "*/__pycache__/*", "*.pyc", "*.bak", "*/.git/*"],
   "dirs": {
     "~": {
       ".": [".gtkrc-2.0", ".p10k.zsh", ".zshrc"],
@@ -41,7 +41,7 @@
       ".config/xsettingsd": ["**"],
       ".local/bin": ["caelestia-connect", "caelestia-connect-cli", "caelestia-connectd", "macos-like", "macshell-greeter-sync", "macshell-install", "macshell-installer", "macshell-patch-actions", "macshell-start", "macshell-update", "noti-log", "skwd-login-repaint", "skwd-sync-awww"],
       ".local/lib/qt6": ["**"],
-      ".local/share/applications": ["**"],
+      ".local/share/applications": ["macshell-installer.desktop"],
       ".local/share/easyeffects": ["**"],
       ".local/share/macshell": ["**"],
       ".local/share/ryoku": ["**"],

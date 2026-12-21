@@ -1,160 +1,138 @@
-#!/usr/bin/env python3
-"""dotfiles_sync [--dry-run] : copy the files listed in sync.jsonc into this repo."""
-import filecmp, fnmatch, json, os, re, shutil, stat, subprocess, sys, tempfile
-from pathlib import Path
+#!/usr/bin/env bash
+# dotfiles_sync [--dry-run] : copy the files listed in sync.jsonc into this repo.
+set -uo pipefail
+shopt -u nocasematch
 
-def sudo(*a, **kw):
-    return subprocess.run(["sudo", *a], **kw)
+die() { echo "dotfiles_sync failed: $*" >&2; notify "dotfiles_sync failed" "$*" critical; exit 1; }
+notify() { command -v notify-send >/dev/null && notify-send -a dotfiles_sync -u "${3:-normal}" "$1" "$2"; }
 
-def load(path):
-    text = path.read_text()
-    # drop // and /* */ comments and trailing commas, leaving strings alone
-    s = r'"(?:\\.|[^"\\])*"'
-    text = re.sub(rf'({s})|//[^\n]*|/\*.*?\*/', lambda m: m[1] or "", text, flags=re.S)
-    text = re.sub(rf'({s})|,(?=\s*[\]}}])', lambda m: m[1] or "", text)
-    return json.loads(text)
+dry=0
+case "${1-}" in
+  --dry-run) dry=1 ;;
+  "") ;;
+  *) echo "usage: dotfiles_sync [--dry-run]"; exit 1 ;;
+esac
 
-def isfile(p):
-    try:
-        st = os.lstat(p)
-    except (FileNotFoundError, NotADirectoryError):
-        return False
-    except PermissionError:
-        r = sudo("test", "-f", p)
-        return r.returncode == 0 and sudo("test", "-L", p).returncode != 0
-    return stat.S_ISREG(st.st_mode)
+command -v jq >/dev/null || die "jq is not installed"
+here=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
+repo=$(dirname "$here")
+tmp=$(mktemp) list=$(mktemp)
+trap 'rm -f "$tmp" "$list"' EXIT
+trap 'echo; echo Aborted.; exit 130' INT
 
-def walk(base):
-    def fail(e): raise e
-    if not os.path.lexists(base):
-        return []
-    try:
-        return [os.path.relpath(f, base) for d, _, fs in os.walk(base, onerror=fail)
-                for f in (os.path.join(d, n) for n in fs) if not os.path.islink(f)]
-    except PermissionError:
-        r = sudo("find", base, "-type", "f", "-print0", check=True, stdout=subprocess.PIPE)
-        return [os.path.relpath(f, base) for f in r.stdout.decode().split("\0") if f]
+# only whole-line // comments are supported in sync.jsonc
+cfg=$(sed 's|^[[:space:]]*//.*||' "$here/sync.jsonc" | jq -c .) || die "sync.jsonc is not valid"
+dest=$repo/$(jq -r '.dest // "root"' <<<"$cfg")
+mapfile -t excludes < <(jq -r '.exclude[]?' <<<"$cfg")
 
-def match(rel, pats):
-    return any(p == "**" or (rel.count("/") == p.count("/") and fnmatch.fnmatch(rel, p)) for p in pats)
+declare -A SRC DST GRP
 
-def collect(cfg, dest):
-    """returns {repo_file: (machine_file, label, group)}"""
-    out, excl = {}, cfg.get("exclude", [])
-    for top, paths in cfg["dirs"].items():
-        for sub, pats in paths.items():
-            src = os.path.normpath(os.path.join(os.path.expanduser(top), sub))
-            top_dest = "Home" if top == "~" else top.strip("/")
-            dst = Path(os.path.normpath(dest / top_dest / sub))
-            group = os.path.normpath(os.path.join(top, sub))
-            if any(c in p for p in pats for c in "*?["):
-                rels = set(walk(src))
-            else:
-                rels = {p for p in pats if isfile(os.path.join(src, p))}
-            rels |= set(walk(str(dst)))
-            for rel in rels:
-                label = os.path.join(group, rel)
-                if match(rel, pats) and not any(fnmatch.fnmatch(label, e) for e in excl):
-                    out[dst / rel] = (os.path.join(src, rel), label, group)
-    return out
+match() { # relative path, against the patterns in pats
+  local p a b
+  for p in "${pats[@]}"; do
+    [[ $p == "**" ]] && return 0
+    a=${1//[!\/]/} b=${p//[!\/]/}
+    [[ ${#a} == "${#b}" && $1 == $p ]] && return 0
+  done
+  return 1
+}
 
-def read(src, tmp):
-    """path readable by us holding the content of src (uses sudo only if needed)"""
-    if os.access(src, os.R_OK):
-        return src
-    with open(tmp, "wb") as f:
-        sudo("cat", src, stdout=f, check=True)
-    return tmp
+add() { # relative path (uses src, dst, group)
+  local label=$group/$1 e
+  match "$1" || return 0
+  for e in "${excludes[@]}"; do [[ $label == $e ]] && return 0; done
+  SRC[$label]=$src/$1 DST[$label]=$dst/$1 GRP[$label]=$group
+}
 
-def same(src, dst, tmp):
-    return dst.is_file() and not dst.is_symlink() and filecmp.cmp(read(src, tmp), dst, shallow=False)
+scan() { # directory: add every file under it
+  local d=$1 f
+  if [[ ! -d $d ]]; then
+    [[ $d == "$HOME"* || $d == "$repo"* ]] && return 0
+    sudo test -d "$d" || return 0
+  fi
+  find "$d" "${depth[@]}" -type f -print0 >"$list" 2>/dev/null ||
+    sudo find "$d" "${depth[@]}" -type f -print0 >"$list" || die "cannot list $d"
+  while IFS= read -r -d '' f; do add "${f#"$d"/}"; done <"$list"
+}
 
-def ask(q, default=""):
-    a = input(q).strip().lower() or default
-    return a in ("y", "yes")
+echo "Checking for differences..."
+while IFS=$'\t' read -r top sub patterns; do
+  mapfile -t pats < <(jq -r '.[]' <<<"$patterns")
+  depth=() n=1; for p in "${pats[@]}"; do s=${p//[!\/]/}; ((${#s} >= n)) && n=$((${#s} + 1)); done; [[ " ${pats[*]} " == *" ** "* ]] || depth=(-maxdepth "$n")
+  if [[ $top == "~" ]]; then src=$HOME dst=$dest/Home; else src=$top dst=$dest/${top#/}; fi
+  group=$top
+  [[ $sub != "." ]] && src+=/$sub dst+=/$sub group+=/$sub
+  scan "$src"
+  scan "$dst"
+done < <(jq -r '.dirs | to_entries[] | .key as $t | .value | to_entries[] | [$t, .key, (.value|tojson)] | @tsv' <<<"$cfg")
 
-def notify(title, body, urgent=False):
-    if shutil.which("notify-send"):
-        subprocess.run(["notify-send", "-a", "dotfiles_sync", "-u", "critical" if urgent else "normal", title, body])
+exists() { # regular file, not a symlink
+  [[ -f $1 && ! -L $1 ]] && return 0
+  [[ $1 == "$HOME"/* || -e $1 ]] && return 1
+  sudo test -f "$1" && ! sudo test -L "$1"
+}
+readable() { # sets R to a path we can read
+  R=$1
+  [[ -r $1 ]] && return 0
+  sudo cat "$1" >"$tmp" || return 1
+  R=$tmp
+}
+same() { [[ -f $2 && ! -L $2 ]] && readable "$1" && cmp -s "$R" "$2"; }
 
-def main():
-    if set(sys.argv[1:]) - {"--dry-run"}:
-        sys.exit(__doc__)
-    dry = "--dry-run" in sys.argv
-    here = Path(__file__).resolve().parent  # follows the symlink into the repo
-    repo = here.parent
-    cfg = load(here / "sync.jsonc")
-    dest = repo / cfg.get("dest", "root")
-    fd, tmp = tempfile.mkstemp(); os.close(fd)
-    try:
-        print("Checking for differences...")
-        files = collect(cfg, dest)
-        changed, gone = [], []
-        for dst, (src, label, group) in sorted(files.items(), key=lambda x: x[1][1]):
-            if isfile(src):
-                if not same(src, dst, tmp):
-                    changed.append((dst, src, label, group, "new" if not dst.exists() else "modified"))
-            elif dst.is_file() and not dst.is_symlink():
-                gone.append((dst, label))
+changed=() gone=()
+mapfile -t labels < <(((${#SRC[@]})) && printf '%s\n' "${!SRC[@]}" | sort)
+for l in "${labels[@]}"; do
+  if exists "${SRC[$l]}"; then
+    same "${SRC[$l]}" "${DST[$l]}" && continue
+    changed+=("$l")
+    if [[ -e ${DST[$l]} ]]; then echo "  modified  $l"; else echo "  new       $l"; fi
+  elif [[ -f ${DST[$l]} && ! -L ${DST[$l]} ]]; then
+    gone+=("$l")
+    echo "  deleted   $l"
+  fi
+done
+((${#changed[@]} + ${#gone[@]})) || echo "Nothing changed."
+((dry)) && exit 0
 
-        for c in changed:
-            print(f"  {c[4]:9} {c[2]}")
-        for _, label in gone:
-            print(f"  deleted   {label}")
-        if not changed and not gone:
-            print("Nothing changed.")
-        if dry:
-            return
+for l in "${gone[@]}"; do
+  read -rp "Gone from your machine. Delete $l from the repo? [Y/n] " a || exit 1
+  [[ ${a:-y} == [yY]* ]] && rm -f -- "${DST[$l]}"
+done
 
-        for dst, label in gone:
-            if ask(f"Gone from your machine. Delete {label} from the repo? [Y/n] ", "y"):
-                dst.unlink()
+ok=() failed=()
+total=${#changed[@]}
+if ((total)); then
+  read -rp "Copy the changed files? [y/N] " a || exit 1
+  if [[ $a == [yY]* ]]; then
+    printf '\n%d file(s) to copy:\n' "$total"
+    printf '  %s\n' "${changed[@]}"
+    i=0
+    for l in "${changed[@]}"; do
+      ((i++))
+      printf -v bar '%*s' $((i * 25 / total)) ''
+      printf '\r\033[K[%-25s] %d/%d %s' "${bar// /#}" "$i" "$total" "${l##*/}"
+      s=${SRC[$l]} d=${DST[$l]}
+      mkdir -p "${d%/*}"
+      [[ -L $d ]] && rm -f -- "$d"
+      if readable "$s" && cat "$R" >"$d"; then
+        if [[ -x $s ]]; then chmod +x "$d"; else chmod -x "$d"; fi
+      fi
+    done
+    printf '\n\nVerifying...\n'
+    for l in "${changed[@]}"; do
+      if same "${SRC[$l]}" "${DST[$l]}"; then ok+=("$l"); echo "  copied  $l"
+      else failed+=("$l"); echo "  FAILED  $l"; fi
+    done
+  fi
+fi
 
-        ok, failed = [], []
-        if changed and ask("Copy the changed files? [y/N] "):
-            total = len(changed)
-            print(f"\n{total} file(s) to copy:")
-            for c in changed:
-                print(f"  {c[2]}")
-            for i, (dst, src, label, group, _) in enumerate(changed, 1):
-                bar = "#" * (i * 25 // total)
-                print(f"\r\033[K[{bar:<25}] {i}/{total} {label[-45:]}", end="", flush=True)
-                try:
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    if dst.is_symlink():
-                        dst.unlink()
-                    shutil.copyfile(read(src, tmp), dst)
-                    x = os.stat(src).st_mode & 0o111
-                    dst.chmod((dst.stat().st_mode & ~0o111) | x)
-                except Exception as e:
-                    print(f"\n  FAILED {label}: {e}")
-            print("\n\nVerifying...")
-            for dst, src, label, group, _ in changed:
-                try:
-                    good = same(src, dst, tmp)
-                except Exception:
-                    good = False
-                (ok if good else failed).append((label, group))
-            for label, _ in ok:
-                print(f"  copied  {label}")
-            for label, _ in failed:
-                print(f"  FAILED  {label}")
+printf '\ngit status:\n'
+git -C "$repo" status --short
 
-        print("\ngit status:", flush=True)
-        subprocess.run(["git", "-C", str(repo), "status", "--short"])
-        folders = "\n".join(sorted({g for _, g in ok})) or "none"
-        if failed:
-            notify("dotfiles_sync failed", f"{len(failed)} failed, {len(ok)} copied\n{folders}", True)
-            sys.exit(1)
-        notify("dotfiles_sync done", f"{len(ok)} file(s) copied from:\n{folders}")
-    finally:
-        os.unlink(tmp)
-
-if __name__ == "__main__":
-    try:
-        main()
-    except (KeyboardInterrupt, EOFError):
-        sys.exit("\nAborted.")
-    except Exception as e:
-        notify("dotfiles_sync failed", str(e), True)
-        sys.exit(f"dotfiles_sync failed: {e}")
+folders=none
+((${#ok[@]})) && folders=$(for l in "${ok[@]}"; do echo "${GRP[$l]}"; done | sort -u)
+if ((${#failed[@]})); then
+  notify "dotfiles_sync failed" "${#failed[@]} failed, ${#ok[@]} copied"$'\n'"$folders" critical
+  exit 1
+fi
+notify "dotfiles_sync done" "${#ok[@]} file(s) copied from:"$'\n'"$folders"
