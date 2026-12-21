@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""dotfiles_sync [--dry-run] : copy the files listed in sync.jsonc into this repo."""
+import filecmp, fnmatch, json, os, re, shutil, stat, subprocess, sys, tempfile
+from pathlib import Path
+
+def sudo(*a, **kw):
+    return subprocess.run(["sudo", *a], **kw)
+
+def load(path):
+    text = path.read_text()
+    # drop // and /* */ comments and trailing commas, leaving strings alone
+    s = r'"(?:\\.|[^"\\])*"'
+    text = re.sub(rf'({s})|//[^\n]*|/\*.*?\*/', lambda m: m[1] or "", text, flags=re.S)
+    text = re.sub(rf'({s})|,(?=\s*[\]}}])', lambda m: m[1] or "", text)
+    return json.loads(text)
+
+def isfile(p):
+    try:
+        st = os.lstat(p)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except PermissionError:
+        r = sudo("test", "-f", p)
+        return r.returncode == 0 and sudo("test", "-L", p).returncode != 0
+    return stat.S_ISREG(st.st_mode)
+
+def walk(base):
+    def fail(e): raise e
+    if not os.path.lexists(base):
+        return []
+    try:
+        return [os.path.relpath(f, base) for d, _, fs in os.walk(base, onerror=fail)
+                for f in (os.path.join(d, n) for n in fs) if not os.path.islink(f)]
+    except PermissionError:
+        r = sudo("find", base, "-type", "f", "-print0", check=True, stdout=subprocess.PIPE)
+        return [os.path.relpath(f, base) for f in r.stdout.decode().split("\0") if f]
+
+def match(rel, pats):
+    return any(p == "**" or (rel.count("/") == p.count("/") and fnmatch.fnmatch(rel, p)) for p in pats)
+
+def collect(cfg, dest):
+    """returns {repo_file: (machine_file, label, group)}"""
+    out, excl = {}, cfg.get("exclude", [])
+    for top, paths in cfg["dirs"].items():
+        for sub, pats in paths.items():
+            src = os.path.normpath(os.path.join(os.path.expanduser(top), sub))
+            top_dest = "Home" if top == "~" else top.strip("/")
+            dst = Path(os.path.normpath(dest / top_dest / sub))
+            group = os.path.normpath(os.path.join(top, sub))
+            if any(c in p for p in pats for c in "*?["):
+                rels = set(walk(src))
+            else:
+                rels = {p for p in pats if isfile(os.path.join(src, p))}
+            rels |= set(walk(str(dst)))
+            for rel in rels:
+                label = os.path.join(group, rel)
+                if match(rel, pats) and not any(fnmatch.fnmatch(label, e) for e in excl):
+                    out[dst / rel] = (os.path.join(src, rel), label, group)
+    return out
+
+def read(src, tmp):
+    """path readable by us holding the content of src (uses sudo only if needed)"""
+    if os.access(src, os.R_OK):
+        return src
+    with open(tmp, "wb") as f:
+        sudo("cat", src, stdout=f, check=True)
+    return tmp
+
+def same(src, dst, tmp):
+    return dst.is_file() and not dst.is_symlink() and filecmp.cmp(read(src, tmp), dst, shallow=False)
+
+def ask(q, default=""):
+    a = input(q).strip().lower() or default
+    return a in ("y", "yes")
+
+def notify(title, body, urgent=False):
+    if shutil.which("notify-send"):
+        subprocess.run(["notify-send", "-a", "dotfiles_sync", "-u", "critical" if urgent else "normal", title, body])
+
+def main():
+    if set(sys.argv[1:]) - {"--dry-run"}:
+        sys.exit(__doc__)
+    dry = "--dry-run" in sys.argv
+    here = Path(__file__).resolve().parent  # follows the symlink into the repo
+    repo = here.parent
+    cfg = load(here / "sync.jsonc")
+    dest = repo / cfg.get("dest", "root")
+    fd, tmp = tempfile.mkstemp(); os.close(fd)
+    try:
+        print("Checking for differences...")
+        files = collect(cfg, dest)
+        changed, gone = [], []
+        for dst, (src, label, group) in sorted(files.items(), key=lambda x: x[1][1]):
+            if isfile(src):
+                if not same(src, dst, tmp):
+                    changed.append((dst, src, label, group, "new" if not dst.exists() else "modified"))
+            elif dst.is_file() and not dst.is_symlink():
+                gone.append((dst, label))
+
+        for c in changed:
+            print(f"  {c[4]:9} {c[2]}")
+        for _, label in gone:
+            print(f"  deleted   {label}")
+        if not changed and not gone:
+            print("Nothing changed.")
+        if dry:
+            return
+
+        for dst, label in gone:
+            if ask(f"Gone from your machine. Delete {label} from the repo? [Y/n] ", "y"):
+                dst.unlink()
+
+        ok, failed = [], []
+        if changed and ask("Copy the changed files? [y/N] "):
+            total = len(changed)
+            print(f"\n{total} file(s) to copy:")
+            for c in changed:
+                print(f"  {c[2]}")
+            for i, (dst, src, label, group, _) in enumerate(changed, 1):
+                bar = "#" * (i * 25 // total)
+                print(f"\r\033[K[{bar:<25}] {i}/{total} {label[-45:]}", end="", flush=True)
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    if dst.is_symlink():
+                        dst.unlink()
+                    shutil.copyfile(read(src, tmp), dst)
+                    x = os.stat(src).st_mode & 0o111
+                    dst.chmod((dst.stat().st_mode & ~0o111) | x)
+                except Exception as e:
+                    print(f"\n  FAILED {label}: {e}")
+            print("\n\nVerifying...")
+            for dst, src, label, group, _ in changed:
+                try:
+                    good = same(src, dst, tmp)
+                except Exception:
+                    good = False
+                (ok if good else failed).append((label, group))
+            for label, _ in ok:
+                print(f"  copied  {label}")
+            for label, _ in failed:
+                print(f"  FAILED  {label}")
+
+        print("\ngit status:", flush=True)
+        subprocess.run(["git", "-C", str(repo), "status", "--short"])
+        folders = "\n".join(sorted({g for _, g in ok})) or "none"
+        if failed:
+            notify("dotfiles_sync failed", f"{len(failed)} failed, {len(ok)} copied\n{folders}", True)
+            sys.exit(1)
+        notify("dotfiles_sync done", f"{len(ok)} file(s) copied from:\n{folders}")
+    finally:
+        os.unlink(tmp)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        sys.exit("\nAborted.")
+    except Exception as e:
+        notify("dotfiles_sync failed", str(e), True)
+        sys.exit(f"dotfiles_sync failed: {e}")
