@@ -37,9 +37,12 @@ match() { # relative path, against the patterns in pats
   return 1
 }
 
-add() { # relative path (uses src, dst, group)
+add() { # relative path found by scan: keep it if a pattern matches
+  if match "$1"; then put "$1"; fi
+}
+
+put() { # relative path (uses src, dst, group)
   local label=$group/$1 e
-  match "$1" || return 0
   for e in "${excludes[@]}"; do [[ $label == $e ]] && return 0; done
   SRC[$label]=$src/$1 DST[$label]=$dst/$1 GRP[$label]=$group
 }
@@ -62,8 +65,12 @@ while IFS=$'\t' read -r top sub patterns; do
   if [[ $top == "~" ]]; then src=$HOME dst=$dest/Home; else src=$top dst=$dest/${top#/}; fi
   group=$top
   [[ $sub != "." ]] && src+=/$sub dst+=/$sub group+=/$sub
-  scan "$src"
-  scan "$dst"
+  if [[ ${pats[*]} != *'*'* ]]; then # exact file names: no searching
+    for name in "${pats[@]}"; do put "$name"; done
+  else
+    scan "$src"
+    scan "$dst"
+  fi
 done < <(jq -r '.dirs | to_entries[] | .key as $t | .value | to_entries[] | [$t, .key, (.value|tojson)] | @tsv' <<<"$cfg")
 
 exists() { # regular file, not a symlink
