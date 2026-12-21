@@ -1,9 +1,0 @@
-selected_tab: thermals_page
-selected_gpu: 1002:15E7-17AA:3806-0000:04:00.0
-stats_poll_interval_ms: 500
-gpus: {}
-theme: automatic
-color_scheme: Auto
-window_size:
-  width: 1876
-  height: 1119
