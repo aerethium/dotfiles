@@ -224,7 +224,6 @@ hl.bind("SUPER + Escape", hl.dsp.exec_cmd(qs .. "spotlight actions"))
 -- PrtSc key (sends SUPER + SHIFT + S)
 -- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[grim /tmp/screenshot.png && wl-copy < /tmp/screenshot.png && cp /tmp/screenshot.png ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png]]))
 hl.bind("SUPER + CTRL + S", hl.dsp.global("ryoshot:show"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.global("ryoshot:show"))
 
 -- Star key (XF86Favorites) acts as Insert
 hl.bind("XF86Favorites", hl.dsp.send_shortcut({ mods = "", key = "Insert", window = "activewindow" }))
