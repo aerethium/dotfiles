@@ -70,7 +70,7 @@ end
 local ws_keys = { ["1"] = 1, ["2"] = 2, ["3"] = 3, A = 94, S = 95, D = 96, ["7"] = 7, ["8"] = 8, ["9"] = 9 }
 for key, ws in pairs(ws_keys) do
     hl.bind(mainMod .. " + " .. key, function() go(ws) end)
-    if key ~= "S" then hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws })) end
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
 end
 
 -- Named workspaces z / x / c (slide bottom to top)
