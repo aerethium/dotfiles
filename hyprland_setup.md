@@ -509,11 +509,17 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 ```sh
 mkdir -p ~/.local/bin
-ln -sf ~/.local/share/macshell/bin/macshell-{start,update,install,installer,greeter-sync} ~/.local/bin/
+ln -sf ~/.local/share/macshell/bin/macshell-start ~/.local/bin/
 chmod +x ~/.local/share/macshell/bin/* ~/.local/bin/*
 ```
 
 # ==🟠hibernation==
+
+* copy default/grub from the repo's root/etc/default/grub to /etc/default/grub (needs sudo)
+
+```sh
+sudo sed -i 's/ resume=UUID=[^ "]*//' /etc/default/grub
+```
 
 ```sh
 SWAP_UUID=$(lsblk -rno UUID,FSTYPE | awk '$2=="swap"{print $1}')
