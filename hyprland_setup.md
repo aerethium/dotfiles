@@ -14,91 +14,87 @@ sudo pacman -S nvim networkmanager git base-devel rust cargo python
 
 ### ==🟣/boot==
 
-| File/folder's path     | Purpose              |
-| ---------------------- | -------------------- |
-| grub/themes/grubsouls/ | grubsouls grub theme |
+|File/folder's path|Purpose|
+|---|---|
+|grub/themes/grubsouls/|The GRUB menu theme, turned on by `GRUB_THEME` in `/etc/default/grub`.|
 
 ### ==🟣/usr/lib==
 
-| File/folder's path                          | Purpose                                                                                                                                  |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| systemd/system-sleep/keyboard-power-wake.sh | right before the laptop goes to sleep, it disables wake-from-sleep for almost all hardware except the built-in keyboard and power button |
+|File/folder's path|Purpose|
+|---|---|
+|systemd/system-sleep/keyboard-power-wake.sh|Runs before sleep so the built-in keyboard and power button can wake the laptop, while most other devices can't.|
 
 ### ==🟣/usr/local/bin==
 
-| File/folder's path  | Purpose                                                                                                                                                                                                                                                                                                                 |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| btrfs-rollback      | Rolls the system back to a specified Snapper Btrfs snapshot (`@/.snapshots/<N>/snapshot`), backs up the current `@` subvolume as `@.before-rollback-<timestamp>`, preserves `.snapshots`, clears any stale pacman lock, strips `subvolid` entries from `/etc/fstab`, and reinstalls/regenerates GRUB via `arch-chroot`. |
-| hyprpm-after-update | Post-upgrade hook that runs `hyprpm update` as the active `Hyprland` session user (falling back to `SUDO_USER`), logs output to `$XDG_RUNTIME_DIR/hyprpm-hook.log`, and sends a desktop notification indicating whether plugin rebuilds succeeded (ignoring expected reload failures into the running compositor).      |
-| snap-take           | Creates a timestamped Snapper snapshot for the `root` Btrfs config under a given category (defaulting to `manual`) and prunes older snapshots in that same category, retaining the 10 most recent.                                                                                                                      |
+|File/folder's path|Purpose|
+|---|---|
+|btrfs-rollback|Makes a chosen snapshot the main system, keeps the old one as a backup and reinstalls GRUB. Run it as `btrfs-rollback <number>`; it expects the EFI partition on `/efi`.|
+|hyprpm-after-update|Rebuilds Hyprland plugins and sends a notification with the result. `hyprpm.hook` runs it.|
+|snap-take|Takes a Snapper snapshot and keeps the last 10 of each type. The snapshot hook and services use it.|
 
 ### ==🟣/usr/share==
 
-| File/folder's path                       | Purpose                                                                                                                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| fonts/OTF/FOT-Matisse-Pro.otf            | used as the primary display typeface across the boot sequence in both the **Plymouth** splash screen and the **grubsouls** GRUB theme.                                                |
-| icons/Twilight-cursors/                  | a system-wide mouse cursor theme, so X11/Wayland compositors, display managers, and desktop applications share the same pointer theme.                                                |
-| plymouth/                                | stores system-wide **Plymouth boot splash themes** (and their scripts/assets) so the bootloader and initramfs can display a custom graphical boot screen during startup and shutdown. |
-| sddm/themes/orbital                      | orbital sddm theme                                                                                                                                                                    |
-
+|File/folder's path|Purpose|
+|---|---|
+|fonts/OTF/FOT-Matisse-Pro.otf|The font used on the `ds3` boot splash.|
+|icons/Twilight-cursors/|The mouse cursor for GTK and XWayland apps, set in the GTK configs and `environmentvariables.lua`.|
+|plymouth/|Holds the `ds3` boot splash, selected by `plymouthd.conf`.|
+|sddm/themes/orbital|The login screen theme, selected by `10-theme.conf`.|
 
 ### ==🟣/Home==
 
-| File/folder's path                           | Purpose                                                             |
-| -------------------------------------------- | ------------------------------------------------------------------- |
-| bar-fork/assets/arch.svg                     | Holds the bar's logo                                                |
-| bar-fork/ryoku/shell/ipc/ryoku-shell         | The `ryoku-shell` daemon binary, connects to autostart.lua          |
-| bar-fork/ryoku/shell/scripts/                | Helper scripts such as `ryoshot-warm`                               |
-| bar-fork/ryoku/shell/quickshell/             | The interface code                                                  |
-| .themes/Tahoe-Dark-Orange/                   | the GTK and GNOME Shell theme (`gtk-3.0`, `gtk-4.0`, `gnome-shell`) |
-| .local/bin/noti-log                          | Logs notifications to `~/Notifications`                             |
-| .local/bin/skwd-login-repaint                | Repaints the wallpaper after login                                  |
-| .local/bin/skwd-sync-awww                    | Passes skwd's wallpaper to `awww`                                   |
-| .local/lib/qt6/qml/Ryoku/                    | holds Ryoku's own QML modules, used by the bar in `bar-fork`        |
-| .local/share/easyeffects/output/live_eq.json | the audio equalizer preset                                          |
-| .local/share/icons/MacOS-Like-Dark/          | the icon theme                                                      |
-| .local/share/icons/Twilight-svg/             | Cursor theme for Hyprland                                           |
-| .local/share/macshell/                       | MacShell's scripts and installer                                    |
-| .local/share/sounds/macshell                 | macshell own sounds                                                 |
-| .config/hypr/                                | Hyprland's startup, keys, rules, monitors, idle and night light     |
-| .config/hypr-macshell/                       | MacShell's helper scripts                                           |
-| .config/libinput-gestures.conf               | Touchpad gestures                                                   |
-| .config/macbar/settings.json                 | Top bar settings                                                    |
-| .config/macdock/settings.json                | Dock settings                                                       |
-| .config/macdock/pinned.json                  | Pinned apps                                                         |
-| .config/maclock/settings.json                | Lock screen settings                                                |
-| .config/macshell/env                         | MacShell environment variables                                      |
-| .config/macwidgets/settings.json             | Desktop widget settings                                             |
-| .config/quickshell/MacShell/                 | MacShell's interface code                                           |
-| .config/quickshell/MacLock/                  | Lock screen code                                                    |
-| .config/quickshell/ryoshot                   | Symlink to the screenshot tool                                      |
-| .config/ryoku/                               | Bar settings, theme and screenshot options                          |
-
-
-
+|File/folder's path|Purpose|
+|---|---|
+|bar-fork/assets/arch.svg|The logo on the bar, set in `.config/ryoku/brand.json`.|
+|bar-fork/ryoku/shell/ipc/ryoku-shell|The program that runs the bar, started by `autostart.lua`.|
+|bar-fork/ryoku/shell/scripts/|Helper programs for the bar. `ryoshot-warm` keeps the screenshot tool loaded so it opens faster.|
+|bar-fork/ryoku/shell/quickshell/|The interface code for the bar and the screenshot tool.|
+|.themes/Tahoe-Dark-Orange/|The GTK and GNOME Shell theme, applied by `autostart.lua`.|
+|.local/bin/noti-log|Saves every notification to `~/Notifications`. SwayNC runs it.|
+|.local/bin/skwd-login-repaint|Brings the wallpaper back after logging out and in again. Started by `autostart.lua`.|
+|.local/bin/skwd-sync-awww|Copies skwd's wallpaper to `awww`, so MacShell and the lock screen show the same one. skwd runs it on each change.|
+|.local/lib/qt6/qml/Ryoku/|Ryoku's QML modules, used by the bar and the screenshot tool.|
+|.local/share/easyeffects/output/live_eq.json|The audio equalizer preset for EasyEffects.|
+|.local/share/icons/MacOS-Like-Dark/|The icon theme, applied by `autostart.lua`.|
+|.local/share/icons/Twilight-svg/|The cursor theme for Hyprland, selected in `/etc/environment`.|
+|.local/share/macshell/|The scripts that install, start and update MacShell.|
+|.local/share/sounds/macshell|MacShell's sounds, also used by the lock screen.|
+|.config/hypr/|The Hyprland setup: startup apps, keys, rules, monitor, idle and night light.|
+|.config/hypr-macshell/|MacShell's helper scripts for wallpapers and game mode.|
+|.config/libinput-gestures.conf|Four-finger swipes: down mutes, left opens notifications, right closes them.|
+|.config/macbar/settings.json|MacShell's main settings, also read by the lock screen. MacShell's own top bar is turned off here.|
+|.config/macdock/settings.json|The dock settings.|
+|.config/macdock/pinned.json|The apps pinned to the dock.|
+|.config/maclock/settings.json|Lock screen setting for where the media player sits.|
+|.config/macshell/env|Environment variables loaded before MacShell starts, such as the icon theme.|
+|.config/macwidgets/settings.json|Desktop widget settings.|
+|.config/quickshell/MacShell/|MacShell's interface code.|
+|.config/quickshell/MacLock/|The lock screen, opened by its `lock-via-ipc.sh`.|
+|.config/quickshell/ryoshot|A link to the screenshot tool in `bar-fork`. It points to `/home/aerethium`, so change it for another username.|
+|.config/ryoku/|Settings for the bar, its theme and the screenshot tool.|
 
 ### ==🟣/etc==
 
-| File/folder's path                       | Purpose                                                                                                                                                                          |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| envionment                               | sets the cursor theme and size for the whole system, connects to the Twilight cursors in `root/usr/share/icons`                                                                  |
-| fonts/conf.d/00-matisse.conf             | turns off smoothing for the Matisse font, so it renders with sharp edges, connects to`99-ds3-plymouth.conf`, which packs it into the boot image along with `FOT-Matisse-Pro.otf` |
-| keyd/default.conf                        | turns Left Meta+L into `SUPER+SHIFT+L` to lock the screen.  <br>**Connects to:** `keybindings.lua`, `lock-via-ipc.sh` and MacLock; the `keyd` service must be enabled.           |
-| mkinitcpio.conf.d/99-ds3-plymouth.conf   | packs the splash fonts and the Matisse font setting into the boot image.  <br>**Connects to:** `00-matisse.conf`, `FOT-Matisse-Pro.otf` and the Plymouth `ds3` theme.            |
-| pacman.d/hooks/hyprpm.hook               | Rebuilds Hyprland plugins after a Hyprland upgrade, connects to: hyprpm-after-update                                                                                             |
-| pacman.d/hooks/95-grub-install.hook      | Reinstalls the bootloader when GRUB is installed or upgraded                                                                                                                     |
-| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before package changes                                                                                                                                          |
-| plymouth/plymouthd.conf                  | selects `ds3` as the boot splash.  <br>**Connects to:** the `ds3` theme, `99-ds3-plymouth.conf` and `splash` in GRUB's options                                                   |
-| sddm.conf.d/10-theme.conf                | selects `orbital` as the login screen theme.                                                                                                                                     |
-| sysctl.d/99-sysrq.conf                   | enables all the SysRq emergency keys, for recovering from a frozen system.                                                                                                       |
-| systemd/logind.conf                      | Ignores the power key and lid closing                                                                                                                                            |
-| systemd/system/bluetooth-unblock.service | Turns Bluetooth on at boot, connects to: rfkill, BlueZ                                                                                                                           |
-| systemd/system/snap-boot.service         | systemd/system/snap-boot.service                                                                                                                                                 |
-| systemd/system/snap-timer.service        | Takes one timed snapshot                                                                                                                                                         |
-| systemd/system/snap-timer.timer          | Runs that every 30 minutes                                                                                                                                                       |
-| udev/rules.d/51-brokkr-samsung.rules     | Gives access to Samsung phones over USB, connects to Brokkr flasher                                                                                                              |
-| udev/rules.d/70-attackshark.rules        | Gives access to my Attack Shark mouse, connects to open mouse                                                                                                                    |
-
+| File/folder's path                       | Purpose                                                                                                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| default/grub                             | GRUB settings: theme, splash, resume from hibernation and the default kernel. Replace the `resume=UUID` with your own swap UUID. |
+| environment                              | Sets the Hyprland cursor to `Twilight-svg` and the cursor sizes.                                                                 |
+| fonts/conf.d/00-matisse.conf             | Turns off smoothing for the Matisse font so it looks sharp on the boot splash.                                                   |
+| keyd/default.conf                        | Pressing left Super and L at the same instant locks the screen, by sending `SUPER+SHIFT+L`. Needs the `keyd` service.            |
+| mkinitcpio.conf.d/99-ds3-plymouth.conf   | Adds the Matisse font, its config and the text libraries to the boot image for the splash.                                       |
+| pacman.d/hooks/hyprpm.hook               | Runs `hyprpm-after-update` after a Hyprland upgrade.                                                                             |
+| pacman.d/hooks/95-grub-install.hook      | Reinstalls GRUB and rebuilds its menu when the `grub` package is installed or upgraded.                                          |
+| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before any package change, and stops the change if the snapshot fails.                                          |
+| plymouth/plymouthd.conf                  | Selects `ds3` as the boot splash. It also needs the `plymouth` mkinitcpio hook and `splash` on the kernel line.                  |
+| sddm.conf.d/10-theme.conf                | Selects `orbital` as the login theme.                                                                                            |
+| sysctl.d/99-sysrq.conf                   | Turns on all SysRq keys for recovering from a freeze.                                                                            |
+| systemd/logind.conf                      | Makes the system ignore the power button and closing the lid.                                                                    |
+| systemd/system/bluetooth-unblock.service | Unblocks Bluetooth and powers it on at boot.                                                                                     |
+| systemd/system/snap-boot.service         | Takes a snapshot at every boot.                                                                                                  |
+| systemd/system/snap-timer.service        | Takes a timed snapshot when the timer calls it.                                                                                  |
+| systemd/system/snap-timer.timer          | Runs `snap-timer.service` every 30 minutes.                                                                                      |
+| udev/rules.d/51-brokkr-samsung.rules     | Lets you access Samsung USB devices without root, for flashing with Brokkr.                                                      |
+| udev/rules.d/70-attackshark.rules        | Lets OpenMouse access the Attack Shark mouse without root.                                                                       |
 
 # ==🟠connecting to wifi==
 
