@@ -10,9 +10,95 @@ sudo pacman -S nvim networkmanager git base-devel rust cargo python
 - see the installation steps in: [[manual installation]]
 - ==🟣shall be copied in place from the dotfiles repo (with correct order):==
 
-|File/folder's path|Purpose|
-|---|---|
-|||
+# ==🟠files purposes==
+
+### ==🟣/boot==
+
+| File/folder's path     | Purpose              |
+| ---------------------- | -------------------- |
+| grub/themes/grubsouls/ | grubsouls grub theme |
+
+### ==🟣/usr/lib==
+
+| File/folder's path                          | Purpose                                                                                                                                  |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| systemd/system-sleep/keyboard-power-wake.sh | right before the laptop goes to sleep, it disables wake-from-sleep for almost all hardware except the built-in keyboard and power button |
+
+### ==🟣/usr/local/bin==
+
+| File/folder's path  | Purpose                                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| btrfs-rollback      | Rolls the system back to a specified Snapper Btrfs snapshot (`@/.snapshots/<N>/snapshot`), backs up the current `@` subvolume as `@.before-rollback-<timestamp>`, preserves `.snapshots`, clears any stale pacman lock, strips `subvolid` entries from `/etc/fstab`, and reinstalls/regenerates GRUB via `arch-chroot`. |
+| hyprpm-after-update | Post-upgrade hook that runs `hyprpm update` as the active `Hyprland` session user (falling back to `SUDO_USER`), logs output to `$XDG_RUNTIME_DIR/hyprpm-hook.log`, and sends a desktop notification indicating whether plugin rebuilds succeeded (ignoring expected reload failures into the running compositor).      |
+| snap-take           | Creates a timestamped Snapper snapshot for the `root` Btrfs config under a given category (defaulting to `manual`) and prunes older snapshots in that same category, retaining the 10 most recent.                                                                                                                      |
+
+### ==🟣/usr/share==
+
+| File/folder's path                       | Purpose                                                                                                                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fonts/OTF/FOT-Matisse-Pro.otf            | used as the primary display typeface across the boot sequence in both the **Plymouth** splash screen and the **grubsouls** GRUB theme.                                                |
+| icons/Twilight-cursors/                  | a system-wide mouse cursor theme, so X11/Wayland compositors, display managers, and desktop applications share the same pointer theme.                                                |
+| plymouth/                                | stores system-wide **Plymouth boot splash themes** (and their scripts/assets) so the bootloader and initramfs can display a custom graphical boot screen during startup and shutdown. |
+| sddm/themes/orbital                      | orbital sddm theme                                                                                                                                                                    |
+
+
+### ==🟣/Home==
+
+| File/folder's path                           | Purpose                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------- |
+| bar-fork/assets/arch.svg                     | Holds the bar's logo                                                |
+| bar-fork/ryoku/shell/ipc/ryoku-shell         | The `ryoku-shell` daemon binary, connects to autostart.lua          |
+| bar-fork/ryoku/shell/scripts/                | Helper scripts such as `ryoshot-warm`                               |
+| bar-fork/ryoku/shell/quickshell/             | The interface code                                                  |
+| .themes/Tahoe-Dark-Orange/                   | the GTK and GNOME Shell theme (`gtk-3.0`, `gtk-4.0`, `gnome-shell`) |
+| .local/bin/noti-log                          | Logs notifications to `~/Notifications`                             |
+| .local/bin/skwd-login-repaint                | Repaints the wallpaper after login                                  |
+| .local/bin/skwd-sync-awww                    | Passes skwd's wallpaper to `awww`                                   |
+| .local/lib/qt6/qml/Ryoku/                    | holds Ryoku's own QML modules, used by the bar in `bar-fork`        |
+| .local/share/easyeffects/output/live_eq.json | the audio equalizer preset                                          |
+| .local/share/icons/MacOS-Like-Dark/          | the icon theme                                                      |
+| .local/share/icons/Twilight-svg/             | Cursor theme for Hyprland                                           |
+| .local/share/macshell/                       | MacShell's scripts and installer                                    |
+| .local/share/sounds/macshell                 | macshell own sounds                                                 |
+| .config/hypr/                                | Hyprland's startup, keys, rules, monitors, idle and night light     |
+| .config/hypr-macshell/                       | MacShell's helper scripts                                           |
+| .config/libinput-gestures.conf               | Touchpad gestures                                                   |
+| .config/macbar/settings.json                 | Top bar settings                                                    |
+| .config/macdock/settings.json                | Dock settings                                                       |
+| .config/macdock/pinned.json                  | Pinned apps                                                         |
+| .config/maclock/settings.json                | Lock screen settings                                                |
+| .config/macshell/env                         | MacShell environment variables                                      |
+| .config/macwidgets/settings.json             | Desktop widget settings                                             |
+| .config/quickshell/MacShell/                 | MacShell's interface code                                           |
+| .config/quickshell/MacLock/                  | Lock screen code                                                    |
+| .config/quickshell/ryoshot                   | Symlink to the screenshot tool                                      |
+| .config/ryoku/                               | Bar settings, theme and screenshot options                          |
+
+
+
+
+### ==🟣/etc==
+
+| File/folder's path                       | Purpose                                                                                                                                                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| envionment                               | sets the cursor theme and size for the whole system, connects to the Twilight cursors in `root/usr/share/icons`                                                                  |
+| fonts/conf.d/00-matisse.conf             | turns off smoothing for the Matisse font, so it renders with sharp edges, connects to`99-ds3-plymouth.conf`, which packs it into the boot image along with `FOT-Matisse-Pro.otf` |
+| keyd/default.conf                        | turns Left Meta+L into `SUPER+SHIFT+L` to lock the screen.  <br>**Connects to:** `keybindings.lua`, `lock-via-ipc.sh` and MacLock; the `keyd` service must be enabled.           |
+| mkinitcpio.conf.d/99-ds3-plymouth.conf   | packs the splash fonts and the Matisse font setting into the boot image.  <br>**Connects to:** `00-matisse.conf`, `FOT-Matisse-Pro.otf` and the Plymouth `ds3` theme.            |
+| pacman.d/hooks/hyprpm.hook               | Rebuilds Hyprland plugins after a Hyprland upgrade, connects to: hyprpm-after-update                                                                                             |
+| pacman.d/hooks/95-grub-install.hook      | Reinstalls the bootloader when GRUB is installed or upgraded                                                                                                                     |
+| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before package changes                                                                                                                                          |
+| plymouth/plymouthd.conf                  | selects `ds3` as the boot splash.  <br>**Connects to:** the `ds3` theme, `99-ds3-plymouth.conf` and `splash` in GRUB's options                                                   |
+| sddm.conf.d/10-theme.conf                | selects `orbital` as the login screen theme.                                                                                                                                     |
+| sysctl.d/99-sysrq.conf                   | enables all the SysRq emergency keys, for recovering from a frozen system.                                                                                                       |
+| systemd/logind.conf                      | Ignores the power key and lid closing                                                                                                                                            |
+| systemd/system/bluetooth-unblock.service | Turns Bluetooth on at boot, connects to: rfkill, BlueZ                                                                                                                           |
+| systemd/system/snap-boot.service         | systemd/system/snap-boot.service                                                                                                                                                 |
+| systemd/system/snap-timer.service        | Takes one timed snapshot                                                                                                                                                         |
+| systemd/system/snap-timer.timer          | Runs that every 30 minutes                                                                                                                                                       |
+| udev/rules.d/51-brokkr-samsung.rules     | Gives access to Samsung phones over USB, connects to Brokkr flasher                                                                                                              |
+| udev/rules.d/70-attackshark.rules        | Gives access to my Attack Shark mouse, connects to open mouse                                                                                                                    |
+
 
 # ==🟠connecting to wifi==
 
@@ -119,7 +205,7 @@ sudo loginctl enable-linger $USER
 # ==🟠installing additional apps and packages==
 
 ```sh
-sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts python-gobject libadwaita python-cryptography python-evdev wl-clipboard libpulse sshfs gtk4-layer-shell scrcpy android-tools android-udev wayvnc freerdp
+sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts python-gobject libadwaita python-cryptography python-evdev wl-clipboard libpulse sshfs gtk4-layer-shell scrcpy android-tools android-udev wayvnc freerdp lazygit zellij bat 
 ```
 
 ```sh
@@ -208,17 +294,19 @@ hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
 hyprpm enable dynamic-cursors
 ```
 
-# ==🟠applying dark theme and mac os tahoe dark theme==
+# ==🟠applying dark theme and mac os theme==
 
 - [!] run them in the right order
 
 ### ==🟣mac os tahoe dark theme and icons==
 
-- copy ==🟣.icons== from the repo's ==🟣root/Home/.icons== to ==🟣~/.icons==
+* copy Tahoe-Dark-Orange from the repo's root/Home/.themes/Tahoe-Dark-Orange to ~/.themes/Tahoe-Dark-Orange
+* copy ==🟣.gtkrc-2.0== from the repo's ==🟣root/Home/.gtkrc-2.0== to ==🟣~/.gtkrc-2.0==
 - copy ==🟣gtk-3.0== from the repo's ==🟣root/Home/.config/gtk-3.0== to ==🟣~/.config/gtk-3.0==
 - copy ==🟣gtk-4.0== from the repo's ==🟣root/Home/.config/gtk-4.0== to ==🟣~/.config/gtk-4.0==
 - copy ==🟣root/Home/.local/share/icons/MacOS-Like-Dark== to ==🟣~/.local/share/icons/MacOS-Like-Dark==
-
+* copy ==🟣qt5ct== from the repo's ==🟣root/Home/.config/qt5ct== to ==🟣~/.config/qt5ct==
+* copy ==🟣qt6ct== from the repo's ==🟣root/Home/.config/qt6ct== to ==🟣~/.config/qt6ct==
 ### ==🟣dark theme==
 
 ```sh
