@@ -1,3 +1,0 @@
-#!/bin/sh
-export PYTHONPATH="/home/aerethium/caelestia-connect${PYTHONPATH:+:$PYTHONPATH}"
-exec "/usr/bin/python3" -m caelestia_connect.ui "$@"

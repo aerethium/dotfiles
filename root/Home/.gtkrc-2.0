@@ -2,7 +2,7 @@
 # Any customization should be done in ~/.gtkrc-2.0.mine instead.
 
 include "/home/aerethium/.gtkrc-2.0.mine"
-gtk-theme-name="Tahoe-Dark-Amber"
+gtk-theme-name="Tahoe-Dark-Orange"
 gtk-icon-theme-name="Adwaita"
 gtk-font-name="Adwaita Sans 11"
 gtk-cursor-theme-name="Twilight-cursors"
