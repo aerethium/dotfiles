@@ -14,6 +14,82 @@ the work of others: MacShell, GNOME-macOS-Tahoe, MacOS-Like and MacTahoe icons, 
 and plymouth-ds3 themes. Each keeps its own license, placed next to its files. Full list
 with links: [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
+## How it connects
+
+Arrows read as "starts, runs or feeds". Labels show what triggers the step.
+
+### Boot to desktop
+
+```mermaid
+flowchart LR
+    grub["GRUB<br>/etc/default/grub<br>theme: grubsouls"] --> kernel["linux-cachyos<br>+ initramfs"]
+    mkinit["99-ds3-plymouth.conf<br>Matisse font + config"] -->|packed into| kernel
+    kernel --> ply["Plymouth<br>plymouthd.conf: ds3"]
+    ply --> sddm["SDDM<br>10-theme.conf: orbital"]
+    sddm --> hypr["Hyprland<br>hyprland.lua + modules/"]
+```
+
+### What starts with Hyprland
+
+```mermaid
+flowchart LR
+    hypr["Hyprland"] --> auto["autostart.lua"]
+
+    auto --> mstart["macshell-start"]
+    env["macshell/env"] --> mstart
+    mstart --> mac["MacShell<br>Spotlight, dock, widgets"]
+    mac --> mscripts["hypr-macshell/scripts<br>wallpaper, game mode"]
+
+    auto --> bar["ryoku-shell daemon"]
+    bar --> barui["Ryoku bar<br>bar-fork/ + .config/ryoku/"]
+
+    auto --> warm["ryoshot-warm"]
+    warm --> shot["ryoshot screenshot tool<br>opens with SUPER+CTRL+S"]
+
+    auto --> swaync["SwayNC"]
+    swipes["4-finger swipes<br>libinput-gestures"] -->|open / close| swaync
+    swaync -->|each notification| log["noti-log<br>~/Notifications"]
+```
+
+### Wallpaper and lock screen
+
+```mermaid
+flowchart LR
+    wkey["SUPER+SHIFT+W"] --> skwd["skwd-wall-v2"]
+    repaint["skwd-login-repaint<br>at login, if needed"] --> skwd
+    skwd -->|on change| sync["skwd-sync-awww"]
+    sync --> awww["awww"]
+    awww -->|wallpaper image| mac["MacShell"]
+    awww -->|wallpaper image| lock["MacLock lock screen"]
+
+    keyd["keyd<br>Super+L pressed together"] -->|sends SUPER+SHIFT+L| keys["keybindings.lua"]
+    keys -->|lock-via-ipc.sh| lock
+    idle["hypridle<br>before sleep"] --> lock
+```
+
+### Snapshots and updates
+
+```mermaid
+flowchart LR
+    pacman["pacman"] -->|before any change| h0["00-snapshot.hook"]
+    pacman -->|grub installed or upgraded| h95["95-grub-install.hook"]
+    pacman -->|hyprland upgraded| hp["hyprpm.hook"]
+
+    h0 --> take["snap-take"]
+    boot["snap-boot.service<br>every boot"] --> take
+    timer["snap-timer.timer<br>every 30 min"] --> tsvc["snap-timer.service"]
+    tsvc --> take
+
+    take --> snaps[("Snapper snapshots")]
+    snaps -->|grub-btrfsd| menu["GRUB snapshot menu"]
+    snaps -->|btrfs-rollback N| root["new root system"]
+    root -->|reinstalls| grub["GRUB"]
+    h95 -->|reinstalls| grub
+
+    hp --> update["hyprpm-after-update"]
+    update --> plugins["rebuilt plugins"]
+```
+
 ## Files and their purposes
 
 Paths are inside [`root/`](root), which mirrors the real filesystem. Click a path to open it.
