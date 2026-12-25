@@ -1,7 +1,6 @@
 # Hyprland dotfiles
 
 ![screenshot 1](assets/screenshot1.png)
-![recording](assets/recording.mp4)
 
 # installation guid 
 
