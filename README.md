@@ -157,8 +157,8 @@ Paths are inside [`root/`](root), which mirrors the real filesystem. Click a pat
 
 ### `/etc`
 
-| Path | Purpose |
-| :--- | :--- |
+| File/folder's path | Purpose |
+| --- | --- |
 | [`default/grub`](root/etc/default/grub) | GRUB settings: theme, splash, resume from hibernation and the default kernel. Replace the `resume=UUID` with your own swap UUID. |
 | [`environment`](root/etc/environment) | Sets the Hyprland cursor to `Twilight-svg` and the cursor sizes. |
 | [`fonts/conf.d/00-matisse.conf`](root/etc/fonts/conf.d/00-matisse.conf) | Turns off smoothing for the Matisse font so it looks sharp on the boot splash. |
@@ -167,6 +167,9 @@ Paths are inside [`root/`](root), which mirrors the real filesystem. Click a pat
 | [`pacman.d/hooks/hyprpm.hook`](root/etc/pacman.d/hooks/hyprpm.hook) | Runs `hyprpm-after-update` after a Hyprland upgrade. |
 | [`pacman.d/hooks/95-grub-install.hook`](root/etc/pacman.d/hooks/95-grub-install.hook) | Reinstalls GRUB and rebuilds its menu when the `grub` package is installed or upgraded. |
 | [`pacman.d/hooks/00-snapshot.hook`](root/etc/pacman.d/hooks/00-snapshot.hook) | Takes a snapshot before any package change, and stops the change if the snapshot fails. |
+| [`pam.d/sddm`](root/etc/pam.d/sddm) | PAM rules for the SDDM login screen. Accepts the password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. A fingerprint login doesn't unlock the GNOME Keyring. Empty Enter also needs the change in Orbital's `Main.qml`. |
+| [`pam.d/sudo`](root/etc/pam.d/sudo) | PAM rules for `sudo`. Asks for a fingerprint first and falls back to the password after 10 seconds or a failed scan. |
+| [`pam.d/hyprlock`](root/etc/pam.d/hyprlock) | PAM rules for MacLock, the Quickshell lock screen, which uses this file even though hyprlock isn't run. Accepts the password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. Empty Enter also needs the change in MacLock's `shell.qml`. |
 | [`plymouth/plymouthd.conf`](root/etc/plymouth/plymouthd.conf) | Selects `ds3` as the boot splash. It also needs the `plymouth` mkinitcpio hook and `splash` on the kernel line. |
 | [`sddm.conf.d/10-theme.conf`](root/etc/sddm.conf.d/10-theme.conf) | Selects `orbital` as the login theme. |
 | [`sysctl.d/99-sysrq.conf`](root/etc/sysctl.d/99-sysrq.conf) | Turns on all SysRq keys for recovering from a freeze. |

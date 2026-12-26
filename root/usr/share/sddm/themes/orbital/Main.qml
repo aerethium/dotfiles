@@ -286,7 +286,7 @@ Rectangle {
 
     Timer { id: boomTriggerTimer; interval: 1450; onTriggered: { boomSequence.start() } }
     function startLoginSequence() {
-        if (passInput.text.length === 0 || isWindup) return
+        if (isWindup) return
         failFlash.stop(); root.blastColor = "#000000"; root.boomOpacity = 0.0
         if (root.enableWindup) {
             isWindup = true

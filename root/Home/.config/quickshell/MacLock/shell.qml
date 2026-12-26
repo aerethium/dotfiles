@@ -92,7 +92,7 @@ ShellRoot {
             idleTimer.restart();
         }
         function submit() {
-            if (busy || unlocking || pass.length === 0) return;
+            if (busy || unlocking) return;
             busy = true;
             message = "";
             if (!pam.start()) { busy = false; fail("Couldn't start authentication"); }
