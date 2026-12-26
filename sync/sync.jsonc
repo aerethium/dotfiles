@@ -35075,6 +35075,11 @@
     "95-grub-install.hook",
     "hyprpm.hook"
    ],
+   "pam.d": [
+    "hyprlock",
+    "sddm",
+    "sudo"
+   ],
    "plymouth": [
     "plymouthd.conf"
    ],
