@@ -147,7 +147,7 @@ pac=(
   # Hyprland and session
   hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
   # Desktop shell and utilities
-  swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity
+  swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity slurp playerctl 
   # Qt
   qt5-wayland qt6-wayland qt5ct qt6ct kvantum qt6-base qt6-declarative qt6-shadertools qt6-svg qt6-imageformats qt6-multimedia qt6-multimedia-ffmpeg qt6-quick3d qt6-5compat
   # Theming
