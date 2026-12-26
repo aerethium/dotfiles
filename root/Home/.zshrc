@@ -207,3 +207,8 @@ export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
+
+# log every command
+autoload -Uz add-zsh-hook
+__cmdlog() { "$HOME/.local/bin/cmd-log" zsh "$1" }
+add-zsh-hook preexec __cmdlog

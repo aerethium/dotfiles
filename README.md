@@ -154,6 +154,7 @@ Paths are inside [`root/`](root), which mirrors the real filesystem. Click a pat
 | [`.config/quickshell/MacLock/`](root/Home/.config/quickshell/MacLock) | The lock screen, opened by its `lock-via-ipc.sh`. |
 | [`.config/quickshell/ryoshot`](root/Home/.config/quickshell/ryoshot) | A link to the screenshot tool in `bar-fork`. It points to `/home/aerethium`, so change it for another username. |
 | [`.config/ryoku/`](root/Home/.config/ryoku) | Settings for the bar, its theme and the screenshot tool. |
+| [`.local/bin/cmd-log`](root/Home/.local/bin/cmd-log) | Saves every command typed in zsh or bash to `~/Commands`. Hooks in `.zshrc` and `.bashrc` run it. |
 
 ### `/etc`
 

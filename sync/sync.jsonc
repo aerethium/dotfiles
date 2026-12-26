@@ -6,7 +6,8 @@
    ".": [
     ".gtkrc-2.0",
     ".p10k.zsh",
-    ".zshrc"
+    ".zshrc",
+    ".bashrc"
    ],
    ".config": [
     "libinput-gestures.conf"
@@ -337,7 +338,8 @@
    ".local/bin": [
     "noti-log",
     "skwd-login-repaint",
-    "skwd-sync-awww"
+    "skwd-sync-awww",
+    "cmd-log"
    ],
    ".local/lib/qt6/qml/Ryoku/Blobs": [
     "libryoku-blobs.so",

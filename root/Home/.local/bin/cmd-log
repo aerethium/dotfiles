@@ -1,0 +1,24 @@
+#!/bin/sh
+# usage: cmd-log SHELL COMMAND
+# logs every typed command to ~/Commands/YYYY/MM/YYYY-MM-DD.md as a markdown table
+
+case $2 in ''|' '*) exit 0 ;; esac  # start a command with a space to keep it out
+umask 077                           # the log may hold secrets: only you can read it
+shell=$1 cmd=$2
+
+set -- $(date '+%Y %m %F %T')       # one timestamp, so midnight can't split it
+year=$1; month=$2; day=$3; time=$4
+
+dir="$HOME/Commands/$year/$month"
+file="$dir/$day.md"
+mkdir -p "$dir"
+
+if [ ! -f "$file" ]; then
+    printf '# Commands — %s\n\n| Time | Shell | Directory | Command |\n|------|-------|-----------|---------|\n' \
+        "$(date -d "$day" '+%A, %d %B %Y')" > "$file"
+fi
+
+# one line per row, and | would break the table
+esc() { printf '%s' "$1" | tr '\n' ' ' | sed 's/|/\\|/g'; }
+
+printf '| %s | %s | %s | %s |\n' "$time" "$shell" "$(esc "$PWD")" "$(esc "$cmd")" >> "$file"

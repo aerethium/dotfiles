@@ -43,35 +43,35 @@ sudo pacman -S nvim networkmanager git base-devel rust cargo python
 
 ### ==🟣/Home==
 
-|File/folder's path|Purpose|
-|---|---|
-|bar-fork/assets/arch.svg|The logo on the bar, set in `.config/ryoku/brand.json`.|
-|bar-fork/ryoku/shell/ipc/ryoku-shell|The program that runs the bar, started by `autostart.lua`.|
-|bar-fork/ryoku/shell/scripts/|Helper programs for the bar. `ryoshot-warm` keeps the screenshot tool loaded so it opens faster.|
-|bar-fork/ryoku/shell/quickshell/|The interface code for the bar and the screenshot tool.|
-|.themes/Tahoe-Dark-Orange/|The GTK and GNOME Shell theme, applied by `autostart.lua`.|
-|.local/bin/noti-log|Saves every notification to `~/Notifications`. SwayNC runs it.|
-|.local/bin/skwd-login-repaint|Brings the wallpaper back after logging out and in again. Started by `autostart.lua`.|
-|.local/bin/skwd-sync-awww|Copies skwd's wallpaper to `awww`, so MacShell and the lock screen show the same one. skwd runs it on each change.|
-|.local/lib/qt6/qml/Ryoku/|Ryoku's QML modules, used by the bar and the screenshot tool.|
-|.local/share/easyeffects/output/live_eq.json|The audio equalizer preset for EasyEffects.|
-|.local/share/icons/MacOS-Like-Dark/|The icon theme, applied by `autostart.lua`.|
-|.local/share/icons/Twilight-svg/|The cursor theme for Hyprland, selected in `/etc/environment`.|
-|.local/share/macshell/|The scripts that install, start and update MacShell.|
-|.local/share/sounds/macshell|MacShell's sounds, also used by the lock screen.|
-|.config/hypr/|The Hyprland setup: startup apps, keys, rules, monitor, idle and night light.|
-|.config/hypr-macshell/|MacShell's helper scripts for wallpapers and game mode.|
-|.config/libinput-gestures.conf|Four-finger swipes: down mutes, left opens notifications, right closes them.|
-|.config/macbar/settings.json|MacShell's main settings, also read by the lock screen. MacShell's own top bar is turned off here.|
-|.config/macdock/settings.json|The dock settings.|
-|.config/macdock/pinned.json|The apps pinned to the dock.|
-|.config/maclock/settings.json|Lock screen setting for where the media player sits.|
-|.config/macshell/env|Environment variables loaded before MacShell starts, such as the icon theme.|
-|.config/macwidgets/settings.json|Desktop widget settings.|
-|.config/quickshell/MacShell/|MacShell's interface code.|
-|.config/quickshell/MacLock/|The lock screen, opened by its `lock-via-ipc.sh`.|
-|.config/quickshell/ryoshot|A link to the screenshot tool in `bar-fork`. It points to `/home/aerethium`, so change it for another username.|
-|.config/ryoku/|Settings for the bar, its theme and the screenshot tool.|
+| File/folder's path                           | Purpose                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| bar-fork/assets/arch.svg                     | The logo on the bar, set in `.config/ryoku/brand.json`.                                                            |
+| bar-fork/ryoku/shell/ipc/ryoku-shell         | The program that runs the bar, started by `autostart.lua`.                                                         |
+| bar-fork/ryoku/shell/scripts/                | Helper programs for the bar. `ryoshot-warm` keeps the screenshot tool loaded so it opens faster.                   |
+| bar-fork/ryoku/shell/quickshell/             | The interface code for the bar and the screenshot tool.                                                            |
+| .themes/Tahoe-Dark-Orange/                   | The GTK and GNOME Shell theme, applied by `autostart.lua`.                                                         |
+| .local/bin/noti-log                          | Saves every notification to `~/Notifications`. SwayNC runs it.                                                     |
+| .local/bin/skwd-login-repaint                | Brings the wallpaper back after logging out and in again. Started by `autostart.lua`.                              |
+| .local/bin/skwd-sync-awww                    | Copies skwd's wallpaper to `awww`, so MacShell and the lock screen show the same one. skwd runs it on each change. |
+| .local/lib/qt6/qml/Ryoku/                    | Ryoku's QML modules, used by the bar and the screenshot tool.                                                      |
+| .local/share/easyeffects/output/live_eq.json | The audio equalizer preset for EasyEffects.                                                                        |
+| .local/share/icons/MacOS-Like-Dark/          | The icon theme, applied by `autostart.lua`.                                                                        |
+| .local/share/icons/Twilight-svg/             | The cursor theme for Hyprland, selected in `/etc/environment`.                                                     |
+| .local/share/macshell/                       | The scripts that install, start and update MacShell.                                                               |
+| .local/share/sounds/macshell                 | MacShell's sounds, also used by the lock screen.                                                                   |
+| .config/hypr/                                | The Hyprland setup: startup apps, keys, rules, monitor, idle and night light.                                      |
+| .config/hypr-macshell/                       | MacShell's helper scripts for wallpapers and game mode.                                                            |
+| .config/libinput-gestures.conf               | Four-finger swipes: down mutes, left opens notifications, right closes them.                                       |
+| .config/macbar/settings.json                 | MacShell's main settings, also read by the lock screen. MacShell's own top bar is turned off here.                 |
+| .config/macdock/settings.json                | The dock settings.                                                                                                 |
+| .config/macdock/pinned.json                  | The apps pinned to the dock.                                                                                       |
+| .config/maclock/settings.json                | Lock screen setting for where the media player sits.                                                               |
+| .config/macshell/env                         | Environment variables loaded before MacShell starts, such as the icon theme.                                       |
+| .config/macwidgets/settings.json             | Desktop widget settings.                                                                                           |
+| .config/quickshell/MacShell/                 | MacShell's interface code.                                                                                         |
+| .config/quickshell/MacLock/                  | The lock screen, opened by its `lock-via-ipc.sh`.                                                                  |
+| .config/quickshell/ryoshot                   | A link to the screenshot tool in `bar-fork`. It points to `/home/aerethium`, so change it for another username.    |
+| .local/bin/cmd-log                           | Saves every command typed in zsh or bash to `~/Commands`. Hooks in `.zshrc` and `.bashrc` run it.                  |
 
 ### ==🟣/etc==
 
@@ -145,7 +145,7 @@ pac=(
   # 32-bit libs
   lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse
   # Hyprland and session
-  hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd 
+  hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
   # Desktop shell and utilities
   swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity
   # Qt
@@ -187,9 +187,9 @@ sudo pacman -S --needed "${pac[@]}"
 ```sh
 aur=(
   # Desktop and wallpapers
-  vicinae-bin waybar-cava wttrbar wlogout waypaper mpvpaper linux-wallpaperengine-git skwd-wall-v2-bin skwd-lens-bin snappy-switcher libinput-gestures python-colorthief
+    mpvpaper linux-wallpaperengine-git skwd-wall-v2-bin skwd-lens-bin snappy-switcher libinput-gestures
   # Apps
-  zen-browser-bin obsidian-bin whatsapp-linux-desktop-bin telegram-desktop-bin vencord-installer localsend-bin syncthingtray freedownloadmanager pacseek-bin
+  zen-browser-bin obsidian-bin whatsapp-linux-desktop-bin telegram-desktop-bin vencord-installer localsend-bin freedownloadmanager pacseek-bin
   # Media
   tauon-music-box stremio hypnotix gpu-screen-recorder
   # Gaming
@@ -197,7 +197,7 @@ aur=(
   # System and hardware
   ventoy-bin brokkr-flash-appimage angrysearch qdiskinfo ryzenadj apfs-fuse-git libfprint-goodix55b4 
   # Terminal fun
-  neofetch peaclock lavat-git fetch-git pipes.sh
+  neofetch peaclock lavat-git fetch-git pipes.sh asciiquarium sl nyancat figlet cowsay fortune-mod
 )
 paru -S --needed "${aur[@]}"
 ```
