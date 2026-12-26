@@ -75,26 +75,29 @@ sudo pacman -S nvim networkmanager git base-devel rust cargo python
 
 ### ==🟣/etc==
 
-| File/folder's path                       | Purpose                                                                                                                          |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| default/grub                             | GRUB settings: theme, splash, resume from hibernation and the default kernel. Replace the `resume=UUID` with your own swap UUID. |
-| environment                              | Sets the Hyprland cursor to `Twilight-svg` and the cursor sizes.                                                                 |
-| fonts/conf.d/00-matisse.conf             | Turns off smoothing for the Matisse font so it looks sharp on the boot splash.                                                   |
-| keyd/default.conf                        | Pressing left Super and L at the same instant locks the screen, by sending `SUPER+SHIFT+L`. Needs the `keyd` service.            |
-| mkinitcpio.conf.d/99-ds3-plymouth.conf   | Adds the Matisse font, its config and the text libraries to the boot image for the splash.                                       |
-| pacman.d/hooks/hyprpm.hook               | Runs `hyprpm-after-update` after a Hyprland upgrade.                                                                             |
-| pacman.d/hooks/95-grub-install.hook      | Reinstalls GRUB and rebuilds its menu when the `grub` package is installed or upgraded.                                          |
-| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before any package change, and stops the change if the snapshot fails.                                          |
-| plymouth/plymouthd.conf                  | Selects `ds3` as the boot splash. It also needs the `plymouth` mkinitcpio hook and `splash` on the kernel line.                  |
-| sddm.conf.d/10-theme.conf                | Selects `orbital` as the login theme.                                                                                            |
-| sysctl.d/99-sysrq.conf                   | Turns on all SysRq keys for recovering from a freeze.                                                                            |
-| systemd/logind.conf                      | Makes the system ignore the power button and closing the lid.                                                                    |
-| systemd/system/bluetooth-unblock.service | Unblocks Bluetooth and powers it on at boot.                                                                                     |
-| systemd/system/snap-boot.service         | Takes a snapshot at every boot.                                                                                                  |
-| systemd/system/snap-timer.service        | Takes a timed snapshot when the timer calls it.                                                                                  |
-| systemd/system/snap-timer.timer          | Runs `snap-timer.service` every 30 minutes.                                                                                      |
-| udev/rules.d/51-brokkr-samsung.rules     | Lets you access Samsung USB devices without root, for flashing with Brokkr.                                                      |
-| udev/rules.d/70-attackshark.rules        | Lets OpenMouse access the Attack Shark mouse without root.                                                                       |
+| File/folder's path                       | Purpose                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| default/grub                             | GRUB settings: theme, splash, resume from hibernation and the default kernel. Replace the `resume=UUID` with your own swap UUID.                                                                                                                                                                                                                    |
+| environment                              | Sets the Hyprland cursor to `Twilight-svg` and the cursor sizes.                                                                                                                                                                                                                                                                                    |
+| fonts/conf.d/00-matisse.conf             | Turns off smoothing for the Matisse font so it looks sharp on the boot splash.                                                                                                                                                                                                                                                                      |
+| keyd/default.conf                        | Pressing left Super and L at the same instant locks the screen, by sending `SUPER+SHIFT+L`. Needs the `keyd` service.                                                                                                                                                                                                                               |
+| mkinitcpio.conf.d/99-ds3-plymouth.conf   | Adds the Matisse font, its config and the text libraries to the boot image for the splash.                                                                                                                                                                                                                                                          |
+| pacman.d/hooks/hyprpm.hook               | Runs `hyprpm-after-update` after a Hyprland upgrade.                                                                                                                                                                                                                                                                                                |
+| pacman.d/hooks/95-grub-install.hook      | Reinstalls GRUB and rebuilds its menu when the `grub` package is installed or upgraded.                                                                                                                                                                                                                                                             |
+| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before any package change, and stops the change if the snapshot fails.                                                                                                                                                                                                                                                             |
+| plymouth/plymouthd.conf                  | Selects `ds3` as the boot splash. It also needs the `plymouth` mkinitcpio hook and `splash` on the kernel line.                                                                                                                                                                                                                                     |
+| sddm.conf.d/10-theme.conf                | Selects `orbital` as the login theme.                                                                                                                                                                                                                                                                                                               |
+| sysctl.d/99-sysrq.conf                   | Turns on all SysRq keys for recovering from a freeze.                                                                                                                                                                                                                                                                                               |
+| systemd/logind.conf                      | Makes the system ignore the power button and closing the lid.                                                                                                                                                                                                                                                                                       |
+| systemd/system/bluetooth-unblock.service | Unblocks Bluetooth and powers it on at boot.                                                                                                                                                                                                                                                                                                        |
+| systemd/system/snap-boot.service         | Takes a snapshot at every boot.                                                                                                                                                                                                                                                                                                                     |
+| systemd/system/snap-timer.service        | Takes a timed snapshot when the timer calls it.                                                                                                                                                                                                                                                                                                     |
+| systemd/system/snap-timer.timer          | Runs `snap-timer.service` every 30 minutes.                                                                                                                                                                                                                                                                                                         |
+| udev/rules.d/51-brokkr-samsung.rules     | Lets you access Samsung USB devices without root, for flashing with Brokkr.                                                                                                                                                                                                                                                                         |
+| udev/rules.d/70-attackshark.rules        | Lets OpenMouse access the Attack Shark mouse without root.                                                                                                                                                                                                                                                                                          |
+| pam.d/sddm                               | PAM authentication rules for the SDDM login screen. Accepts the account password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. A fingerprint login doesn't unlock the GNOME Keyring.                                                                                                                 |
+| pam.d/sudo                               | PAM rules for `sudo`. Asks for a fingerprint first and falls back to the password after 10 seconds or a failed scan.                                                                                                                                                                                                                                |
+| pam.d/hyprlock                           | PAM rules for screen unlocking. MacLock, my Quickshell lock screen, uses this file even though I don't run hyprlock. Accepts the password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. empty Enter also depends on the changes in Orbital's `Main.qml` and MacLock's `shell.qml`, not on PAM alone. |
 
 # ==🟠connecting to wifi==
 
@@ -133,80 +136,73 @@ cd paru
 makepkg -si
 ```
 
-# ==🟠installing essential packages for a working hyprland==
+# ==🟠installing essential packages==
 
 ```sh
-sudo pacman -S pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse hyprland uwsm sddm hyprlock hyprsunset hyprpolkitagent qt5-wayland qt6-wayland xdg-desktop-portal-hyprland xdg-user-dirs swaync grim slurp wl-clipboard cliphist bluez bluez-utils bluetui impala brightnessctl swayosd power-profiles-daemon nautilus gvfs-mtp dolphin kitty btrfs-progs cava fuse3 noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome ttf-jetbrains-mono-nerd cava network-manager-applet tumbler playerctl python-colorthief syncthing jq hypridle hyprpm qt5ct qt6ct kvantum git-filter-repo hyprsunset skwd-wall-v2-bin skwd-lens-bin quickshell qt6-shadertools inter-font qt6-imageformats imagemagick qt6-multimedia-ffmpeg qt6-declarative qt6-svg wf-recorder hyprpicker inotify-tools libnotify zenity rsync wtype upower papirus-icon-theme polkit keyd grub-btrfs snapper ttf-material-symbols-variable woff2-font-awesome grub efibootmgr snapper grub-btrfs inotify-tools arch-install-scripts plymouth exfatprogs xdg-utils wl-clipboard
+pac=(
+  # Audio
+  pipewire pipewire-pulse pipewire-jack pipewire-alsa wireplumber pavucontrol wiremix cava libpulse speech-dispatcher
+  # 32-bit libs
+  lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse
+  # Hyprland and session
+  hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd 
+  # Desktop shell and utilities
+  swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity
+  # Qt
+  qt5-wayland qt6-wayland qt5ct qt6ct kvantum qt6-base qt6-declarative qt6-shadertools qt6-svg qt6-imageformats qt6-multimedia qt6-multimedia-ffmpeg qt6-quick3d qt6-5compat
+  # Theming
+  nwg-look gnome-themes-extra adw-gtk-theme papirus-icon-theme dconf
+  # Fonts
+  noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome woff2-font-awesome ttf-jetbrains-mono-nerd ttf-material-symbols-variable inter-font otf-space-grotesk
+  # Bluetooth and network
+  bluez bluez-utils bluetui iw network-manager-applet curl socat sshfs
+  # Power
+  power-profiles-daemon upower
+  # Files and storage
+  nautilus dolphin gvfs-mtp ffmpegthumbnailer sushi btrfs-progs fuse3 ntfs-3g exfatprogs gparted testdisk baobab unzip tree rsync rclone syncthing veracrypt
+  # Boot, snapshots and install
+  grub efibootmgr grub-btrfs snapper plymouth arch-install-scripts keyd inotify-tools
+  # Shell
+  kitty zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb zellij
+  # CLI tools
+  fzf yazi zoxide lsd bat jq btop nvtop fastfetch cmatrix man-db man-pages
+  # Development
+  clang gcc gdb cmake meson cpio jdk25-openjdk nodejs npm python python-pip python-pipx python-gobject python-cryptography python-evdev libadwaita git-filter-repo lazygit docker docker-compose ollama
+  # Virtualization
+  libvirt qemu-full qemu-img virt-manager virt-viewer virt-install libosinfo guestfs-tools dnsmasq ebtables iptables-nft swtpm edk2-ovmf waydroid
+  # Android and remote
+  android-tools android-udev scrcpy kdeconnect wayvnc freerdp
+  # Media and graphics
+  mpv ffmpeg imv obs-studio gimp imagemagick tesseract tesseract-data-eng qrencode zbar
+  # Gaming
+  steam lutris wine winetricks mangohud goverlay
+  # Apps
+  discord qbittorrent torbrowser-launcher flatpak gnome-software gnome-tweaks gnome-control-center extension-manager metadata-cleaner mission-center cpu-x kdiskmark
+  # GStreamer codecs
+  gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+)
+sudo pacman -S --needed "${pac[@]}"
 ```
 
 ```sh
-paru -S vicinae-bin zen-browser-bin whatsapp-linux-desktop-bin waybar-cava mpvpaper wttrbar wlogout waypaper libinput-gestures obsidian-bin linux-wallpaperengine-git snappy-switcher qt6-base qt6-declarative qt6-shadertools qt6-multimedia qt6-multimedia-ffmpeg qt6-quick3d qt6-5compat qt6-svg qt6-imageformats jq upower power-profiles-daemon brightnessctl ddcutil wtype wl-clipboard inotify-tools libnotify curl matugen inter-font ttf-material-symbols-variable ttf-jetbrains-mono-nerd otf-space-grotesk tesseract tesseract-data-eng gpu-screen-recorder ffmpeg socat qrencode iw iwd zbar python
+aur=(
+  # Desktop and wallpapers
+  vicinae-bin waybar-cava wttrbar wlogout waypaper mpvpaper linux-wallpaperengine-git skwd-wall-v2-bin skwd-lens-bin snappy-switcher libinput-gestures python-colorthief
+  # Apps
+  zen-browser-bin obsidian-bin whatsapp-linux-desktop-bin telegram-desktop-bin vencord-installer localsend-bin syncthingtray freedownloadmanager pacseek-bin
+  # Media
+  tauon-music-box stremio hypnotix gpu-screen-recorder
+  # Gaming
+  geforcenow-electron-bin an-anime-game-launcher-bin sklauncher-bin xclicker
+  # System and hardware
+  ventoy-bin brokkr-flash-appimage angrysearch qdiskinfo ryzenadj apfs-fuse-git libfprint-goodix55b4 
+  # Terminal fun
+  neofetch peaclock lavat-git fetch-git pipes.sh
+)
+paru -S --needed "${aur[@]}"
 ```
-
-# ==🟠installing mac San Francisco Pro font==
-
-```sh
-(set -e; sudo pacman -S --needed 7zip libarchive curl; cd "$(mktemp -d)"; curl -fLO https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg; 7z x -y SF-Pro.dmg >/dev/null; 7z x -y "$(find . -name '*.pkg' | head -1)" -opkg >/dev/null; bsdtar -xf "$(find pkg -name 'Payload*' | head -1)"; mkdir -p ~/.local/share/fonts; find . -name '*.?tf' -exec cp {} ~/.local/share/fonts/ \; ; fc-cache -f; fc-list : family | grep 'SF Pro' | sort -u)
-```
-
-```sh
-gsettings set org.gnome.desktop.interface font-name 'SF Pro Text 11'
-```
-# ==🟠starting essential services==
-
-```sh
-sudo systemctl enable sddm
-```
-
-```sh
-sudo systemctl enable bluetooth
-```
-
-```sh
-sudo systemctl enable power-profiles-daemon
-```
-
-```sh
-systemctl --user enable --now pipewire pipewire-pulse wireplumber
-```
-
-```sh
-systemctl --user enable syncthing
-```
-
-```sh
-systemctl --user start syncthing
-```
-
-```sh
-fc-cache -fv
-```
-
-```sh
-sudo loginctl enable-linger $USER
-```
-
-`reboot`
-
-# ==🟠setuping a working obsidian vault==
-
-- copy or clone the ==🟣hypr, kitty, nvim, waybar, wlogout== folders to the ==🟣~/.config== dir
-- `reboot`
-- type ==🟣syncthing== in the terminal
-- copy the obsidian vault folder from my phone to the laptop storage
-- set up the obsidian folder syncthing settings
-- test its working in send/receive
-- proceed the following
 
 # ==🟠installing additional apps and packages==
-
-```sh
-sudo pacman -S ffmpeg mpv awww fzf yazi zoxide rclone btop ffmpegthumbnailer speech-dispatcher python-pipx python-pip man-db man-pages gdb clang testdisk android-tools unzip tree flatpak kdeconnect docker docker-compose imv sushi ollama nodejs npm lsd veracrypt steam gparted cmatrix nvtop mpv obs-studio scrcpy torbrowser-launcher mangohud baobab qbittorrent wine winetricks libvirt qemu-full virt-manager virt-viewer libvirt dnsmasq ebtables iptables-nft swtpm edk2-ovmf virt-install qemu-img libosinfo guestfs-tools tauon-music-box gimp gnome-software flatpak nwg-look qt5ct qt6ct gnome-themes-extra dconf xdg-desktop-portal-gtk adw-gtk-theme gnome-tweaks gnome-control-center extension-manager gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav sushi zsh zsh-autosuggestions zsh-completions zsh-doc zsh-history-substring-search zsh-lovers zsh-syntax-highlighting zshdb discord stremio arch-install-scripts python-gobject libadwaita python-cryptography python-evdev wl-clipboard libpulse sshfs gtk4-layer-shell scrcpy android-tools android-udev wayvnc freerdp lazygit zellij bat 
-```
-
-```sh
-paru -S rclone fuse3 syncthingtray metadata-cleaner hypnotix waydroid freedownloadmanager ventoy-bin neofetch fastfetch mission-center angrysearch cpu-x kdiskmark geforcenow-electron-bin an-anime-game-launcher-bin goverlay peaclock localsend-bin lutris sklauncher-bin jdk25-openjdk xclicker pacseek-bin qdiskinfo cpio cmake meson gcc lavat-git fetch-git vencord-installer telegram-desktop-bin pipes.sh ryzenadj wine brokkr-flash-appimage stremio
-```
 
 ```sh
 pipx ensurepath
@@ -289,6 +285,61 @@ hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
 ```sh
 hyprpm enable dynamic-cursors
 ```
+
+# ==🟠installing mac San Francisco Pro font==
+
+```sh
+(set -e; sudo pacman -S --needed 7zip libarchive curl; cd "$(mktemp -d)"; curl -fLO https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg; 7z x -y SF-Pro.dmg >/dev/null; 7z x -y "$(find . -name '*.pkg' | head -1)" -opkg >/dev/null; bsdtar -xf "$(find pkg -name 'Payload*' | head -1)"; mkdir -p ~/.local/share/fonts; find . -name '*.?tf' -exec cp {} ~/.local/share/fonts/ \; ; fc-cache -f; fc-list : family | grep 'SF Pro' | sort -u)
+```
+
+```sh
+gsettings set org.gnome.desktop.interface font-name 'SF Pro Text 11'
+```
+# ==🟠starting essential services==
+
+```sh
+sudo systemctl enable sddm
+```
+
+```sh
+sudo systemctl enable bluetooth
+```
+
+```sh
+sudo systemctl enable power-profiles-daemon
+```
+
+```sh
+systemctl --user enable --now pipewire pipewire-pulse wireplumber
+```
+
+```sh
+systemctl --user enable syncthing
+```
+
+```sh
+systemctl --user start syncthing
+```
+
+```sh
+fc-cache -fv
+```
+
+```sh
+sudo loginctl enable-linger $USER
+```
+
+`reboot`
+
+# ==🟠setuping a working obsidian vault==
+
+- copy or clone the ==🟣hypr, kitty, nvim, waybar, wlogout== folders to the ==🟣~/.config== dir
+- `reboot`
+- type ==🟣syncthing== in the terminal
+- copy the obsidian vault folder from my phone to the laptop storage
+- set up the obsidian folder syncthing settings
+- test its working in send/receive
+- proceed the following
 
 # ==🟠applying dark theme and mac os theme==
 
@@ -388,6 +439,22 @@ source ~/.zshrc
 
 ```sh
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+```
+
+# ==🟠fingerprint unlock==
+
+- copy `/etc/pam.d/sddm`, `/etc/pam.d/sudo`, `/etc/pam.d/hyprlock` from the repo to their places in your machine
+
+```sh
+fprintd-enroll -f right-index-finger
+```
+
+```sh
+fprintd-enroll -f left-index-finger
+```
+
+```sh
+fprintd-enroll -f right-thumb
 ```
 
 # ==🟠cachy os repo==
