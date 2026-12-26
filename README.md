@@ -49,6 +49,7 @@ flowchart LR
     auto --> swaync["SwayNC"]
     swipes["4-finger swipes<br>libinput-gestures"] -->|open / close| swaync
     swaync -->|each notification| log["noti-log<br>~/Notifications"]
+    shells["zsh and bash<br>hooks in .zshrc, .bashrc"] -->|each command| clog["cmd-log<br>~/Commands"]
 ```
 
 ### Wallpaper and lock screen
@@ -65,6 +66,9 @@ flowchart LR
     keyd["keyd<br>Super+L pressed together"] -->|sends SUPER+SHIFT+L| keys["keybindings.lua"]
     keys -->|lock-via-ipc.sh| lock
     idle["hypridle<br>before sleep"] --> lock
+    lock -->|PAM: hyprlock| auth["password or fingerprint<br>pam_unix, pam_fprintd"]
+    greet["SDDM login"] -->|PAM: sddm| auth
+    sudo["sudo"] -->|PAM: sudo| auth
 ```
 
 ### Snapshots and updates
