@@ -62,6 +62,9 @@
     "kitty.conf",
     "monochrome-m3.conf"
    ],
+   ".config/lazygit": [
+    "config.yml"
+   ],
    ".config/lsd": [
     "colors.yaml",
     "config.yaml"

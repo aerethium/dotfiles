@@ -260,7 +260,7 @@ mkdir -p ~/.config ~/.local/bin ~/.local/lib ~/.local/share
 - hyprland, terminal, editor and tools
 
 ```sh
-cp -a root/Home/.config/{hypr,kitty,nvim,btop,nvtop,lsd,fontconfig,swaync,snappy-switcher,skwd-wall-v2} ~/.config/
+cp -a root/Home/.config/{hypr,kitty,lazygit,nvim,btop,nvtop,lsd,fontconfig,swaync,snappy-switcher,skwd-wall-v2} ~/.config/
 cp -a root/Home/.config/libinput-gestures.conf ~/.config/
 ```
 
