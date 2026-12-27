@@ -1,130 +1,51 @@
 ---
+> [!IMPORTANT]
+> Replace the placeholders, such as `wifi ssid`, `password` and `/dev/nvme0n1(efi/esp partition)`, with your own values before running a command.
 
-- [?] whats required:
-- ==🟣a working minimal arch installation with these packages: ==
+**What is required:**
+- **a working minimal arch installation with these packages: **
 
 ```sh
 sudo pacman -S nvim networkmanager git base-devel rust cargo python
 ```
 
-- see the installation steps in: [[manual installation]]
-- ==🟣shall be copied in place from the dotfiles repo (with correct order):==
+- see the installation steps in [arch_install.md](arch_install.md)
+- **shall be copied in place from the dotfiles repo (with correct order):**
 
-# ==🟠files purposes==
+# read first
 
-### ==🟣/boot==
+> [!IMPORTANT]
+> run every copy command from the **repo root** (the folder that holds `root/`), not from inside `root/`
+- i use the username `aerethium`, some files and links point to `/home/aerethium`
+- the order matters, follow the sections from top to bottom
 
-|File/folder's path|Purpose|
-|---|---|
-|grub/themes/grubsouls/|The GRUB menu theme, turned on by `GRUB_THEME` in `/etc/default/grub`.|
+```sh
+git clone https://github.com/aerethium/dotfiles.git ~/home/github.aerethium/repos/dotfiles
+cd ~/home/github.aerethium/repos/dotfiles
+```
 
-### ==🟣/usr/lib==
-
-|File/folder's path|Purpose|
-|---|---|
-|systemd/system-sleep/keyboard-power-wake.sh|Runs before sleep so the built-in keyboard and power button can wake the laptop, while most other devices can't.|
-
-### ==🟣/usr/local/bin==
-
-|File/folder's path|Purpose|
-|---|---|
-|btrfs-rollback|Makes a chosen snapshot the main system, keeps the old one as a backup and reinstalls GRUB. Run it as `btrfs-rollback <number>`; it expects the EFI partition on `/efi`.|
-|hyprpm-after-update|Rebuilds Hyprland plugins and sends a notification with the result. `hyprpm.hook` runs it.|
-|snap-take|Takes a Snapper snapshot and keeps the last 10 of each type. The snapshot hook and services use it.|
-
-### ==🟣/usr/share==
-
-|File/folder's path|Purpose|
-|---|---|
-|fonts/OTF/FOT-Matisse-Pro.otf|The font used on the `ds3` boot splash.|
-|icons/Twilight-cursors/|The mouse cursor for GTK and XWayland apps, set in the GTK configs and `environmentvariables.lua`.|
-|plymouth/|Holds the `ds3` boot splash, selected by `plymouthd.conf`.|
-|sddm/themes/orbital|The login screen theme, selected by `10-theme.conf`.|
-
-### ==🟣/Home==
-
-| File/folder's path                           | Purpose                                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| bar-fork/assets/arch.svg                     | The logo on the bar, set in `.config/ryoku/brand.json`.                                                            |
-| bar-fork/ryoku/shell/ipc/ryoku-shell         | The program that runs the bar, started by `autostart.lua`.                                                         |
-| bar-fork/ryoku/shell/scripts/                | Helper programs for the bar. `ryoshot-warm` keeps the screenshot tool loaded so it opens faster.                   |
-| bar-fork/ryoku/shell/quickshell/             | The interface code for the bar and the screenshot tool.                                                            |
-| .themes/Tahoe-Dark-Orange/                   | The GTK and GNOME Shell theme, applied by `autostart.lua`.                                                         |
-| .local/bin/noti-log                          | Saves every notification to `~/Notifications`. SwayNC runs it.                                                     |
-| .local/bin/skwd-login-repaint                | Brings the wallpaper back after logging out and in again. Started by `autostart.lua`.                              |
-| .local/bin/skwd-sync-awww                    | Copies skwd's wallpaper to `awww`, so MacShell and the lock screen show the same one. skwd runs it on each change. |
-| .local/lib/qt6/qml/Ryoku/                    | Ryoku's QML modules, used by the bar and the screenshot tool.                                                      |
-| .local/share/easyeffects/output/live_eq.json | The audio equalizer preset for EasyEffects.                                                                        |
-| .local/share/icons/MacOS-Like-Dark/          | The icon theme, applied by `autostart.lua`.                                                                        |
-| .local/share/icons/Twilight-svg/             | The cursor theme for Hyprland, selected in `/etc/environment`.                                                     |
-| .local/share/macshell/                       | The scripts that install, start and update MacShell.                                                               |
-| .local/share/sounds/macshell                 | MacShell's sounds, also used by the lock screen.                                                                   |
-| .config/hypr/                                | The Hyprland setup: startup apps, keys, rules, monitor, idle and night light.                                      |
-| .config/hypr-macshell/                       | MacShell's helper scripts for wallpapers and game mode.                                                            |
-| .config/libinput-gestures.conf               | Four-finger swipes: down mutes, left opens notifications, right closes them.                                       |
-| .config/macbar/settings.json                 | MacShell's main settings, also read by the lock screen. MacShell's own top bar is turned off here.                 |
-| .config/macdock/settings.json                | The dock settings.                                                                                                 |
-| .config/macdock/pinned.json                  | The apps pinned to the dock.                                                                                       |
-| .config/maclock/settings.json                | Lock screen setting for where the media player sits.                                                               |
-| .config/macshell/env                         | Environment variables loaded before MacShell starts, such as the icon theme.                                       |
-| .config/macwidgets/settings.json             | Desktop widget settings.                                                                                           |
-| .config/quickshell/MacShell/                 | MacShell's interface code.                                                                                         |
-| .config/quickshell/MacLock/                  | The lock screen, opened by its `lock-via-ipc.sh`.                                                                  |
-| .config/quickshell/ryoshot                   | A link to the screenshot tool in `bar-fork`. It points to `/home/aerethium`, so change it for another username.    |
-| .local/bin/cmd-log                           | Saves every command typed in zsh or bash to `~/Commands`. Hooks in `.zshrc` and `.bashrc` run it.                  |
-
-### ==🟣/etc==
-
-| File/folder's path                       | Purpose                                                                                                                                                                                                                                                                                                                                             |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| default/grub                             | GRUB settings: theme, splash, resume from hibernation and the default kernel. Replace the `resume=UUID` with your own swap UUID.                                                                                                                                                                                                                    |
-| environment                              | Sets the Hyprland cursor to `Twilight-svg` and the cursor sizes.                                                                                                                                                                                                                                                                                    |
-| fonts/conf.d/00-matisse.conf             | Turns off smoothing for the Matisse font so it looks sharp on the boot splash.                                                                                                                                                                                                                                                                      |
-| keyd/default.conf                        | Pressing left Super and L at the same instant locks the screen, by sending `SUPER+SHIFT+L`. Needs the `keyd` service.                                                                                                                                                                                                                               |
-| mkinitcpio.conf.d/99-ds3-plymouth.conf   | Adds the Matisse font, its config and the text libraries to the boot image for the splash.                                                                                                                                                                                                                                                          |
-| pacman.d/hooks/hyprpm.hook               | Runs `hyprpm-after-update` after a Hyprland upgrade.                                                                                                                                                                                                                                                                                                |
-| pacman.d/hooks/95-grub-install.hook      | Reinstalls GRUB and rebuilds its menu when the `grub` package is installed or upgraded.                                                                                                                                                                                                                                                             |
-| pacman.d/hooks/00-snapshot.hook          | Takes a snapshot before any package change, and stops the change if the snapshot fails.                                                                                                                                                                                                                                                             |
-| plymouth/plymouthd.conf                  | Selects `ds3` as the boot splash. It also needs the `plymouth` mkinitcpio hook and `splash` on the kernel line.                                                                                                                                                                                                                                     |
-| sddm.conf.d/10-theme.conf                | Selects `orbital` as the login theme.                                                                                                                                                                                                                                                                                                               |
-| sysctl.d/99-sysrq.conf                   | Turns on all SysRq keys for recovering from a freeze.                                                                                                                                                                                                                                                                                               |
-| systemd/logind.conf                      | Makes the system ignore the power button and closing the lid.                                                                                                                                                                                                                                                                                       |
-| systemd/system/bluetooth-unblock.service | Unblocks Bluetooth and powers it on at boot.                                                                                                                                                                                                                                                                                                        |
-| systemd/system/snap-boot.service         | Takes a snapshot at every boot.                                                                                                                                                                                                                                                                                                                     |
-| systemd/system/snap-timer.service        | Takes a timed snapshot when the timer calls it.                                                                                                                                                                                                                                                                                                     |
-| systemd/system/snap-timer.timer          | Runs `snap-timer.service` every 30 minutes.                                                                                                                                                                                                                                                                                                         |
-| udev/rules.d/51-brokkr-samsung.rules     | Lets you access Samsung USB devices without root, for flashing with Brokkr.                                                                                                                                                                                                                                                                         |
-| udev/rules.d/70-attackshark.rules        | Lets OpenMouse access the Attack Shark mouse without root.                                                                                                                                                                                                                                                                                          |
-| pam.d/sddm                               | PAM authentication rules for the SDDM login screen. Accepts the account password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. A fingerprint login doesn't unlock the GNOME Keyring.                                                                                                                 |
-| pam.d/sudo                               | PAM rules for `sudo`. Asks for a fingerprint first and falls back to the password after 10 seconds or a failed scan.                                                                                                                                                                                                                                |
-| pam.d/hyprlock                           | PAM rules for screen unlocking. MacLock, my Quickshell lock screen, uses this file even though I don't run hyprlock. Accepts the password, or a fingerprint (10-second wait) if the password check fails, including on an empty Enter. empty Enter also depends on the changes in Orbital's `Main.qml` and MacLock's `shell.qml`, not on PAM alone. |
-
-# ==🟠connecting to wifi==
+# connecting to wifi
 
 ```sh
 nmcli device wifi connect "wifi ssid" password "password"
 ```
 
-# ==🟠enabling multilib==
+# enabling multilib
+
+- enable the multilib repo (uncomment its two lines)
 
 ```sh
-sudo nvim /etc/pacman.conf
-```
-
-- uncomment these two lines:
-
-```sh
-[multilib]
-Include = /etc/pacman.d/mirrorlist
+sudo sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf
 ```
 
 ```sh
 sudo pacman -Syu
 ```
 
-# ==🟠compiling paru from source==
+# compiling paru from source
 
 ```sh
+cd ~
 git clone https://aur.archlinux.org/paru.git
 ```
 
@@ -136,7 +57,11 @@ cd paru
 makepkg -si
 ```
 
-# ==🟠installing essential packages==
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+```
+
+# installing essential packages
 
 ```sh
 pac=(
@@ -202,7 +127,7 @@ aur=(
 paru -S --needed "${aur[@]}"
 ```
 
-# ==🟠installing additional apps and packages==
+# installing additional apps and packages
 
 ```sh
 pipx ensurepath
@@ -235,13 +160,33 @@ flatpak update
 `reboot`
 
 ```sh
-flatpak install flathub -y io.github.kolunmi.Bazaar org.gnome.Maps org.vinegarhq.Sober com.usebottles.bottles com.github.tchx84.Flatseal org.gnome.Loupe com.jeffser.Alpaca com.github.tenderowl.frog de.schmidhuberj.tubefeeder com.rafaelmardojai.Blanket io.bassi.Amberol io.github.seadve.Mousai org.gnome.Music org.gnome.Showtime org.gnome.clocks org.gnome.Snapshot org.gnome.Calendar org.gnome.Calculator org.nickvision.tubeconverter app.twintaillauncher.ttl org.kde.kdenlive io.github.zarestia_dev.rclone-manager dev.vencord.Vesktop 
-
+flat=(
+  # Stores and Flatpak tools
+  io.github.kolunmi.Bazaar com.github.tchx84.Flatseal
+  # Gaming and Windows apps
+  org.vinegarhq.Sober com.usebottles.bottles app.twintaillauncher.ttl
+  # Communication
+  dev.vencord.Vesktop
+  # AI and text tools
+  com.jeffser.Alpaca com.github.tenderowl.frog
+  # Audio and music
+  io.bassi.Amberol org.gnome.Music io.github.seadve.Mousai com.rafaelmardojai.Blanket
+  # Video
+  org.gnome.Showtime de.schmidhuberj.tubefeeder org.nickvision.tubeconverter org.kde.kdenlive
+  # Photos and camera
+  org.gnome.Loupe org.gnome.Snapshot
+  # Everyday utilities
+  org.gnome.Maps org.gnome.clocks org.gnome.Calendar org.gnome.Calculator
+  # Files and sync
+  io.github.zarestia_dev.rclone-manager
+)
+flatpak install flathub -y "${flat[@]}"
 ```
 
-# ==🟣caelestia connect
+# caelestia connect
 
 ```sh
+cd ~
 git clone https://github.com/KingSahil/caelestia-connect
 ```
 
@@ -250,13 +195,24 @@ cd caelestia-connect
 ./install.sh
 ```
 
-# ==🟠installing hyprland plugins==
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+```
+
+# installing hyprland plugins
+
+- copy the plugin rebuild hook and its script first
+
+```sh
+sudo install -Dm755 root/usr/local/bin/hyprpm-after-update /usr/local/bin/hyprpm-after-update
+sudo install -Dm644 root/etc/pacman.d/hooks/hyprpm.hook /etc/pacman.d/hooks/hyprpm.hook
+```
 
 ```sh
 hyprpm update
 ```
 
-# ==🟣hymission==
+# hymission
 
 ```sh
 hyprpm add https://github.com/gfhdhytghd/hymission
@@ -266,7 +222,7 @@ hyprpm add https://github.com/gfhdhytghd/hymission
 hyprpm enable hymission
 ```
 
-# ==🟣scroll overview==
+# scroll overview
 
 ```sh
 hyprpm add https://github.com/yayuuu/hyprland-scroll-overview.git
@@ -276,7 +232,7 @@ hyprpm add https://github.com/yayuuu/hyprland-scroll-overview.git
 hyprpm enable scrolloverview
 ```
 
-# ==🟣hypr dynamic cursor==
+# hypr dynamic cursor
 
 ```sh
 hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
@@ -286,7 +242,7 @@ hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
 hyprpm enable dynamic-cursors
 ```
 
-# ==🟠installing mac San Francisco Pro font==
+# installing mac San Francisco Pro font
 
 ```sh
 (set -e; sudo pacman -S --needed 7zip libarchive curl; cd "$(mktemp -d)"; curl -fLO https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg; 7z x -y SF-Pro.dmg >/dev/null; 7z x -y "$(find . -name '*.pkg' | head -1)" -opkg >/dev/null; bsdtar -xf "$(find pkg -name 'Payload*' | head -1)"; mkdir -p ~/.local/share/fonts; find . -name '*.?tf' -exec cp {} ~/.local/share/fonts/ \; ; fc-cache -f; fc-list : family | grep 'SF Pro' | sort -u)
@@ -295,7 +251,45 @@ hyprpm enable dynamic-cursors
 ```sh
 gsettings set org.gnome.desktop.interface font-name 'SF Pro Text 11'
 ```
-# ==🟠starting essential services==
+# copying the desktop configs
+
+```sh
+mkdir -p ~/.config ~/.local/bin ~/.local/lib ~/.local/share
+```
+
+- hyprland, terminal, editor and tools
+
+```sh
+cp -a root/Home/.config/{hypr,kitty,nvim,btop,nvtop,lsd,fontconfig,swaync,snappy-switcher,skwd-wall-v2} ~/.config/
+cp -a root/Home/.config/libinput-gestures.conf ~/.config/
+```
+
+- ryoku bar, its modules and the screenshot tool
+
+```sh
+cp -a root/Home/bar-fork ~/
+cp -a root/Home/.local/lib/. ~/.local/lib/
+cp -a root/Home/.config/{ryoku,quickshell} ~/.config/
+cp -a root/Home/.local/share/ryoku ~/.local/share/
+ln -sfn ~/bar-fork/ryoku/shell/quickshell/ryoshot ~/.config/quickshell/ryoshot
+```
+
+- own scripts and audio preset
+
+```sh
+cp -a root/Home/.local/bin/. ~/.local/bin/
+cp -a root/Home/.local/share/easyeffects ~/.local/share/
+```
+
+# starting essential services
+
+- copy the login theme before enabling sddm
+
+```sh
+sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
+sudo cp -r root/usr/share/sddm/themes/orbital /usr/share/sddm/themes/
+sudo install -Dm644 root/etc/sddm.conf.d/10-theme.conf /etc/sddm.conf.d/10-theme.conf
+```
 
 ```sh
 sudo systemctl enable sddm
@@ -331,30 +325,31 @@ sudo loginctl enable-linger $USER
 
 `reboot`
 
-# ==🟠setuping a working obsidian vault==
+# setuping a working obsidian vault
 
-- copy or clone the ==🟣hypr, kitty, nvim, waybar, wlogout== folders to the ==🟣~/.config== dir
 - `reboot`
-- type ==🟣syncthing== in the terminal
-- copy the obsidian vault folder from my phone to the laptop storage
+- type **syncthing** in the terminal
+- copy the obsidian vault folder to the laptop storage
 - set up the obsidian folder syncthing settings
 - test its working in send/receive
-- proceed the following
 
-# ==🟠applying dark theme and mac os theme==
+# applying dark theme and mac os theme
 
-- [!] run them in the right order
+> [!IMPORTANT]
+> run them in the right order
 
-### ==🟣mac os tahoe dark theme and icons==
+### mac os tahoe dark theme and icons
 
-* copy Tahoe-Dark-Orange from the repo's root/Home/.themes/Tahoe-Dark-Orange to ~/.themes/Tahoe-Dark-Orange
-* copy ==🟣.gtkrc-2.0== from the repo's ==🟣root/Home/.gtkrc-2.0== to ==🟣~/.gtkrc-2.0==
-- copy ==🟣gtk-3.0== from the repo's ==🟣root/Home/.config/gtk-3.0== to ==🟣~/.config/gtk-3.0==
-- copy ==🟣gtk-4.0== from the repo's ==🟣root/Home/.config/gtk-4.0== to ==🟣~/.config/gtk-4.0==
-- copy ==🟣root/Home/.local/share/icons/MacOS-Like-Dark== to ==🟣~/.local/share/icons/MacOS-Like-Dark==
-* copy ==🟣qt5ct== from the repo's ==🟣root/Home/.config/qt5ct== to ==🟣~/.config/qt5ct==
-* copy ==🟣qt6ct== from the repo's ==🟣root/Home/.config/qt6ct== to ==🟣~/.config/qt6ct==
-### ==🟣dark theme==
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+mkdir -p ~/.themes ~/.local/share/icons
+cp -a root/Home/.themes/Tahoe-Dark-Orange ~/.themes/
+cp -a root/Home/.gtkrc-2.0 ~/
+cp -a root/Home/.config/{gtk-3.0,gtk-4.0,qt5ct,qt6ct,nwg-look} ~/.config/
+cp -a root/Home/.local/share/icons/MacOS-Like-Dark ~/.local/share/icons/
+```
+
+### dark theme
 
 ```sh
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -372,31 +367,28 @@ gsettings set org.gnome.desktop.interface icon-theme 'MacOS-Like-Dark'
 mkdir -p ~/.config/xdg-desktop-portal
 ```
 
-```sh
-nvim ~/.config/xdg-desktop-portal/hyprland-portals.conf
-```
-
-- add these lines:
+- write the portal settings file
 
 ```sh
-[preferred]
-default=hyprland;gtk
-org.freedesktop.impl.portal.Settings=gtk
+printf '%s\n' '[preferred]' 'default=hyprland;gtk' 'org.freedesktop.impl.portal.Settings=gtk' > ~/.config/xdg-desktop-portal/hyprland-portals.conf
 ```
 
-# ==🟠twilight cursor==
+# twilight cursor
 
-- copy ==🟣Twilight-cursors== from the repo's ==🟣root/usr/share/icons/Twilight-cursors== to ==🟣/usr/share/icons/Twilight-cursors== (needs sudo)
-- copy ==🟣Twilight-svg== from the repo's ==🟣root/Home/.local/share/icons/Twilight-svg== to ==🟣~/.local/share/icons/Twilight-svg==
-- copy ==🟣environment== from the repo's ==🟣root/etc/environment== to ==🟣/etc/environment== (needs sudo)
-- the magnify settings are already in ==🟣lookandfeel.lua==, which comes with the ==🟣hypr== folder
+```sh
+sudo cp -r root/usr/share/icons/Twilight-cursors /usr/share/icons/
+cp -a root/Home/.local/share/icons/Twilight-svg ~/.local/share/icons/
+sudo install -Dm644 root/etc/environment /etc/environment
+```
+
+- the magnify settings are already in `lookandfeel.lua`, which comes with the **hypr** folder
 
 ```sh
 gsettings set org.gnome.desktop.interface cursor-theme 'Twilight-cursors'
 ```
 
 `reboot`
-# ==🟠oh my zsh==
+# oh my zsh
 
 ```sh
 sudo usermod -s /usr/bin/zsh $USER
@@ -406,24 +398,7 @@ sudo usermod -s /usr/bin/zsh $USER
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-```sh
-nvim ~/.zshrc
-```
-
-- paste these at the very bottom:
-
-```sh
-# --- Load Arch System Plugins & Functions ---
-fpath=(/usr/share/zsh/site-functions $fpath)
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
-
-bindkey '^[[A' history-substring-search-up
-bindkey '^[[B' history-substring-search-down
-
-# Syntax Highlighting MUST be loaded last
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-```
+- finish the powerlevel10k section below, then copy the shell files (this replaces the `.zshrc` oh my zsh just made)
 
 ```sh
 zsh
@@ -435,15 +410,25 @@ source ~/.zshrc
 
 `reboot`
 
-# ==🟠powerlevel10k==
+# powerlevel10k
 
 ```sh
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 ```
 
-# ==🟠fingerprint unlock==
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+cp -a root/Home/{.zshrc,.p10k.zsh,.bashrc} ~/
+```
 
-- copy `/etc/pam.d/sddm`, `/etc/pam.d/sudo`, `/etc/pam.d/hyprlock` from the repo to their places in your machine
+- open a new terminal to load them
+
+# fingerprint unlock
+
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+sudo install -m644 root/etc/pam.d/{sddm,sudo,hyprlock} /etc/pam.d/
+```
 
 ```sh
 fprintd-enroll -f right-index-finger
@@ -457,7 +442,11 @@ fprintd-enroll -f left-index-finger
 fprintd-enroll -f right-thumb
 ```
 
-# ==🟠cachy os repo==
+# cachy os repo
+
+```sh
+cd ~
+```
 
 ```sh
 /lib/ld-linux-x86-64.so.2 --help | grep supported
@@ -480,11 +469,15 @@ sudo ./cachyos-repo.sh
 ```
 
 ```sh
-cd
+cd ~
 ```
 
 ```sh
 rm -rf cachyos-repo cachyos-repo.tar.xz
+```
+
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
 ```
 
 ```sh
@@ -495,15 +488,15 @@ sudo pacman -Syu
 grep -n "^\[" /etc/pacman.conf
 ```
 
-# ==🟠cachy os kernel and scheduler==
+# cachy os kernel and scheduler
 
-### ==🟣kernel==
+### kernel
 
 ```sh
 sudo pacman -S linux-cachyos linux-cachyos-headers
 ```
 
-### ==🟣scheduler==
+### scheduler
 
 ```sh
 sudo pacman -S scx-scheds scx-tools
@@ -517,22 +510,18 @@ sudo mkdir -p /etc/scx_loader
 sudo cp /usr/share/scx_loader/config.toml /etc/scx_loader/config.toml
 ```
 
-```sh
-sudo nvim /etc/scx_loader/config.toml
-```
-
-- paste these two lines:
+- set the default scheduler and mode at the top of the file
 
 ```sh
-default_sched = "scx_bpfland"
-default_mode = "Gaming"
+sudo sed -i '/^default_\(sched\|mode\) *=/d' /etc/scx_loader/config.toml
+sudo sed -i '1i default_sched = "scx_bpfland"\ndefault_mode = "Gaming"' /etc/scx_loader/config.toml
 ```
 
 ```sh
 sudo systemctl enable --now scx_loader.service
 ```
 
-### ==🟣grub default cachy os kernel==
+### grub default cachy os kernel
 
 ```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
@@ -544,31 +533,24 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 grep menuentry /boot/grub/grub.cfg
 ```
 
-```sh
-sudo nvim /etc/default/grub
-```
-
-- delete these 2 lines if there any:
+- remove `GRUB_SAVEDEFAULT` and set the cachy os entry as default (change the name if yours differs)
 
 ```sh
-GRUB_DEFAULT=saved
-GRUB_SAVEDEFAULT=true
-```
-
-- paste the cachy os kernel boot menu entry u found:
-
-```sh
-GRUB_DEFAULT="Advanced options for Arch Linux>Arch Linux, with Linux linux-cachyos"
+sudo sed -i -e '/^GRUB_SAVEDEFAULT=/d' -e 's|^GRUB_DEFAULT=.*|GRUB_DEFAULT="Advanced options for Arch Linux>Arch Linux, with Linux linux-cachyos"|' /etc/default/grub
 ```
 
 ```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-# ==🟠macshell==
+# macshell
 
-- copy all the macshell folders/files from your repo to their correct places
-- now make the symlinks from the files in ==🟣~/.local/share/macshell/bin/
+```sh
+cp -a root/Home/.config/{hypr-macshell,macbar,macdock,maclock,macshell,macwidgets} ~/.config/
+cp -a root/Home/.local/share/{macshell,sounds} ~/.local/share/
+```
+
+- now make the symlinks from the files in ~/.local/share/macshell/bin/
 
 ```sh
 mkdir -p ~/.local/bin
@@ -576,9 +558,11 @@ ln -sf ~/.local/share/macshell/bin/macshell-start ~/.local/bin/
 chmod +x ~/.local/share/macshell/bin/* ~/.local/bin/*
 ```
 
-# ==🟠hibernation==
+# hibernation
 
-* copy default/grub from the repo's root/etc/default/grub to /etc/default/grub (needs sudo)
+```sh
+sudo install -m644 root/etc/default/grub /etc/default/grub
+```
 
 ```sh
 sudo sed -i 's/ resume=UUID=[^ "]*//' /etc/default/grub
@@ -614,9 +598,14 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 `reboot`
 
-# ==🟠snapshots
+# snapshots
 
-- make sure ==🟣0-snapshot.hook== is not in ==🟣/etc/pacman.d/hooks/00-snapshot.hook== yet
+- make sure `0-snapshot.hook` is not in `/etc/pacman.d/hooks/00-snapshot.hook` yet
+
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+sudo install -m755 root/usr/local/bin/{snap-take,btrfs-rollback} /usr/local/bin/
+```
 
 ```sh
 sudo chmod +x /usr/local/bin/snap-take /usr/local/bin/btrfs-rollback
@@ -688,7 +677,15 @@ GRUB_BTRFS_TITLE_FORMAT=("description" "snapshot")
 EOF
 ```
 
-- only now, put ==🟣00-snapshot.hook== inside ==🟣/etc/pacman.d/hooks/==, then:
+- only now, copy the snapshot and grub hooks:
+
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+sudo install -m644 root/etc/pacman.d/hooks/{00-snapshot,95-grub-install}.hook /etc/pacman.d/hooks/
+sudo install -m644 root/etc/systemd/system/snap-{boot.service,timer.service,timer.timer} /etc/systemd/system/
+```
+
+then:
 
 ```sh
 sudo systemctl daemon-reload
@@ -716,7 +713,7 @@ systemctl list-timers snap-timer.timer
 sudo snapper -c root list
 ```
 
-## ==🟣usage:
+## usage:
 
 ```sh
 sudo snap-take manual          # take a snapshot
@@ -726,11 +723,37 @@ sudo snap-take manual          # take a snapshot
 sudo snapper -c root list      # list snapshots
 ```
 
-- when something breaks, run ==🟣sudo btrfs-rollback N==, where ==🟣N== is the snapshot's number, then reboot. that's the only step that makes a snapshot permanent
+- when something breaks, run **sudo btrfs-rollback N**, where **N** is the snapshot's number, then reboot. that's the only step that makes a snapshot permanent
 
-# ==🟠systemd==
+# plymouth boot splash
 
-- copy ==🟣bluetooth-unblock.service== from the repo's ==🟣root/etc/systemd/system/== to ==🟣/etc/systemd/system==
+> [!IMPORTANT]
+> after the snapshots section, because it rewrites the `HOOKS` line
+
+```sh
+sudo install -Dm644 root/usr/share/fonts/OTF/FOT-Matisse-Pro.otf /usr/share/fonts/OTF/FOT-Matisse-Pro.otf
+sudo install -Dm644 root/etc/fonts/conf.d/00-matisse.conf /etc/fonts/conf.d/00-matisse.conf
+sudo mkdir -p /usr/share/plymouth/themes /etc/plymouth /etc/mkinitcpio.conf.d
+sudo cp -r root/usr/share/plymouth/themes/ds3 /usr/share/plymouth/themes/
+sudo install -m644 root/etc/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+sudo install -m644 root/etc/mkinitcpio.conf.d/99-ds3-plymouth.conf /etc/mkinitcpio.conf.d/
+```
+
+```sh
+sudo sed -i '/^HOOKS=/{/plymouth/!s/udev/& plymouth/}' /etc/mkinitcpio.conf
+```
+
+```sh
+sudo mkinitcpio -P
+```
+
+# systemd
+
+```sh
+sudo install -m644 root/etc/systemd/system/bluetooth-unblock.service /etc/systemd/system/
+sudo install -Dm755 root/usr/lib/systemd/system-sleep/keyboard-power-wake.sh /usr/lib/systemd/system-sleep/keyboard-power-wake.sh
+sudo install -Dm644 root/etc/sysctl.d/99-sysrq.conf /etc/sysctl.d/99-sysrq.conf
+```
 
 ```sh
 sudo systemctl daemon-reload
@@ -745,26 +768,22 @@ systemctl --user enable --now skwd-walld.service
 ```
 
 ```sh
+sudo install -Dm644 root/etc/keyd/default.conf /etc/keyd/default.conf
+```
+
+```sh
 sudo systemctl enable --now keyd
 ```
 
 ```sh
-sudo nvim /etc/systemd/logind.conf 
-```
-
-- uncomment or add these lines:
-
-```sh
-HandlePowerKey=ignore
-HandlePowerKeyLongPress=ignore
-HandleLidSwitch=ignore
+sudo install -m644 root/etc/systemd/logind.conf /etc/systemd/logind.conf
 ```
 
 `reboot`
 
-# ==🟠additional configs==
+# additional configs
 
-### ==🔴libinput 4 fingers down to mute==
+### libinput 4 fingers down to mute
 
 ```sh
 sudo gpasswd -a $USER input
@@ -780,20 +799,17 @@ libinput-gestures-setup start
 
 `reboot`
 
-### ==🔴open folders in gtk==
+### open folders in gtk
 
 ```sh
 mkdir -p ~/.config/xdg-desktop-portal
 ```
 
-```sh
-nvim ~/.config/xdg-desktop-portal/hyprland-portals.conf
-```
-
-- add this line:
+- add the gtk file chooser line, only if it is missing
 
 ```sh
-org.freedesktop.impl.portal.FileChooser=gtk
+f=~/.config/xdg-desktop-portal/hyprland-portals.conf
+grep -q FileChooser "$f" || sed -i '$a org.freedesktop.impl.portal.FileChooser=gtk' "$f"
 ```
 
 ```sh
@@ -804,15 +820,16 @@ systemctl --user restart xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desk
 xdg-mime default org.gnome.Nautilus.desktop inode/directory
 ```
 
-### ==🔴openmouse permission==
+### openmouse permission
 
 ```sh
-   echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1d57", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-attackshark.rules
+cd ~/home/github.aerethium/repos/dotfiles
+sudo install -Dm644 root/etc/udev/rules.d/70-attackshark.rules /etc/udev/rules.d/70-attackshark.rules
    sudo udevadm control --reload-rules
    sudo udevadm trigger
 ```
 
-### ==🔴waydroid wifi==
+### waydroid wifi
 
 ```sh
 sudo systemctl start waydroid-container
@@ -838,12 +855,10 @@ sudo iptables -t nat -I POSTROUTING -s 192.168.240.0/24 -j MASQUERADE
 sudo iptables-save | sudo tee /etc/iptables/iptables.rules
 ```
 
-### ==🔴brokkr==
+### brokkr
 
 ```sh
-sudo tee /etc/udev/rules.d/51-brokkr-samsung.rules <<'EOF'
-SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", MODE="0660", TAG+="uaccess"
-EOF
+sudo install -Dm644 root/etc/udev/rules.d/51-brokkr-samsung.rules /etc/udev/rules.d/51-brokkr-samsung.rules
 ```
 
 ```sh
@@ -854,7 +869,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-# ==🔴git==
+# git
 
 ```sh
 ssh-keygen -t ed25519 -C ""
@@ -868,9 +883,13 @@ git config --global user.name "aerethium"
 git config --global user.email "302626587+aerethium@users.noreply.github.com"
 ```
 
-# ==🔴grubsouls
+# grubsouls
 
-- copy all grub needed assests, themes, fonts, files and folders in place from repo
+```sh
+sudo mkdir -p /boot/grub/themes
+sudo cp -r root/boot/grub/themes/grubsouls /boot/grub/themes/
+```
+
 ```sh
 sudo python3 - /boot/grub/themes/grubsouls /boot/grub/grub.cfg /boot/grub/grub-btrfs.cfg <<'EOF'
 import os, re, struct, sys, zlib
@@ -910,6 +929,23 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 
----
+# final check: copy anything missed
 
-- [l] linked to: [[hyprland dotfiles.idx]]
+- copies only files that don't exist yet, it never overwrites
+
+```sh
+cd ~/home/github.aerethium/repos/dotfiles
+rsync -a --ignore-existing root/Home/ ~/
+sudo rsync -rltEO --ignore-existing root/etc root/usr root/boot /
+```
+
+- list what still differs from the repo (changes nothing):
+
+```sh
+rsync -rlcn --out-format='%n' root/Home/ ~/
+sudo rsync -rlcn --out-format='%n' root/etc root/usr root/boot /
+```
+
+- `etc/default/grub` should differ (your new resume UUID). check anything else in the list
+
+`reboot`

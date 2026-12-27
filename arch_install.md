@@ -1,76 +1,121 @@
+# Arch installation
 
-#formating_partition
-- lsblk
-- cfdisk /dev/nvme0n1
-- mkfs.btrfs /dev/nvme(root part)
-- mount /dev/nvme(root part) /mnt
-- cd /mnt
-- btrfs subvolume create @
-- btrfs subvolume create @home
-- cd
-- pwd
-- umount /mnt
-- mount -o noatime,ssd,compress=zstd,space_cache=v2,discard=async,subvol=@ /dev/nvme(root part) /mnt
-- mkdir /mnt/home
-- mount -o noatime,ssd,compress=zstd,space_cache=v2,discard=async,subvol=@home /dev/nvme(root part) /mnt/home
-- btrfs subvolume list /mnt
-- mkfs.fat -F32 /dev/nvme(efi part)
-- mkswap /dev/nvme(swap part)
-- swapon /dev/nvme(swap part)
-- mkdir /mnt/boot
-- mount /dev/nvme(efi part) /mnt/boot
-- lsblk
-- lsblk -f
+> [!IMPORTANT]
+> Replace the placeholders, such as `(root part)`, `(efi part)`, `(swap part)` and `username`, with your own values before running a command.
 
-#connect_to_wifi
-- iwctl station wlan0 scan
-- iwctl station wlan0 get-networks
-- iwctl --passphrase 'password' station wlan0 connect 'wifi ssid'
+## Formatting and partitioning
 
-#linux_firmware
-- pacstrap /mnt base linux linux-firmware
-- genfstab -U /mnt > /mnt/etc/fstab
-- arch-chroot /mnt
+```sh
+lsblk
+cfdisk /dev/nvme0n1
+```
 
-#arch_chrooting
-- passwd
-- ln -sf /usr/share/zoneinfo/Africa/Casablanca /etc/localtime
-- hwclock --systohc
-- echo "KEYMAP=us" > /etc/vconsole.conf
-- pacman -S nvim
-- nvim /etc/locale.gen
-- uncomment: en_US.UTF-8 UTF-8
-- locale-gen
-- echo "LANG=en_US.UTF-8" > /etc/locale.conf
-- echo "user name" > /etc/hostname
-- pacman -S grub efibootmgr sudo nvim  networkmanager git base-devel os-prober
-- systemctl enable NetworkManager.service
+```sh
+mkfs.btrfs /dev/nvme(root part)
+mount /dev/nvme(root part) /mnt
+cd /mnt
+btrfs subvolume create @
+btrfs subvolume create @home
+cd
+pwd
+umount /mnt
+```
 
-#grub
-- grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
-- nvim /etc/default/grub
-- GRUB_TIMEOUT=5 from 5 to 7
-- add this line:
-- GRUB_DISABLE_OS_PROBER=false
-- grub-mkconfig -o /boot/grub/grub.cfg
+```sh
+mount -o noatime,ssd,compress=zstd,space_cache=v2,discard=async,subvol=@ /dev/nvme(root part) /mnt
+mkdir /mnt/home
+mount -o noatime,ssd,compress=zstd,space_cache=v2,discard=async,subvol=@home /dev/nvme(root part) /mnt/home
+btrfs subvolume list /mnt
+```
 
-#final_touches
-- useradd -m -G wheel -s /bin/bash user name
-- passwd user name
-- EDITOR=nvim visudo
-- uncomment this line: %wheel ALL=(ALL:ALL) ALL, its under: uncomment to allow members of group wheel to execute any commande
-- usermod -aG audio,video,storage user name
-- su user name
-- sudo pacman -Syyu
-- exit
-- exit
-- umount -R /mnt
-- reboot
+```sh
+mkfs.fat -F32 /dev/nvme(efi part)
+mkswap /dev/nvme(swap part)
+swapon /dev/nvme(swap part)
+mkdir /mnt/boot
+mount /dev/nvme(efi part) /mnt/boot
+lsblk
+lsblk -f
+```
 
+## Connect to Wi-Fi
 
+```sh
+iwctl station wlan0 scan
+iwctl station wlan0 get-networks
+iwctl --passphrase 'password' station wlan0 connect 'wifi ssid'
+```
 
+## Base system and firmware
 
+```sh
+pacstrap /mnt base linux linux-firmware
+genfstab -U /mnt > /mnt/etc/fstab
+arch-chroot /mnt
+```
 
+## Inside the chroot
 
+```sh
+passwd
+ln -sf /usr/share/zoneinfo/Africa/Casablanca /etc/localtime
+hwclock --systohc
+echo "KEYMAP=us" > /etc/vconsole.conf
+pacman -S nvim
+nvim /etc/locale.gen
+```
 
+Uncomment this line:
 
+```text
+en_US.UTF-8 UTF-8
+```
+
+```sh
+locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+echo "username" > /etc/hostname
+pacman -S grub efibootmgr sudo nvim networkmanager git base-devel os-prober
+systemctl enable NetworkManager.service
+```
+
+## GRUB
+
+```sh
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
+nvim /etc/default/grub
+```
+
+Change `GRUB_TIMEOUT` from `5` to `7`, and add this line:
+
+```text
+GRUB_DISABLE_OS_PROBER=false
+```
+
+```sh
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+## Final touches
+
+```sh
+useradd -m -G wheel -s /bin/bash username
+passwd username
+EDITOR=nvim visudo
+```
+
+Uncomment this line, found under the comment about allowing members of group `wheel` to execute any command:
+
+```text
+%wheel ALL=(ALL:ALL) ALL
+```
+
+```sh
+usermod -aG audio,video,storage username
+su username
+sudo pacman -Syyu
+exit
+exit
+umount -R /mnt
+reboot
+```

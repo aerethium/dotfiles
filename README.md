@@ -2,9 +2,13 @@
 
 ![screenshot 1](assets/screenshot1.png)
 
-# installation guid 
+### 1. Installing Arch
 
-[Install guide](/hyprland_setup.md)
+[Arch installation guide](/arch_install.md)
+
+### 2. Already on Arch?
+
+[Hyprland setup guide](/hyprland_setup.md)
 
 ## Credits and licenses
 
