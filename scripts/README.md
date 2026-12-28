@@ -15,7 +15,17 @@ sudo pacman -S git
 git clone https://github.com/aerethium/dotfiles.git
 bash dotfiles/scripts/1-desktop.sh
 ```
-Run the next two in order after each reboot.
+All three launch commands, in order:
+```sh
+cd dotfiles
+bash scripts/1-desktop.sh        # from the TTY, as your user (not sudo)
+bash scripts/2-plugins-boot.sh   # after the 1st reboot, from kitty inside Hyprland
+bash scripts/3-finish.sh         # after the 2nd reboot, from kitty inside Hyprland
+```
+To launch them as `./scripts/<name>` instead, make them executable once:
+```sh
+chmod +x scripts/*.sh
+```
 
 ## Warnings
 - **No backups are made of the files that get replaced.** The only copies kept are `/root/boot-backup` and `/etc/mkinitcpio.conf.bak`, from the `/boot` move.
