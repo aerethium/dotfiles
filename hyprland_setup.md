@@ -6,7 +6,7 @@
 - **a working minimal arch installation with these packages: **
 
 ```sh
-sudo pacman -S nvim networkmanager git base-devel rust cargo python
+sudo pacman -S neovim networkmanager git base-devel rust cargo python
 ```
 
 - see the installation steps in [arch_install.md](arch_install.md)
@@ -94,7 +94,7 @@ pac=(
   # Development
   clang gcc gdb cmake meson cpio jdk25-openjdk nodejs npm python python-pip python-pipx python-gobject python-cryptography python-evdev libadwaita git-filter-repo lazygit docker docker-compose ollama
   # Virtualization
-  libvirt qemu-full qemu-img virt-manager virt-viewer virt-install libosinfo guestfs-tools dnsmasq ebtables iptables-nft swtpm edk2-ovmf waydroid
+  libvirt qemu-full qemu-img virt-manager virt-viewer virt-install libosinfo guestfs-tools dnsmasq iptables swtpm edk2-ovmf waydroid
   # Android and remote
   android-tools android-udev scrcpy kdeconnect wayvnc freerdp
   # Media and graphics

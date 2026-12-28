@@ -61,7 +61,7 @@ passwd
 ln -sf /usr/share/zoneinfo/Africa/Casablanca /etc/localtime
 hwclock --systohc
 echo "KEYMAP=us" > /etc/vconsole.conf
-pacman -S nvim
+pacman -S neovim
 nvim /etc/locale.gen
 ```
 
@@ -75,7 +75,7 @@ en_US.UTF-8 UTF-8
 locale-gen
 echo "LANG=en_US.UTF-8" > /etc/locale.conf
 echo "username" > /etc/hostname
-pacman -S grub efibootmgr sudo nvim networkmanager git base-devel os-prober
+pacman -S grub efibootmgr sudo neovim networkmanager git base-devel os-prober
 systemctl enable NetworkManager.service
 ```
 

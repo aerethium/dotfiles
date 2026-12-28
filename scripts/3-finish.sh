@@ -5,7 +5,7 @@ cd "$(dirname "$(readlink -f "$0")")/.."
 [ "$EUID" -ne 0 ] || { echo "run as your user, not root"; exit 1; }
 
 # puts the command on the prompt: edit it, then press enter
-ask() { local c; echo; read -e -r -i "$1" -p '$ ' c; eval "$c"; }
+ask() { local c; echo; read -e -r -i "$1" -p '$ ' c; until eval "$c"; do read -e -r -i "$c" -p "failed, retry: " c; done; }
 
 mountpoint -q /efi && ! mountpoint -q /boot || { echo 'new /boot layout not active: run 2 and reboot first'; exit 1; }
 

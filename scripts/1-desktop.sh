@@ -5,9 +5,9 @@ cd "$(dirname "$(readlink -f "$0")")/.."
 [ "$EUID" -ne 0 ] || { echo "run as your user, not root"; exit 1; }
 
 # puts the command on the prompt: edit it, then press enter
-ask() { local c; echo; read -e -r -i "$1" -p '$ ' c; eval "$c"; }
+ask() { local c; echo; read -e -r -i "$1" -p '$ ' c; until eval "$c"; do read -e -r -i "$c" -p "failed, retry: " c; done; }
 
-sudo pacman -S --needed nvim networkmanager git base-devel rust cargo python
+sudo pacman -S --needed neovim networkmanager git base-devel rust cargo python
 ping -c1 -W3 archlinux.org >/dev/null || ask 'nmcli device wifi connect "wifi ssid" password "password"'
 
 # multilib
@@ -53,7 +53,7 @@ pac=(
   # Development
   clang gcc gdb cmake meson cpio jdk25-openjdk nodejs npm python python-pip python-pipx python-gobject python-cryptography python-evdev libadwaita git-filter-repo lazygit docker docker-compose ollama
   # Virtualization
-  libvirt qemu-full qemu-img virt-manager virt-viewer virt-install libosinfo guestfs-tools dnsmasq ebtables iptables-nft swtpm edk2-ovmf waydroid
+  libvirt qemu-full qemu-img virt-manager virt-viewer virt-install libosinfo guestfs-tools dnsmasq iptables swtpm edk2-ovmf waydroid
   # Android and remote
   android-tools android-udev scrcpy kdeconnect wayvnc freerdp
   # Media and graphics
