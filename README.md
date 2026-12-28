@@ -8,7 +8,8 @@
 
 ### 2. Already on Arch?
 
-[Hyprland setup guide](/hyprland_setup.md)
+- [Manual setup](/hyprland_setup.md)
+- [Setup scripts](/scripts/README.md)
 
 ## Credits and licenses
 
