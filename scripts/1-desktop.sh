@@ -37,7 +37,7 @@ pac=(
   # Theming
   nwg-look gnome-themes-extra adw-gtk-theme papirus-icon-theme dconf
   # Fonts
-  noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols ttf-font-awesome woff2-font-awesome ttf-jetbrains-mono-nerd ttf-material-symbols-variable inter-font otf-space-grotesk
+  noto-fonts noto-fonts-emoji ttf-nerd-fonts-symbols otf-font-awesome woff2-font-awesome ttf-jetbrains-mono-nerd ttf-material-symbols-variable inter-font
   # Bluetooth and network
   bluez bluez-utils bluetui iw network-manager-applet curl socat sshfs
   # Power
@@ -67,6 +67,8 @@ pac=(
 )
 sudo pacman -S --needed "${pac[@]}"
 aur=(
+  # Fonts
+    otf-space-grotesk
   # Desktop and wallpapers
     mpvpaper linux-wallpaperengine-git skwd-wall-v2-bin skwd-lens-bin snappy-switcher libinput-gestures
   # Apps
