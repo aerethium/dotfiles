@@ -70,7 +70,7 @@ pac=(
   # 32-bit libs
   lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse
   # Hyprland and session
-  hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
+  hyprland hyprpm uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
   # Desktop shell and utilities
   swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity slurp playerctl 
   # Qt
@@ -256,7 +256,7 @@ gsettings set org.gnome.desktop.interface font-name 'SF Pro Text 11'
 # copying the desktop configs
 
 ```sh
-mkdir -p ~/.config ~/.local/bin ~/.local/lib ~/.local/share
+mkdir -p ~/home ~/Projects ~/Pictures/Screenshots ~/.config ~/.local/bin ~/.local/lib ~/.local/share
 ```
 
 - hyprland, terminal, editor and tools

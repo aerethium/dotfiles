@@ -29,7 +29,7 @@ pac=(
   # 32-bit libs
   lib32-mesa lib32-vulkan-icd-loader lib32-libglvnd lib32-alsa-plugins lib32-libpulse
   # Hyprland and session
-  hyprland uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
+  hyprland hyprpm uwsm sddm hyprlock hypridle hyprsunset hyprpolkitagent hyprpicker xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit fprintd seahorse 
   # Desktop shell and utilities
   swaync awww quickshell gtk4-layer-shell grim wf-recorder wl-clipboard cliphist wtype brightnessctl ddcutil libnotify zenity slurp playerctl 
   # Qt
@@ -125,7 +125,7 @@ flatpak install flathub -y "${flat[@]}"
 gsettings set org.gnome.desktop.interface font-name 'SF Pro Text 11'
 
 # desktop configs
-mkdir -p ~/.config ~/.local/bin ~/.local/lib ~/.local/share
+mkdir -p ~/home ~/Projects ~/Pictures/Screenshots ~/.config ~/.local/bin ~/.local/lib ~/.local/share
 cp -a root/Home/.config/{hypr,kitty,lazygit,nvim,btop,nvtop,lsd,fontconfig,swaync,snappy-switcher,skwd-wall-v2} ~/.config/
 cp -a root/Home/.config/libinput-gestures.conf ~/.config/
 cp -a root/Home/bar-fork ~/
@@ -212,8 +212,8 @@ chmod +x ~/.local/share/macshell/bin/* ~/.local/bin/*
 
 # files that point to /home/aerethium
 if [ "$HOME" != /home/aerethium ]; then
-  grep -rIl /home/aerethium ~/.config ~/.local/share/macshell ~/.zshrc ~/.bashrc ~/.gtkrc-2.0 |
-    xargs -r sed -i "s|/home/aerethium|$HOME|g"
+  grep -rIlZ /home/aerethium ~/.config ~/.local/share/macshell ~/.zshrc ~/.bashrc ~/.gtkrc-2.0 |
+    xargs -0 -r sed -i "s|/home/aerethium|$HOME|g"
 fi
 
 # hibernation
